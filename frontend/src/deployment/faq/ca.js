@@ -24,7 +24,7 @@ export default [
   {
     id: 'probar',
     q: "M'he de registrar per provar-ho?",
-    a: "No hi ha formulari de registre: escrius el teu correu a la porta d'entrada i t'arriba un enllaç per entrar. El compte que es crea és **real i permanent** —el que facis a dins és teu i no ho toca ningú—, mentre que les col·leccions d'exemple on aterres són un aparador compartit que es reinicia cada cert temps. En elles coincideixes amb totes les persones que han entrat a mirar, així que veuen el teu nom públic i el teu perfil: si no vols, deixa aquests camps buits fins que tinguis el teu propi grup. Regalar i vendre són oberts des del primer minut; per muntar una col·lecció de grup, per deixar o llogar, o per gestionar un espai que es reserva, cal demanar accés, perquè en tots aquests casos hi ha algú més comptant amb tu.",
+    a: "No hi ha formulari de registre: escrius el teu correu a la porta d'entrada i t'arriba un enllaç per entrar. El compte que es crea és **real i permanent** —el que facis a dins és teu i no ho toca ningú—, mentre que les col·leccions d'exemple on aterres són un aparador compartit que es reinicia cada cert temps. En elles coincideixes amb totes les persones que han entrat a mirar, així que veuen el teu nom públic i el teu perfil: si no vols, deixa aquests camps buits fins que tinguis el teu propi grup. Des del primer minut pots crear qualsevol col·lecció: per regalar, vendre, deixar, llogar o gestionar un espai que es reserva, pel teu compte o amb el teu grup.",
     link: { to: '/popin', label: 'Entrar i mirar' },
   },
   {

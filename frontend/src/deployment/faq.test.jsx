@@ -355,3 +355,28 @@ describe('the guide for whoever runs a group', () => {
     expect(scrolled.mock.contexts.at(-1)).toBe(heading);
   });
 });
+
+describe('the answer about the account says everything can be created, with nothing to ask for', () => {
+  const SAYS = {
+    es: 'Desde el primer minuto puedes crear cualquier colección: para regalar, vender, prestar, alquilar o gestionar un espacio que se reserva, por tu cuenta o con tu grupo.',
+    ca: 'Des del primer minut pots crear qualsevol col·lecció: per regalar, vendre, deixar, llogar o gestionar un espai que es reserva, pel teu compte o amb el teu grup.',
+    en: 'From the first minute you can create any collection: to give, sell, lend, rent or run a space people book, on your own or with your group.',
+  };
+
+  test.each(LANGUAGES)('in %s it ends with the sentence written for it', (lang, entries) => {
+    const answer = entries.find((entry) => entry.id === 'probar').a;
+
+    expect(answer.endsWith(SAYS[lang])).toBe(true);
+  });
+
+  test.each(LANGUAGES)(
+    'in %s it does not talk about access, asking or permission',
+    (lang, entries) => {
+      const answer = entries.find((entry) => entry.id === 'probar').a;
+
+      expect(answer).not.toMatch(
+        /acceso|accés|access|pedir|demanar|ask for|permiso|permís|permission/i
+      );
+    }
+  );
+});

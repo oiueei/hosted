@@ -42,7 +42,7 @@ export default [
   {
     id: 'probar',
     q: '¿Tengo que registrarme para probarlo?',
-    a: 'No hay formulario de registro: escribes tu correo en la puerta de entrada y te llega un enlace para entrar. La cuenta que se crea es **real y permanente** —lo que hagas dentro es tuyo y no lo toca nadie—, mientras que las colecciones de ejemplo en las que aterrizas son un escaparate compartido que se reinicia cada cierto tiempo. En ellas coincides con todas las personas que han entrado a mirar, así que ven tu nombre público y tu perfil: si no quieres, deja esos campos vacíos hasta tener tu propio grupo. Regalar y vender están abiertos desde el primer minuto; para montar una colección de grupo, para prestar o alquilar, o para gestionar un espacio que se reserva, hay que pedir acceso, porque en todos esos casos hay alguien más contando contigo.',
+    a: 'No hay formulario de registro: escribes tu correo en la puerta de entrada y te llega un enlace para entrar. La cuenta que se crea es **real y permanente** —lo que hagas dentro es tuyo y no lo toca nadie—, mientras que las colecciones de ejemplo en las que aterrizas son un escaparate compartido que se reinicia cada cierto tiempo. En ellas coincides con todas las personas que han entrado a mirar, así que ven tu nombre público y tu perfil: si no quieres, deja esos campos vacíos hasta tener tu propio grupo. Desde el primer minuto puedes crear cualquier colección: para regalar, vender, prestar, alquilar o gestionar un espacio que se reserva, por tu cuenta o con tu grupo.',
     link: { to: '/popin', label: 'Entrar y mirar' },
   },
   {
