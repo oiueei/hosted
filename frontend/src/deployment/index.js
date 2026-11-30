@@ -98,3 +98,6 @@ export const externalForms = {
     en: 'https://tally.so/r/aQ8dPX',
   },
 };
+
+// The beta notice on /new: null until the deployment's own component replaces it.
+export const NewCollectionNotice = null;
