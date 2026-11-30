@@ -31,6 +31,15 @@ export const deploymentI18n = {
       realNote:
         'Collections you create yourself are the real thing: private to the people you invite, and never reset.',
     },
+    // The beta notice on /new: the general one, and the one for somebody invited in
+    // person at the start (their mark says it is free for ever).
+    newCollectionNotice: {
+      generalLabel: 'Beta',
+      general:
+        "OIUEEI is in beta: creating collections costs nothing. One day we'll start charging; we'll let you know well in advance and you'll get a year free.",
+      earlyLabel: 'Early adopter',
+      early: 'Thank you for being here from the start: for you, OIUEEI is free forever.',
+    },
     welcome: {
       greeting: 'Hello, {{name}}',
       pageTitle: 'Welcome to OIUEEI!',
@@ -109,6 +118,13 @@ export const deploymentI18n = {
       realNote:
         'Las colecciones que crees tú son de verdad: privadas para quien invites, y no se reinician nunca.',
     },
+    newCollectionNotice: {
+      generalLabel: 'Beta',
+      general:
+        'OIUEEI está en beta: crear colecciones no cuesta nada. Algún día pasaremos a cobrar; te avisaremos con tiempo y tendrás un año gratis.',
+      earlyLabel: 'Early adopter',
+      early: 'Gracias por estar desde el principio: para ti, OIUEEI es gratis para siempre.',
+    },
     welcome: {
       greeting: 'Hola, {{name}}',
       pageTitle: '¡Bienvenido a OIUEEI!',
@@ -185,6 +201,13 @@ export const deploymentI18n = {
       body: "Les col·leccions d'exemple són compartides per tothom qui entra, i es reinicien cada cert temps: reservar, demanar en préstec o comprar aquí no executa cap acció real. Prova el que vulguis i mira com funciona OIUEEI.",
       realNote:
         'Les col·leccions que creïs tu són de debò: privades per a qui convidis, i no es reinicien mai.',
+    },
+    newCollectionNotice: {
+      generalLabel: 'Beta',
+      general:
+        "OIUEEI està en beta: crear col·leccions no costa res. Algun dia passarem a cobrar; t'avisarem amb temps i tindràs un any gratis.",
+      earlyLabel: 'Early adopter',
+      early: 'Gràcies per ser-hi des del principi: per a tu, OIUEEI és gratis per sempre.',
     },
     welcome: {
       greeting: 'Hola, {{name}}',

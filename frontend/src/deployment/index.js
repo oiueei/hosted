@@ -88,5 +88,5 @@ export const externalForms = {
   },
 };
 
-// The beta notice on /new: null until the deployment's own component replaces it.
-export const NewCollectionNotice = null;
+// The beta notice on /new (see NewCollectionNotice.jsx).
+export { default as NewCollectionNotice } from './NewCollectionNotice';

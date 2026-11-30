@@ -73,6 +73,13 @@ leftovers of a gate.
   size and carry the same button.
 - **No pricing language.** What the open door means for the future is said once, in the
   beta notice on `/new`, and nowhere else.
+- **The beta notice is an information notice, and only that.** One HDS `Notification` of
+  type info under the page title and above the cards, with a short label ("Beta", or "Early
+  adopter" for somebody invited in person) and one or two sentences. It has no close button:
+  it is a fact about the service, not an interruption to dismiss. It does not compete with
+  the title (no heading above level 2, no colour of its own) and it never blocks the page:
+  nothing is drawn while the account's mark loads, and if the read fails the general notice
+  stands.
 - **Guests are never touched by this.** Anyone invited to a collection browses, asks,
   reserves and contributes.
 - The old addresses of "Request access" are out in emails already sent and in bookmarks;
