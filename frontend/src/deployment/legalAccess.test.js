@@ -4,60 +4,28 @@ import ca from '../legal/ca';
 import en from '../legal/en';
 
 /**
- * What `/legal` says about the request-access page: that it counts, and counts only
- * numbers. The page keeps a counter per section and per press of "Request access"
- * (`hosted.models.AccessInterest`: a day, a need, a metric, a number), and a counter
- * the privacy text did not mention would be a claim the page makes about itself that
- * the text does not. Each language names it right after what is counted by device —
- * the other paragraph of the same kind — and says the two things that make it
- * harmless: no one, and no place.
+ * `/legal` and the page that used to ask for access. The page is gone and nothing counts
+ * its sections or its button any more, so the privacy text must not keep describing a
+ * counter that does not run: what it says it counts has to be what is counted.
+ * What is still counted, by device, stays described.
  */
 
 const TEXTS = {
-  en: {
-    text: en,
-    lead: '**On the request-access page (numbers only):**',
-    device: '**What we count (numbers only):**',
-    harmless: /Not who, and not from where\./,
-  },
-  es: {
-    text: es,
-    lead: '**En la página de pedir acceso (solo números):**',
-    device: '**Lo que contamos (solo números):**',
-    harmless: /Ni quién, ni desde dónde\./,
-  },
-  ca: {
-    text: ca,
-    lead: '**A la pàgina de demanar accés (només números):**',
-    device: '**El que comptem (només números):**',
-    harmless: /Ni qui, ni des d'on\./,
-  },
+  en: { text: en, gone: /request-access page/i, device: '**What we count (numbers only):**' },
+  es: { text: es, gone: /página de pedir acceso/i, device: '**Lo que contamos (solo números):**' },
+  ca: { text: ca, gone: /pàgina de demanar accés/i, device: '**El que comptem (només números):**' },
 };
 
-const paragraphs = (text) => text.split('\n\n').map((p) => p.trim());
+describe('/legal after the request-access page', () => {
+  test.each(Object.keys(TEXTS))('%s no longer describes a counter that does not run', (lang) => {
+    const { text, gone } = TEXTS[lang];
 
-describe('/legal and the request-access page', () => {
-  test.each(Object.keys(TEXTS))('%s says what the page counts, in numbers only', (lang) => {
-    const { text, lead, harmless } = TEXTS[lang];
-    const found = paragraphs(text).filter((p) => p.startsWith(lead));
-
-    expect(found, `${lang} must name the counters of the request-access page once`).toHaveLength(1);
-    expect(found[0]).toMatch(harmless);
+    expect(text).not.toMatch(gone);
   });
 
-  test.each(Object.keys(TEXTS))('%s puts it right after what is counted by device', (lang) => {
-    const { text, lead, device } = TEXTS[lang];
-    const all = paragraphs(text);
-    const at = all.findIndex((p) => p.startsWith(lead));
+  test.each(Object.keys(TEXTS))('%s still describes what is counted by device', (lang) => {
+    const { text, device } = TEXTS[lang];
 
-    expect(at).toBeGreaterThan(0);
-    expect(all[at - 1].startsWith(device)).toBe(true);
-  });
-
-  test('the paragraph names no one: no address, no IP', () => {
-    for (const { text, lead } of Object.values(TEXTS)) {
-      const paragraph = paragraphs(text).find((p) => p.startsWith(lead));
-      expect(paragraph).not.toMatch(/\bemail\b|\bIP\b/i);
-    }
+    expect(text.split('\n\n').some((p) => p.trim().startsWith(device))).toBe(true);
   });
 });

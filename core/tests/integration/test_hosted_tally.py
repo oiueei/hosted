@@ -1,55 +1,39 @@
-"""Where "Request access" lives: three forms on Tally (`hosted/tally.py`).
+"""Where "Contact us" lives: three forms on Tally (`hosted/tally.py`), and the old "Request access".
 
 **Tests code that is not in the standalone** (see `test_hosted_popin.py` for why the
 file sits here).
 
-It was a Django page of our own, `/request-access/`; it moved to Tally,
-one form per language, opened in a new tab. The SPA knows the addresses through its own
-`externalForms.requestAccess`; the **server** needs them in three places the SPA does not
-render, and each is pinned here in the language of whoever it is for:
+"Contact us" is a Tally form, one per language. The SPA knows the addresses through its own
+`externalForms.contact`; the **server** needs them in the places the SPA does not render, and
+each is pinned here in the language of whoever it is for: `/contact`, a page of core's whose
+address redirects to that form, and the email that tells somebody an old request was not
+approved. The two copies of the addresses (this module's and
+`frontend/src/deployment/index.js`) are read side by side so they cannot come apart.
 
-- `capabilities.request_url` (what the approval notice falls back to);
-- the two 403 bodies that say where to ask (a collection mode and a thing type that are
-  not open yet) — core builds them from that very value;
-- the email that tells somebody their request was not approved;
-
-and the old address of the page, `/request-access/` (and without the slash), which is out in
-the world — in those emails, in bookmarks — and now redirects to the form of the visitor's
-browser language.
-
-And the two copies of the addresses (this module's and `frontend/src/deployment/index.js`)
-are read side by side so they cannot come apart.
-
-"Contact us" is covered the same way (`CONTACT`, `contact_url`), and so is `/contact`, a
-page of core's whose address redirects to that form.
+"Request access" is gone: its addresses (`/request-access/` with and without the slash,
+`/access/library`, `/access/shed`) are out in the world, in emails already sent and in
+bookmarks, and go to `/new` for good.
 """
 
 import re
 from pathlib import Path
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
 from django.core import mail
 from django.test import RequestFactory
 from django.urls import resolve
 from rest_framework import status
 
-from core.models import Collection
 from core.services.email_service import _frontend_base_url, resolve_email_language
 from hosted.emails import send_creator_validation_decision_email
 from hosted.models import CreatorValidation
-from hosted.policy import HostedCreatorPolicy
 from hosted.tally import (
     CONTACT,
-    DEFAULT_LANGUAGE,
-    REQUEST_ACCESS,
     browser_language,
     contact_url,
-    request_access_url,
 )
 
 POLICY = "hosted.policy.HostedCreatorPolicy"
-ES, CA, EN = (REQUEST_ACCESS[lang] for lang in ("es", "ca", "en"))
 CONTACT_ES, CONTACT_CA, CONTACT_EN = (CONTACT[lang] for lang in ("es", "ca", "en"))
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -63,34 +47,6 @@ def speaking(user, language):
     user.language = language
     user.save(update_fields=["language"])
     return user
-
-
-class TestTheAddress:
-    @pytest.mark.parametrize(
-        ("language", "expected"),
-        [
-            ("es", "https://tally.so/r/zxaY4M"),
-            ("ca", "https://tally.so/r/D4lz9N"),
-            ("en", "https://tally.so/r/aQ8dPX"),
-        ],
-    )
-    def test_each_language_has_its_own_form(self, language, expected):
-        assert request_access_url(language) == expected
-
-    @pytest.mark.parametrize("language", [None, "", "fr", "ES", "es-ES", "xx", 0])
-    def test_blank_or_unknown_is_the_spanish_one_and_never_an_error(self, language):
-        assert request_access_url(language) == ES
-
-    def test_with_no_argument_it_is_the_spanish_one(self):
-        assert request_access_url() == ES
-        assert DEFAULT_LANGUAGE == "es"
-
-    def test_they_are_three_different_bare_tally_forms(self):
-        assert set(REQUEST_ACCESS) == {"es", "ca", "en"}
-        for url in REQUEST_ACCESS.values():
-            # Exactly as given, with nothing about the person added.
-            assert re.fullmatch(r"https://tally\.so/r/[A-Za-z0-9]+", url)
-        assert len(set(REQUEST_ACCESS.values())) == 3
 
 
 class TestTheContactAddress:
@@ -119,134 +75,27 @@ class TestTheContactAddress:
             assert re.fullmatch(r"https://tally\.so/r/[A-Za-z0-9]+", url)
         assert len(set(CONTACT.values())) == 3
 
-    def test_it_is_not_the_request_access_form(self):
-        """Two different forms: a request for access must not land in the contact inbox."""
-        assert set(CONTACT.values()).isdisjoint(REQUEST_ACCESS.values())
+    def test_the_request_access_forms_are_gone(self):
+        import hosted.tally as tally
 
-    def test_it_speaks_the_languages_browser_language_chooses_from(self):
-        """`browser_language` is written against one dictionary and serves both."""
-        assert set(CONTACT) == set(REQUEST_ACCESS)
+        assert not hasattr(tally, "REQUEST_ACCESS")
+        assert not hasattr(tally, "request_access_url")
 
 
 class TestTheSameAddressesAsTheFrontend:
-    @pytest.mark.parametrize(
-        ("form", "written_here"), [("requestAccess", REQUEST_ACCESS), ("contact", CONTACT)]
-    )
-    def test_each_form_in_externalForms_is_this_module(self, form, written_here):  # noqa: N802
+    def test_the_contact_form_in_externalForms_is_this_module(self):  # noqa: N802
         source = (ROOT / "frontend" / "src" / "deployment" / "index.js").read_text()
-        block = re.search(rf"\b{form}:\s*\{{(.*?)\}}", source, re.DOTALL)
-        assert block, f"externalForms.{form} not found in deployment/index.js"
+        block = re.search(r"\bcontact:\s*\{(.*?)\}", source, re.DOTALL)
+        assert block, "externalForms.contact not found in deployment/index.js"
 
         written = dict(re.findall(r"(\w+):\s*'([^']+)'", block.group(1)))
 
-        assert written == written_here
+        assert written == CONTACT
 
+    def test_the_frontend_no_longer_has_a_request_access_form(self):
+        source = (ROOT / "frontend" / "src" / "deployment" / "index.js").read_text()
 
-@pytest.mark.django_db
-class TestCapabilitiesAndTheRefusals:
-    @pytest.mark.parametrize(
-        ("language", "expected"), [("es", ES), ("ca", CA), ("en", EN), ("", ES)]
-    )
-    def test_me_advertises_the_form_of_the_accounts_language(
-        self, authenticated_client, user, language, expected
-    ):
-        speaking(user, language)
-
-        capabilities = authenticated_client.get("/api/v1/auth/me/").data["capabilities"]
-
-        assert capabilities["request_url"] == expected
-
-    def test_an_anonymous_caller_gets_the_spanish_one_without_a_query(
-        self, django_assert_num_queries
-    ):
-        with django_assert_num_queries(0):
-            capabilities = HostedCreatorPolicy().capabilities(AnonymousUser())
-
-        assert capabilities.request_url == ES
-
-    def test_somebody_approved_has_nowhere_to_ask(self, authenticated_client, user):
-        CreatorValidation.objects.create(
-            user=speaking(user, "ca"),
-            who="A neighbour",
-            intent="A tool library",
-            status=CreatorValidation.Status.APPROVED,
-        )
-
-        capabilities = authenticated_client.get("/api/v1/auth/me/").data["capabilities"]
-
-        assert capabilities["request_url"] is None
-
-    @pytest.mark.parametrize(("language", "expected"), [("es", ES), ("ca", CA), ("en", EN)])
-    def test_the_403_for_a_collection_mode_names_the_form_of_their_language(
-        self, authenticated_client, user, language, expected
-    ):
-        speaking(user, language)
-
-        response = authenticated_client.post(
-            "/api/v1/collections/",
-            {"headline": "Mercadillo", "mode": "COMMUNITY", "kind": "STALL"},
-            format="json",
-        )
-
-        body = str(response.data)
-        assert response.status_code == status.HTTP_403_FORBIDDEN
-        assert expected in body
-        assert [url for url in REQUEST_ACCESS.values() if url != expected and url in body] == []
-
-    @pytest.mark.parametrize(("language", "expected"), [("es", ES), ("ca", CA), ("en", EN)])
-    def test_the_403_for_a_collection_kind_names_the_form_of_their_language(
-        self, authenticated_client, user, language, expected
-    ):
-        speaking(user, language)
-
-        response = authenticated_client.post(
-            "/api/v1/collections/",
-            {"headline": "Ladders", "mode": "PROPRIETARY", "kind": "LIBRARY"},
-            format="json",
-        )
-
-        body = str(response.data)
-        assert response.status_code == status.HTTP_403_FORBIDDEN
-        assert expected in body
-        assert [url for url in REQUEST_ACCESS.values() if url != expected and url in body] == []
-
-    @pytest.mark.parametrize(("language", "expected"), [("es", ES), ("ca", CA), ("en", EN)])
-    def test_the_403_for_a_thing_type_names_the_form_of_their_language(
-        self, authenticated_client, user, language, expected
-    ):
-        speaking(user, language)
-
-        # A lending needs a library to be lent from; the account cannot make one
-        # through the API on this deployment, so the collection comes from the ORM.
-        library = Collection.objects.create(
-            owner=user, headline="Ladders", kind=Collection.Kind.LIBRARY
-        )
-
-        response = authenticated_client.post(
-            "/api/v1/things/",
-            {
-                "type": "LEND_THING",
-                "headline": "A ladder",
-                "thumbnail": "img/x",
-                "collection_code": library.code,
-            },
-            format="json",
-        )
-
-        body = str(response.data)
-        assert response.status_code == status.HTTP_403_FORBIDDEN
-        assert expected in body
-        assert [url for url in REQUEST_ACCESS.values() if url != expected and url in body] == []
-
-    def test_no_refusal_points_at_a_page_of_our_own_any_more(self, authenticated_client):
-        response = authenticated_client.post(
-            "/api/v1/collections/",
-            {"headline": "Mercadillo", "mode": "COMMUNITY", "kind": "STALL"},
-            format="json",
-        )
-
-        assert response.status_code == status.HTTP_403_FORBIDDEN
-        assert "/request-access" not in str(response.data)
+        assert "requestAccess" not in source.replace("requestAccessPaths = {}", "")
 
 
 @pytest.mark.django_db
@@ -262,19 +111,23 @@ class TestTheEmailThatSaysNo:
         send_creator_validation_decision_email(validation)
         return mail.outbox[-1]
 
-    @pytest.mark.parametrize(("language", "expected"), [("es", ES), ("ca", CA), ("en", EN)])
-    def test_it_links_the_form_of_the_language_it_is_written_in(self, user, language, expected):
+    @pytest.mark.parametrize(
+        ("language", "expected"), [("es", CONTACT_ES), ("ca", CONTACT_CA), ("en", CONTACT_EN)]
+    )
+    def test_it_links_the_contact_form_of_the_language_it_is_written_in(
+        self, user, language, expected
+    ):
         message = self._refuse(user, language)
 
         html = message.alternatives[0][0]
         for part in (message.body, html):
             assert expected in part
-            assert [url for url in REQUEST_ACCESS.values() if url != expected and url in part] == []
+            assert [url for url in CONTACT.values() if url != expected and url in part] == []
 
     def test_with_no_language_set_it_is_the_form_of_the_language_it_falls_back_to(self, user):
         message = self._refuse(user, "")
 
-        assert request_access_url(resolve_email_language(user=user)) in message.body
+        assert contact_url(resolve_email_language(user=user)) in message.body
 
     def test_it_no_longer_links_a_page_of_our_own(self, user):
         message = self._refuse(user, "en")
@@ -304,7 +157,7 @@ class TestTheBrowsersLanguage:
     @staticmethod
     def language(header=None):
         extra = {} if header is None else {"HTTP_ACCEPT_LANGUAGE": header}
-        return browser_language(RequestFactory().get("/request-access/", **extra))
+        return browser_language(RequestFactory().get("/contact/", **extra))
 
     @pytest.mark.parametrize(
         ("header", "expected"),
@@ -331,84 +184,40 @@ class TestTheBrowsersLanguage:
 
 
 @pytest.mark.django_db
-class TestTheOldAddressOfThePage:
-    """The page is gone; its address redirects to the form.
+class TestTheOldAddressesOfRequestAccess:
+    """The pages are gone; their addresses go to `/new`.
 
-    It was a Django page of ours (see the module docstring); without a route the address
-    falls into the SPA's catch-all, where React Router reads it as the profile of a user
-    called "request-access" and a broken profile page appears.
+    Without a route each address falls into the SPA's catch-all, where React Router reads
+    it as the profile of a user called "request-access" (or "access") and a broken profile
+    page appears.
     """
 
-    ADDRESSES = ["/request-access/", "/request-access"]
+    ADDRESSES = [
+        "/request-access/",
+        "/request-access",
+        "/access/library",
+        "/access/library/",
+        "/access/shed",
+        "/access/shed/",
+    ]
 
     @pytest.mark.parametrize("address", ADDRESSES)
-    def test_it_redirects_with_a_302_and_not_a_permanent_move(self, api_client, address):
+    def test_it_moves_for_good_to_the_page_where_anyone_creates(self, api_client, address):
         response = api_client.get(address)
 
-        assert response.status_code == status.HTTP_302_FOUND
-        assert response.status_code != status.HTTP_301_MOVED_PERMANENTLY
+        assert response.status_code == status.HTTP_301_MOVED_PERMANENTLY
+        assert response["Location"] == "/new"
 
     @pytest.mark.parametrize("address", ADDRESSES)
-    def test_with_no_language_header_it_is_the_spanish_form(self, api_client, address):
-        assert api_client.get(address)["Location"] == ES
+    def test_what_the_old_link_carried_is_not_passed_on(self, api_client, address):
+        response = api_client.get(f"{address}?for=shed&lang=ca")
 
-    @pytest.mark.parametrize("address", ADDRESSES)
-    @pytest.mark.parametrize(
-        ("header", "expected"),
-        [("ca", CA), ("ca-ES,ca;q=0.9,en;q=0.8", CA), ("en", EN), ("en-GB,en;q=0.9", EN)],
-    )
-    def test_it_follows_the_language_of_the_browser(self, api_client, address, header, expected):
-        response = api_client.get(address, HTTP_ACCEPT_LANGUAGE=header)
-
-        assert response["Location"] == expected
-
-    @pytest.mark.parametrize("address", ADDRESSES)
-    def test_a_language_without_a_form_is_the_spanish_one(self, api_client, address):
-        assert api_client.get(address, HTTP_ACCEPT_LANGUAGE="fr-FR,fr;q=0.9")["Location"] == ES
-
-    @pytest.mark.parametrize("address", ADDRESSES)
-    @pytest.mark.parametrize(("lang", "expected"), [("ca", CA), ("en", EN), ("es", ES)])
-    def test_the_language_of_the_screen_beats_the_browsers(
-        self, api_client, address, lang, expected
-    ):
-        """The button on the app's page adds `lang`: the screen may be in Catalan for
-        a browser that asks for Spanish, and the form follows the screen."""
-        response = api_client.get(f"{address}?lang={lang}", HTTP_ACCEPT_LANGUAGE="es")
-
-        assert response["Location"] == expected
-
-    @pytest.mark.parametrize("address", ADDRESSES)
-    @pytest.mark.parametrize("query", ["?lang=xx", "?lang=", "?lang=CA", ""])
-    def test_a_missing_or_unknown_lang_falls_back_to_the_browser(self, api_client, address, query):
-        response = api_client.get(f"{address}{query}", HTTP_ACCEPT_LANGUAGE="ca")
-
-        assert response["Location"] == CA
-
-    @pytest.mark.parametrize("address", ADDRESSES)
-    def test_nothing_is_added_to_the_address_of_the_form(self, api_client, address):
-        location = api_client.get(f"{address}?lang=ca&for=shed")["Location"]
-
-        assert location == CA
-        assert "?" not in location
-
-    def test_lang_does_not_change_what_is_counted(self, api_client):
-        from hosted.models import AccessInterest
-
-        api_client.get("/request-access/?for=shed&lang=ca")
-
-        row = AccessInterest.objects.get(need="shed", metric=AccessInterest.ASKED)
-        assert row.count == 1
-
-    @pytest.mark.parametrize("address", ADDRESSES)
-    def test_the_answer_depends_on_the_header_and_says_so(self, api_client, address):
-        """Whatever sits in front of the app must not hand the Catalan form to a
-        Spanish browser."""
-        assert "Accept-Language" in api_client.get(address)["Vary"]
+        assert response["Location"] == "/new"
 
     @pytest.mark.parametrize("address", ADDRESSES)
     def test_nobody_needs_to_be_signed_in(self, api_client, authenticated_client, address):
-        assert api_client.get(address).status_code == status.HTTP_302_FOUND
-        assert authenticated_client.get(address).status_code == status.HTTP_302_FOUND
+        assert api_client.get(address).status_code == status.HTTP_301_MOVED_PERMANENTLY
+        assert authenticated_client.get(address).status_code == status.HTTP_301_MOVED_PERMANENTLY
 
     @pytest.mark.parametrize("address", ADDRESSES)
     def test_it_is_this_apps_route_and_not_the_spa_catch_all(self, address):
@@ -416,11 +225,13 @@ class TestTheOldAddressOfThePage:
         catch-all otherwise, and Django's APPEND_SLASH never gets to fix it."""
         assert resolve(address).app_name == "hosted"
 
-    @pytest.mark.parametrize("address", ADDRESSES)
-    def test_the_page_that_was_here_is_not_served_any_more(self, api_client, address):
-        response = api_client.get(address, follow=False)
-
-        assert b"Ask to run a group here" not in response.content
+    def test_the_counter_of_the_old_page_has_no_endpoint_any_more(self, api_client):
+        assert api_client.post(
+            "/api/v1/access/seen/", {"need": "shed"}, format="json"
+        ).status_code in (
+            status.HTTP_404_NOT_FOUND,
+            status.HTTP_405_METHOD_NOT_ALLOWED,
+        )
 
 
 @pytest.mark.django_db
@@ -470,10 +281,6 @@ class TestTheContactPage:
         """Whatever sits in front of the app must not hand the Catalan form to a
         Spanish browser."""
         assert "Accept-Language" in api_client.get(address)["Vary"]
-
-    @pytest.mark.parametrize("address", ADDRESSES)
-    def test_it_is_the_contact_form_and_not_the_request_access_one(self, api_client, address):
-        assert api_client.get(address)["Location"] != ES
 
     @pytest.mark.parametrize("address", ADDRESSES)
     def test_nobody_needs_to_be_signed_in(self, api_client, authenticated_client, address):

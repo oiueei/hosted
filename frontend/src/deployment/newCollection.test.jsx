@@ -8,22 +8,22 @@ import { requestAccessPaths, externalForms } from './index';
 import { settle } from '../test/settle';
 
 /**
- * `/new`, for an account this deployment has not yet validated.
+ * `/new` on this deployment: the door is open, so the three kinds each have their button
+ * and nobody is sent to ask for anything.
  *
- * What it protects: the kinds the policy withholds (a library, a shed) keep their cards,
- * and the "Request access" button on each one leads to the page of the app that explains
- * that kind — in the same tab — and not to the form hosted elsewhere. The real
- * `deployment/` module is used, so this also pins the values `requestAccessPaths` has here.
+ * What it protects: every card leads to the form of its kind, no card says "Request access"
+ * (the page it led to is gone), and the real `deployment/` module has no request path and no
+ * request form left to offer.
  */
 
 window.scrollTo = vi.fn();
 
-// What the creator policy answers an unvalidated account on `GET /auth/me/`.
-const UNVALIDATED = {
-  collection_modes: ['PROPRIETARY'],
-  collection_kinds: ['STALL'],
-  thing_types: ['GIFT_THING', 'SELL_THING'],
-  request_url: 'https://tally.so/r/zxaY4M',
+// What this deployment's creator policy answers every account on `GET /auth/me/`.
+const OPEN = {
+  collection_modes: ['PROPRIETARY', 'COMMUNITY', 'NETWORK'],
+  collection_kinds: ['STALL', 'LIBRARY', 'SHED'],
+  thing_types: ['GIFT_THING', 'SELL_THING', 'LEND_THING', 'RENT_THING', 'RESERVE_THING'],
+  request_url: null,
   co_owners_enabled: true,
 };
 
@@ -34,7 +34,7 @@ beforeEach(() => {
     Promise.resolve({
       ok: true,
       status: 200,
-      json: () => Promise.resolve({ capabilities: UNVALIDATED }),
+      json: () => Promise.resolve({ capabilities: OPEN }),
     })
   );
 });
@@ -51,36 +51,24 @@ const renderNew = async () => {
   return screen.getAllByRole('listitem');
 };
 
-describe('the kind chooser of an account that has not been validated', () => {
-  test('the stall has its button, the library and the shed each a request to their own page', async () => {
+describe('the kind chooser on this deployment', () => {
+  test('the stall, the library and the shed each have a button to the form of their kind', async () => {
     const [stall, library, shed] = await renderNew();
 
     expect(within(stall).getByRole('link')).toHaveAttribute('href', '/stall/new');
-    const toLibrary = within(library).getByRole('link', { name: 'Request access' });
-    expect(toLibrary).toHaveAttribute('href', '/access/library');
-    const toShed = within(shed).getByRole('link', { name: 'Request access' });
-    expect(toShed).toHaveAttribute('href', '/access/shed');
+    expect(within(library).getByRole('link')).toHaveAttribute('href', '/library/new');
+    expect(within(shed).getByRole('link')).toHaveAttribute('href', '/shed/new');
   });
 
-  test('both open in the same tab, with no new-tab announcement', async () => {
-    const [, library, shed] = await renderNew();
+  test('no card asks anybody to request access', async () => {
+    await renderNew();
 
-    for (const card of [library, shed]) {
-      const link = within(card).getByRole('link', { name: 'Request access' });
-      expect(link).not.toHaveAttribute('target');
-      expect(link).toHaveAccessibleName('Request access');
-    }
+    expect(screen.queryByRole('link', { name: /request access/i })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href^="/access"]')).toBeNull();
   });
 
-  test('the form hosted elsewhere is not what the button opens, though this deployment has one', async () => {
-    const [, library] = await renderNew();
-
-    expect(externalForms.requestAccess.es).toMatch(/^https:/);
-    const link = within(library).getByRole('link', { name: 'Request access' });
-    expect(link.getAttribute('href')).not.toMatch(/^https?:/);
-  });
-
-  test('the two paths are the two pages the deployment has', () => {
-    expect(requestAccessPaths).toEqual({ LIBRARY: '/access/library', SHED: '/access/shed' });
+  test('the deployment has no page to ask on and no form to ask with', () => {
+    expect(requestAccessPaths).toEqual({});
+    expect(externalForms.requestAccess).toBeUndefined();
   });
 });

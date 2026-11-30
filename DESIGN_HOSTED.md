@@ -1,7 +1,7 @@
 # OIUEEI — Design Guidelines for the Hosted Service
 
 These are the design rules for the surfaces that exist **only on www.oiueei.com**: the
-open sign-up door, the operator's "what is this" page, and the manual validation gate.
+open sign-up door, the operator's "what is this" page, and what it says about the door being open.
 
 ## How this document relates to `DESIGN.md`
 
@@ -60,42 +60,23 @@ service* is gets told here.
   supplied through `frontend/src/deployment/`). Shared components must never assume the
   page exists; upstream they render one link fewer, and that is correct, not degraded.
 
-## 3. "Request access" and the approval notice — the validation gate
+## 3. The door is open
 
-Creating `COMMUNITY`, `LEND`, `RENT` or `RESERVE` (an on-site reservation) needs a
-person to say yes. The design job is to make a manual gate feel like an honest
-"not yet" rather than a wall.
+Any account creates any kind of collection, in any mode, with any verb, with nobody
+reading a request first. The design job is to keep it that way **without** the quiet
+leftovers of a gate.
 
-- **The notice under the control is a quiet line, not an error.** It names what is
-  withheld in the same words the form uses and links to where to ask. It lives in the
-  public repo (`ApprovalNotice`) because the mechanism is generic; with nothing
-  withheld it never draws.
-- **It must never read as a paywall tease.** The gate is a person reading a request —
-  not a plan, not a tier, not an upgrade. No pricing language on any of these surfaces,
-  including the ones that would only hint at it.
-- **Do not simplify the form into a one-click "request access" button.** The written
-  answer *is* the filter: who you are, and what collection you intend to create. The
-  Tally form has to keep asking for both in writing. This runs against the usual
-  reduce-friction reflex, which is exactly why it is written down — the friction is the
-  feature.
-- **A refusal says the slots are currently full, and offers no appeal surface.** Design
-  no debate UI around it. The door is a person's judgement, and it must not become a
-  tribunal.
-- **Withdrawal is three warnings and an export, never a slammed door** (30 days, 1 week,
-  3 days, then their data in hand). If any of it ever gets a screen, it inherits that
-  shape.
+- **No surface asks for permission.** No "needs approval" line, no "Request access" button
+  and no page that explains how to ask. The shared `ApprovalNotice` stays in the public
+  repo because the mechanism is generic; here nothing is withheld, so it never draws.
+- **Nothing says one kind is for some people.** The three cards of `/new` are the same
+  size and carry the same button.
+- **No pricing language.** What the open door means for the future is said once, in the
+  beta notice on `/new`, and nowhere else.
 - **Guests are never touched by this.** Anyone invited to a collection browses, asks,
-  reserves and contributes with no validation at all. Gate copy must not appear on a
-  single guest-facing surface.
-- It is a **Tally form, one per language** (`es`, `ca`, `en`), opened in a new tab from
-  the notice's button: a third party's page, so it gets none of the theeeme/Koros
-  machinery and its accessibility is Tally's, not ours. What is ours is what it asks and
-  how it is worded, in all three languages, in the tone of the rest of the service. The
-  request lands in Tally, not in the app; **the answer is given in the admin**, by
-  opening a row for the account — found by its email — and choosing a status, which
-  mails the person the decision. The old address of the page, `/request-access/`, is
-  still out in earlier emails and redirects to the form of the visitor's browser
-  language.
+  reserves and contributes.
+- The old addresses of "Request access" are out in emails already sent and in bookmarks;
+  they go to `/new`, for good.
 
 ## 4. What is deliberately not in this document
 

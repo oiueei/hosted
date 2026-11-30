@@ -1,4 +1,4 @@
-"""Where the operator answers the requests.
+"""The admin of this deployment's tables: the dormant vetting record, the milestones and the series.
 
 Registered on `admin.site`, which `config/urls.py` has already turned into an
 `OTPAdminSite` — so approving somebody needs the second factor like everything
@@ -191,7 +191,7 @@ class WeeklySnapshotAdmin(admin.ModelAdmin):
 
 @admin.register(AccessInterest)
 class AccessInterestAdmin(admin.ModelAdmin):
-    """The two counters of the request-access page, read-only: numbers nobody edits."""
+    """The two counters of the retired request-access page, read-only: numbers nobody edits."""
 
     list_display = ("date", "need", "metric", "count")
     list_filter = ("need", "metric")

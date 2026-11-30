@@ -17,11 +17,12 @@ change-form view sits behind django-otp 2FA, `config/urls.py`'s `OTPAdminSite`; 
   sent through Tally; an account cannot have two rows;
 - the **answers can be corrected afterwards, and doing so mails nobody**; the account and
   the two moments cannot be edited;
-- **a decision made on the form is a decision**: it stamps when, the person is told, and
-  the permission follows — for a new row made already approved, and for an edit that turns
+- **a decision made on the form is a decision**: it stamps when, the person is told,
+  for a new row made already approved, and for an edit that turns
   a refusal into a yes; a note on its own, or a status left as it was, tells nobody;
-- creating a row and then approving it with the action the operator already used gives the
-  permission and the email, as before.
+- creating a row and then approving it with the action the operator already used stamps it
+  and sends the email, as before. The table is dormant while the door is open: no answer
+  changes what anybody can create (`test_hosted_creator_policy.py`).
 """
 
 import pytest
@@ -29,14 +30,13 @@ from django.contrib import admin as django_admin
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.core import mail
 from django.test import RequestFactory
-from rest_framework import status
 
 from core.admin import UserAdmin
 from core.models import User
 from core.services.email_service import _frontend_base_url
 from hosted.admin import SENT_THROUGH_TALLY, CreatorValidationAdmin
 from hosted.models import CreatorValidation
-from hosted.tally import REQUEST_ACCESS
+from hosted.tally import CONTACT
 
 STATUS = CreatorValidation.Status
 
@@ -85,15 +85,6 @@ def edit(model_admin, request, obj, **data):
     saved = form.save(commit=False)
     model_admin.save_model(request, saved, form, change=True)
     return CreatorValidation.objects.get(pk=saved.pk)
-
-
-def can_create_a_community(authenticated_client):
-    response = authenticated_client.post(
-        "/api/v1/collections/",
-        {"headline": "Mercadillo", "mode": "COMMUNITY", "kind": "STALL"},
-        format="json",
-    )
-    return response.status_code == status.HTTP_201_CREATED
 
 
 @pytest.mark.django_db
@@ -257,11 +248,10 @@ class TestTheFormForANewRow:
 
 @pytest.mark.django_db
 class TestCreatingARowAndAnsweringIt:
-    def test_create_then_approve_with_the_action_gives_the_permission_and_the_email(
-        self, model_admin, request_as, user, authenticated_client
+    def test_create_then_approve_with_the_action_stamps_it_and_sends_the_email(
+        self, model_admin, request_as, user
     ):
         add(model_admin, request_as, user=user.pk, status=STATUS.PENDING, note="")
-        assert not can_create_a_community(authenticated_client)
         assert mail.outbox == []
 
         model_admin.approve(request_as, CreatorValidation.objects.filter(user=user))
@@ -269,13 +259,12 @@ class TestCreatingARowAndAnsweringIt:
         row = CreatorValidation.objects.get(user=user)
         assert row.status == STATUS.APPROVED
         assert row.resolved is not None
-        assert can_create_a_community(authenticated_client)
         assert len(mail.outbox) == 1
         assert mail.outbox[0].to == [user.email]
         assert f"{_frontend_base_url()}/new" in mail.outbox[0].body
         assert "/collections/" not in mail.outbox[0].body
 
-    def test_create_then_reject_with_the_action_tells_them_where_to_ask_again(
+    def test_create_then_reject_with_the_action_tells_them_where_to_write(
         self, model_admin, request_as, user
     ):
         user.language = "ca"
@@ -286,7 +275,7 @@ class TestCreatingARowAndAnsweringIt:
 
         assert len(mail.outbox) == 1
         assert mail.outbox[0].to == [user.email]
-        assert REQUEST_ACCESS["ca"] in mail.outbox[0].body
+        assert CONTACT["ca"] in mail.outbox[0].body
 
 
 @pytest.mark.django_db
@@ -359,8 +348,8 @@ class TestCorrectingTheAnswersAfterwards:
 
 @pytest.mark.django_db
 class TestADecisionMadeOnTheForm:
-    def test_a_new_row_made_approved_stamps_when_tells_them_and_grants(
-        self, model_admin, request_as, user, authenticated_client
+    def test_a_new_row_made_approved_stamps_when_and_tells_them(
+        self, model_admin, request_as, user
     ):
         row = add(model_admin, request_as, user=user.pk, status=STATUS.APPROVED, note="Known")
 
@@ -369,7 +358,6 @@ class TestADecisionMadeOnTheForm:
         assert row.resolved is not None
         assert row.note == "Known"
         assert [message.to for message in mail.outbox] == [[user.email]]
-        assert can_create_a_community(authenticated_client)
 
     def test_a_new_row_made_approved_with_the_answers_typed_mails_once_and_keeps_them(
         self, model_admin, request_as, user
@@ -392,14 +380,11 @@ class TestADecisionMadeOnTheForm:
         bodies = [message.body, *(content for content, _mime in message.alternatives)]
         assert not any("repair café" in body or "lending shelf" in body for body in bodies)
 
-    def test_a_new_row_made_rejected_tells_them_and_grants_nothing(
-        self, model_admin, request_as, user, authenticated_client
-    ):
+    def test_a_new_row_made_rejected_tells_them(self, model_admin, request_as, user):
         row = add(model_admin, request_as, user=user.pk, status=STATUS.REJECTED, note="")
 
         assert CreatorValidation.objects.get(pk=row.pk).resolved is not None
         assert [message.to for message in mail.outbox] == [[user.email]]
-        assert not can_create_a_community(authenticated_client)
 
     def test_turning_a_refusal_into_a_yes_on_the_form_tells_them_again(
         self, model_admin, request_as, user
@@ -471,5 +456,5 @@ class TestADecisionMadeOnTheForm:
         user.save(update_fields=["language"])
         add(model_admin, request_as, user=user.pk, status=STATUS.REJECTED, note="")
 
-        assert REQUEST_ACCESS["es"] in mail.outbox[0].body
-        assert REQUEST_ACCESS["en"] not in mail.outbox[0].body
+        assert CONTACT["es"] in mail.outbox[0].body
+        assert CONTACT["en"] not in mail.outbox[0].body

@@ -1,10 +1,10 @@
-"""Who has been allowed to run a group here, and what they said to ask.
+"""This deployment's own tables: the dormant vetting record, the series and its counters.
 
-The product's answer is that an account is enough (`OpenCreatorPolicy`). This
-deployment's answer is narrower for the things that carry an obligation to
-somebody else — a collection anyone can add to, a thing that has to come back,
-a space committed to a stranger for a day — and this table is where that
-judgement is recorded.
+`CreatorValidation` is **dormant**. The deployment used to answer narrower than the
+product for the things that carry an obligation to somebody else (a collection anyone can
+add to, a thing that has to come back, a space committed to a stranger for a day), and
+this table is where that judgement was recorded. The door is open now and nothing reads
+the table: it stays, with its history and its admin, rather than being dropped.
 
 It lives in this app, not in `core`, and that is the point: **there is no
 `is_validated_creator` column on `core.User`.** The state exists only where the
@@ -158,7 +158,10 @@ class WeeklySnapshot(models.Model):
 
 
 class AccessInterest(models.Model):
-    """How often each section of the request-access page is read, and asked from.
+    """Dormant: how often each section of the retired request-access page was read, and asked from.
+
+    Nothing writes to it any more and the weekly report no longer reads it; it stays with
+    what it counted.
 
     A row is ``(date, need, metric, count)`` and nothing else: no user, no address, no
     ``User-Agent``. ``SEEN`` counts the times a section is opened on the page, ``ASKED``

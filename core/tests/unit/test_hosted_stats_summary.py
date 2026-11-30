@@ -562,7 +562,7 @@ class TestTheEvolutionSection:
 
 @pytest.mark.django_db
 class TestTheCycleSection:
-    def test_it_reports_the_funnel_the_generations_and_the_validation_beside_it(self):
+    def test_it_reports_the_funnel_and_the_generations_and_no_validation_row(self):
         K = Event.Kind
         on = timezone.now() - timedelta(days=3)
         # The log tells a story whose collections still exist: what the log lost
@@ -596,9 +596,10 @@ class TestTheCycleSection:
         assert rows["  came back (a second day)"] == "0/1"
         assert rows["Median guest → owner"] == "0.96 days"
         assert rows["Median owner → first request received"] == "—"
-        assert rows["Creator validation (asked / approved)"] == "0 / 0"
+        assert "Creator validation (asked / approved)" not in rows
         assert rows["K, generation 0 → 1"].startswith("1/1 = 1.00 · 1.0 guests brought per owner")
         assert "K above 1" in section["note"]
+        assert "validation" not in section["note"]
         assert any(label.endswith("(n=1)") for label, _ in section["rows"])
 
     def test_a_percentage_appears_only_when_the_sample_can_bear_it(self):
@@ -806,86 +807,24 @@ class TestTheDevicesSection:
         assert DEVICES in message.alternatives[0][0]
 
 
-INTEREST = "Interest in what opens on request (last week)"
-
-
-def _interest(day, need, metric, count):
-    from hosted.models import AccessInterest
-
-    AccessInterest.objects.create(date=day, need=need, metric=metric, count=count)
-
-
 @pytest.mark.django_db
-class TestTheInterestSection:
-    """The Monday email says what the request-access page was read for, and pressed for."""
+class TestTheRetiredInterestSection:
+    """The request-access page is gone, and so is what the Monday email said about it."""
 
-    NOW = "2026-10-21 12:00"  # Wednesday of ISO week 43; the last closed week is 42.
+    def test_the_report_has_no_section_about_what_opens_on_request(self):
+        titles = _titles(build_report())
 
-    def _report(self):
-        with time_machine.travel(self.NOW, tick=False):
-            return build_report()
+        assert not [t for t in titles if "Interest" in t or "on request" in t]
 
-    def test_each_need_shows_its_seen_and_asked_and_the_share_who_asked(self):
-        _interest(date(2026, 10, 13), "library", "SEEN", 40)
-        _interest(date(2026, 10, 15), "library", "SEEN", 10)
-        _interest(date(2026, 10, 14), "library", "ASKED", 5)
-        _interest(date(2026, 10, 14), "shed", "SEEN", 8)
-        _interest(date(2026, 10, 14), "shed", "ASKED", 2)
+    def test_numbers_left_in_the_dormant_table_do_not_come_back_into_the_report(self):
+        from hosted.models import AccessInterest
 
-        sections = self._report()
+        AccessInterest.objects.create(date=date(2026, 10, 14), need="library", metric="SEEN")
 
-        assert _row(sections, INTEREST, "Library of things") == "50 seen · 5 asked (10%)"
-        assert _row(sections, INTEREST, "Shed") == "8 seen · 2 asked (25%)"
+        with time_machine.travel("2026-10-21 12:00", tick=False):
+            report = build_report()
 
-    def test_every_need_is_listed_with_zeros_and_a_dash_when_nobody_arrived(self):
-        sections = self._report()
-
-        rows = dict(_section(sections, INTEREST)["rows"])
-        assert rows == {
-            "Library of things": "0 seen · 0 asked (—)",
-            "Shed": "0 seen · 0 asked (—)",
-        }
-
-    def test_rows_of_the_two_sections_the_page_dropped_are_kept_but_not_listed(self):
-        _interest(date(2026, 10, 14), "rent", "SEEN", 30)
-        _interest(date(2026, 10, 14), "community", "ASKED", 3)
-
-        rows = dict(_section(self._report(), INTEREST)["rows"])
-
-        assert list(rows) == ["Library of things", "Shed"]
-        assert set(rows.values()) == {"0 seen · 0 asked (—)"}
-
-    def test_a_row_from_another_week_does_not_come_in(self):
-        _interest(date(2026, 10, 7), "library", "SEEN", 99)  # week 41
-        _interest(date(2026, 10, 20), "library", "SEEN", 77)  # week 43, still running
-        _interest(date(2026, 10, 19), "library", "ASKED", 11)  # its Monday: not last week's
-
-        sections = self._report()
-
-        assert _row(sections, INTEREST, "Library of things") == "0 seen · 0 asked (—)"
-
-    def test_the_last_day_of_the_week_still_counts(self):
-        _interest(date(2026, 10, 18), "shed", "SEEN", 4)  # Sunday of week 42
-        _interest(date(2026, 10, 12), "shed", "SEEN", 6)  # Monday of week 42
-
-        assert _row(self._report(), INTEREST, "Shed") == "10 seen · 0 asked (0%)"
-
-    def test_it_sits_before_the_demo_funnel(self):
-        titles = _titles(self._report())
-
-        assert titles.index(INTEREST) < titles.index("Demo funnel (NOT real metrics)")
-
-    def test_the_monday_email_carries_it_in_text_and_html(self, monkeypatch):
-        monkeypatch.setenv("STATS_EMAIL", "ops@your-domain.test")
-        _interest(date(2026, 10, 14), "library", "SEEN", 20)
-        _interest(date(2026, 10, 14), "library", "ASKED", 4)
-        with time_machine.travel(self.NOW, tick=False):
-            call_command("stats_summary", "--email", stdout=StringIO())
-
-        message = mail.outbox[-1]
-        assert INTEREST in message.body
-        assert "20 seen · 4 asked (20%)" in message.body
-        assert INTEREST in message.alternatives[0][0]
+        assert "Library of things" not in str(report)
 
 
 NEW_NAMES = "New collection names (last week)"

@@ -3,12 +3,11 @@
 
 Core ends every email with one line inviting its reader to start something of their
 own, and links it to the form of the kind it talks about. That is right where
-everybody can do everything. Here some of it has to be asked for first, so a line
-that says "open a library" would send an account that may not yet to a form that
-refuses it. This module is what ``VIRAL_LINE_PROVIDER`` points at: it picks one of
-the fifteen lines below at random and sends the recipient to **the place where they
-can act on it** — the form when this deployment lets them, otherwise the page that
-explains how to ask for the kind they lack (``/access/library`` or ``/access/shed``).
+everybody can do everything, which is the case here during the beta. This module is what
+``VIRAL_LINE_PROVIDER`` points at: it picks one of the fifteen lines below at random and
+sends the recipient to **the place where they can act on it**: the form of the kind the
+line talks about when the policy lets them, ``/new`` for a line about no kind in particular
+(and for a kind the policy withholds, should it ever again).
 
 The destination is decided on the server, per recipient, from the same
 ``capabilities`` the product reads everywhere, so what the email offers is what the
@@ -265,17 +264,15 @@ LINES = [
 def destination(need, capabilities):
     """Where a recipient with these ``capabilities`` acts on a line with this ``need``.
 
-    The form of the kind when this deployment lets them open it, ``/new`` for a line
-    about no kind in particular, and otherwise ``/access/<kind>``, the page that explains
-    how to ask. Here one permission covers a whole library (lending and renting out) and
-    a stall is open to everyone in PROPRIETARY mode (COMMUNITY and NETWORK still ask for permission, but
-    that is a different question from the kind), so the kind is all there is to ask.
+    The form of the kind when this deployment lets them open it, and ``/new`` for a line
+    about no kind in particular. A deployment that withholds a kind sends the recipient to
+    the chooser, which says what is open.
     """
     kind = need["kind"]
     if kind is None:
         return "/new"
     if kind not in capabilities.collection_kinds:
-        return f"/access/{kind.lower()}"
+        return "/new"
     return f"/{kind.lower()}/new"
 
 

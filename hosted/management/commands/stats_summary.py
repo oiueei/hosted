@@ -39,7 +39,7 @@ from hosted.metrics import (
     retired_orphans,
     week_bounds,
 )
-from hosted.models import AccessInterest, CreatorValidation, Milestone, WeeklySnapshot
+from hosted.models import Milestone, WeeklySnapshot
 
 SEED_USER_CODES = frozenset(u["code"] for u in _SEED_USERS)
 
@@ -168,7 +168,6 @@ def build_report():
         _cycle_section(now),
         _phases_section(),
         _devices_section(),
-        _interest_section(),
         _demo_section(demo, demo_collections),
     ]
     return sections
@@ -224,7 +223,7 @@ def _new_names_section(partition=None):
     """The web addresses (`/c/<name>`) given, changed or removed in the last closed ISO week.
 
     Read live from ``recently_named`` (the product's own log of changes), so nothing is
-    stored in the series. The week is the one the devices and interest sections read, in
+    stored in the series. The week is the one the devices section reads, in
     ``WEEK_TZ``: Monday 00:00 up to, not including, the next Monday 00:00. Demo is left out
     like everywhere else: onboarding collections and the seed characters' (the function
     returns every change and filters nothing). Collections are shown by their name and
@@ -652,8 +651,6 @@ def _cycle_section(now):
     """Guest → owner, live: the funnel, the two medians, K per generation and the cohorts."""
     cycle = cycle_as_of(now)
     entered = cycle["cycle_entered"]
-    asked = CreatorValidation.objects.count()
-    approved = CreatorValidation.objects.filter(status=CreatorValidation.Status.APPROVED).count()
 
     def median(value):
         return "—" if value is None else f"{value:g} days"
@@ -667,7 +664,6 @@ def _cycle_section(now):
         ("  brought somebody in", _fraction(cycle["cycle_closed"], entered)),
         ("Median guest → owner", median(cycle["median_days_to_owner"])),
         ("Median owner → first request received", median(cycle["median_days_to_first_request"])),
-        ("Creator validation (asked / approved)", f"{asked} / {approved}"),
     ]
     for row in cycle["generations"]:
         owners, brought = row["owners"], row["brought"]
@@ -687,11 +683,7 @@ def _cycle_section(now):
     return {
         "title": "Organic cycle: guest → owner",
         "rows": rows,
-        "note": (
-            "K above 1 means every owner brings at least one new owner. Creator validation is "
-            "optional (giving and selling are open) and its date is the day the row was created "
-            "from the form, not the day the person asked."
-        ),
+        "note": ("K above 1 means every owner brings at least one new owner."),
     }
 
 
@@ -748,35 +740,6 @@ def _devices_section():
             ("Form saves (mobile / other)", _cell(week, "form_saves")),
         ],
         "note": f"ISO week {week['week']}; a tablet counts as other",
-    }
-
-
-def _interest_section():
-    """What the request-access page was read for, and pressed for, last week.
-
-    Per need, how many times its section was opened (``SEEN``) and how many times its
-    "Request access" button was pressed (``ASKED``), and the share who asked. The two
-    counters hold numbers only (``AccessInterest``); the week is the last closed ISO
-    week, the one the devices section reads. No arrivals gives a dash, not a division.
-    """
-    today = timezone.localdate()
-    this_monday = today - timedelta(days=today.weekday())
-    start = this_monday - timedelta(weeks=1)
-    totals = {}
-    for need, metric, count in AccessInterest.objects.filter(
-        date__gte=start, date__lt=this_monday
-    ).values_list("need", "metric", "count"):
-        totals[(need, metric)] = totals.get((need, metric), 0) + count
-    rows = []
-    for need, label in AccessInterest.NEED_CHOICES:
-        seen = totals.get((need, AccessInterest.SEEN), 0)
-        asked = totals.get((need, AccessInterest.ASKED), 0)
-        rows.append((label, f"{seen} seen · {asked} asked ({_pct(asked, seen)})"))
-    year, week, _ = start.isocalendar()
-    return {
-        "title": "Interest in what opens on request (last week)",
-        "rows": rows,
-        "note": f"ISO week {year}-W{week:02d}; asked / seen",
     }
 
 

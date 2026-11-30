@@ -21,7 +21,7 @@ from core.services.email_service import (
 )
 
 from .email_texts import t
-from .tally import request_access_url
+from .tally import contact_url
 
 
 def send_stats_summary_email(recipient, subject, sections):
@@ -80,9 +80,9 @@ def send_creator_validation_decision_email(validation):
     lang = resolve_email_language(user=user)
     approved = validation.is_approved
     key = "approved" if approved else "rejected"
-    # A "yes" goes back into the product; a "no" says where to ask again — the form
+    # A "yes" goes back into the product; a "no" says where to write — the contact form
     # in the language this email is written in (`hosted/tally.py`).
-    url = f"{_frontend_base_url()}/new" if approved else request_access_url(lang)
+    url = f"{_frontend_base_url()}/new" if approved else contact_url(lang)
 
     _send(
         user.email,

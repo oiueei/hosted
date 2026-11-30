@@ -82,22 +82,6 @@ export const deploymentI18n = {
     faqPage: {
       pageTitle: 'Frequently asked questions',
     },
-    access: {
-      docTitle: 'Request access — OIUEEI',
-      title: 'What opens on request',
-      intro:
-        'Here anyone can open a stall to give things away or sell them. Lending, renting out or booking creates a commitment to other people: a thing that has to come back, a space that gets booked. So before opening it we ask you for two sentences on who you are and what you want to share. A person reads them.',
-      library: {
-        title: 'Library of Things',
-        body: 'Lend your things, for free or for a price: people take them home and bring them back. You choose which days they are picked up and returned, confirm or decline each request, and can explain how deposits work.',
-      },
-      shed: {
-        title: 'Shed',
-        body: 'Machines and spaces used where they are. They are booked by the day or by the hour, within the opening hours you set, and a booking confirms itself.',
-      },
-      button: 'Request access',
-      formNote: "The form opens in a new tab. We'll answer you by email.",
-    },
     titles: {
       popin: 'Pop in — OIUEEI',
       welcome: 'Welcome — OIUEEI',
@@ -175,22 +159,6 @@ export const deploymentI18n = {
     faqPage: {
       pageTitle: 'Preguntas frecuentes',
     },
-    access: {
-      docTitle: 'Pedir acceso — OIUEEI',
-      title: 'Lo que se abre con una solicitud',
-      intro:
-        'Aquí cualquiera puede abrir un rastrillo para regalar o vender. Prestar, alquilar o reservar crea un compromiso con otras personas: una cosa que tiene que volver, un espacio que se reserva. Por eso, antes de abrirlo, te pedimos dos frases sobre quién eres y qué quieres compartir. Las lee una persona.',
-      library: {
-        title: 'Biblioteca de las cosas',
-        body: 'Presta tus cosas, gratis o con precio: se las llevan a casa y las devuelven. Tú eliges qué días se recogen y se devuelven, confirmas o rechazas cada solicitud y puedes explicar cómo funcionan las fianzas.',
-      },
-      shed: {
-        title: 'Taller de máquinas',
-        body: 'Máquinas y espacios que se usan donde están. Se reservan por días o por horas, dentro del horario que tú pongas, y la reserva se confirma sola.',
-      },
-      button: 'Pedir acceso',
-      formNote: 'El formulario se abre en otra pestaña. Te contestamos por correo.',
-    },
     titles: {
       popin: 'Pásate — OIUEEI',
       welcome: 'Bienvenido — OIUEEI',
@@ -267,22 +235,6 @@ export const deploymentI18n = {
     },
     faqPage: {
       pageTitle: 'Preguntes freqüents',
-    },
-    access: {
-      docTitle: 'Demanar accés — OIUEEI',
-      title: "El que s'obre amb una sol·licitud",
-      intro:
-        "Aquí qualsevol pot obrir una paradeta per regalar o vendre. Deixar, llogar o reservar crea un compromís amb altres persones: una cosa que ha de tornar, un espai que es reserva. Per això, abans d'obrir-ho, et demanem dues frases sobre qui ets i què vols compartir. Les llegeix una persona.",
-      library: {
-        title: 'Biblioteca de les coses',
-        body: 'Deixa les teves coses, gratis o amb preu: se les emporten a casa i les tornen. Tu tries quins dies es recullen i es tornen, confirmes o rebutges cada sol·licitud i pots explicar com funcionen les fiances.',
-      },
-      shed: {
-        title: 'Taller de màquines',
-        body: "Màquines i espais que es fan servir on són. Es reserven per dies o per hores, dins de l'horari que tu posis, i la reserva es confirma sola.",
-      },
-      button: 'Demanar accés',
-      formNote: "El formulari s'obre en una altra pestanya. Et responem per correu.",
     },
     titles: {
       popin: 'Passa — OIUEEI',

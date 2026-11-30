@@ -38,8 +38,7 @@ from core.utils import get_client_ip, redact_email
 # in the only direction that is safe: the service layer depends on the product.
 from core.views.auth import _join_collection, _send_magic_link, email_ratelimit_key
 
-from .models import AccessInterest
-from .tally import REQUEST_ACCESS, browser_language, contact_url, request_access_url
+from .tally import browser_language, contact_url
 
 security_logger = logging.getLogger("security")
 
@@ -130,42 +129,20 @@ class PopInView(APIView):
         )
 
 
-@method_decorator(vary_on_headers("Accept-Language"), name="dispatch")
-class RequestAccessRedirect(RedirectView):
-    """`/request-access/` — the page that used to be here — goes to the Tally form.
+class NewCollectionRedirect(RedirectView):
+    """The old addresses of "Request access" go to `/new`, where anyone can create.
 
-    "Request access" was a Django page of ours at this address until it moved to Tally
-    (`tally.py`), and the address is still out in the world: in the "your request was not
-    approved" emails sent before the move, in bookmarks, in whatever somebody was once
-    sent. Without a route it falls into the SPA's catch-all, where React Router reads it
-    as the profile of a user called "request-access" and shows a broken profile page.
-
-    **302, not 301**: the form it points at is a service's, in a language chosen from
-    the browser, and neither should be cached as the permanent answer. The form is the
-    one of the person's language, hence the ``Vary``: the ``?lang=`` of the link when it
-    names one the forms speak (the app's request-access page adds the language on screen,
-    which is not always the browser's) and the browser's ``Accept-Language`` otherwise.
+    `/request-access/`, `/access/library` and `/access/shed` were the pages where somebody
+    asked for what was withheld; nothing is withheld now, and the addresses are still out
+    in the world: in emails already sent, in bookmarks, in whatever somebody was once sent.
+    Without a route they fall into the SPA's catch-all, which reads them as the profile of
+    a user and shows a broken page. **301**: the page is not coming back at these
+    addresses, and what replaces it does not depend on who asks.
     """
 
-    permanent = False
-
-    def get_redirect_url(self, *args, **kwargs):
-        # The request-access page links here with `?for=<need>`, and pressing the button
-        # is counted for that need. A missing or unknown `for` counts nothing, and
-        # nothing that goes wrong while counting changes where the person is sent.
-        need = self.request.GET.get("for", "")
-        if need in dict(AccessInterest.NEED_CHOICES):
-            try:
-                AccessInterest.bump(need, AccessInterest.ASKED)
-            except Exception:  # noqa: BLE001 — a count never costs anyone the form.
-                logging.getLogger(__name__).warning("AccessInterest ASKED failed", exc_info=True)
-        # `lang` is the language of the screen the button was pressed on. One that has
-        # no form here (or none at all) leaves the choice to the browser. Nothing of
-        # it is added to the address of the form.
-        language = self.request.GET.get("lang", "")
-        if language not in REQUEST_ACCESS:
-            language = browser_language(self.request)
-        return request_access_url(language)
+    permanent = True
+    url = "/new"
+    query_string = False
 
 
 @method_decorator(vary_on_headers("Accept-Language"), name="dispatch")
@@ -186,34 +163,3 @@ class ContactRedirect(RedirectView):
 
     def get_redirect_url(self, *args, **kwargs):
         return contact_url(browser_language(self.request))
-
-
-class AccessSeenView(APIView):
-    """``POST /api/v1/access/seen/`` — a section of the request-access page was opened.
-
-    Public, no session and no cookie: the page is read before anyone has asked for
-    anything. The body is ``{"need": ...}`` and nothing else is read from the request —
-    not the address, not the browser — so the count holds nobody. An unknown ``need`` is
-    a 400 that writes nothing; a failure while counting is swallowed, because the page
-    must not notice it.
-    """
-
-    # No authentication at all, like core's `VerifyLinkView` and `LogoutView`: the count
-    # reads nothing of whoever arrives, and a cookie of theirs must not be able to refuse
-    # it. With the cookie authenticator a valid session without the CSRF header is a 403,
-    # and the visit is not counted (`apiFetch` only sends the reader to /login on a 401,
-    # which a cookie that is simply invalid or expired never gives here: it reads as no
-    # session).
-    authentication_classes = []
-    permission_classes = [AllowAny]
-
-    @method_decorator(ratelimit(key="ip", rate="30/m", method="POST", block=True))
-    def post(self, request):
-        need = request.data.get("need") if isinstance(request.data, dict) else None
-        if not isinstance(need, str) or need not in dict(AccessInterest.NEED_CHOICES):
-            return Response({"error": "Unknown need."}, status=status.HTTP_400_BAD_REQUEST)
-        try:
-            AccessInterest.bump(need, AccessInterest.SEEN)
-        except Exception:  # noqa: BLE001 — a count never breaks the page.
-            logging.getLogger(__name__).warning("AccessInterest SEEN failed", exc_info=True)
-        return Response(status=status.HTTP_204_NO_CONTENT)
