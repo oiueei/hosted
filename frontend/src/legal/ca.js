@@ -4,6 +4,8 @@
 // compilació (substitució estàtica de Vite — vegeu
 // frontend/scripts/check-legal-env.mjs), de manera que ni el NIF ni l'adreça
 // queden com a codi.
+import { cutoffLong } from '../deployment/foundingCutoff';
+
 export default `
 # El nostre compromís
 
@@ -53,7 +55,7 @@ OIUEEI és un projecte personal: no hi ha cap societat al darrere. En soc el cre
 
 1. **Què és.** OIUEEI és una plataforma per compartir coses entre persones que es coneixen. És en fase **alfa**: res no està acabat i hi trobaràs vores per polir.
 2. **El teu compte.** S'hi accedeix amb enllaços màgics per correu; fes servir un email que puguis llegir. Pots esborrar el teu compte quan vulguis, des del teu perfil.
-3. **Preu.** Durant la fase de proves (alfa i beta) el servei és **gratuït**, i els comptes creats en aquesta etapa ho continuaran sent. Més endavant està previst un pla de pagament per als comptes nous; els preus s'anunciaran aquí, i en aquests termes, amb antelació, abans que enlloc més.
+3. **Preu.** Mentre OIUEEI sigui en proves (alfa i beta), crear col·leccions és **gratuït**. Més endavant passarà a ser de pagament; ho anunciarem aquí i en aquests termes amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores. Els comptes creats fins al ${cutoffLong('ca')} continuen sent gratuïts, com deia la versió anterior d'aquest terme.
 4. **Continuïtat.** Les eines per exportar les teves dades ja existeixen: des del teu perfil, quan vulguis, les teves en un fitxer i —si gestiones un grup— el grup sencer (les seves coses, els seus membres, l'historial). Si algun dia OIUEEI tanqués, avisaré amb un **mínim de 90 dies**, temps de sobra per emportar-t'ho a una altra plataforma o auto-hospedar l'aplicació des de GitHub (la llicència ho permet).
 5. **El teu contingut.** És teu i n'ets responsable. No publiquis res il·legal, nociu o que no et pertanyi. Hi ha un botó per denunciar contingut i puc retirar el que incompleixi aquestes normes.
 6. **Entre persones.** Els intercanvis (regals, vendes, préstecs, lloguers, reserves d'espai) són acords entre usuaris: OIUEEI no n'és part, no processa pagaments i no garanteix les transaccions. Una **fiança** anotada en una fitxa és informació que acorden les dues persones entre elles: OIUEEI no la cobra, no la reté, no la mou i no en garanteix la devolució.
@@ -68,5 +70,5 @@ OIUEEI és programari de codi obert sota la llicència **EUPL-1.2**, un copyleft
 
 ---
 
-*Darrera actualització: 3 de novembre de 2026.*
+*Darrera actualització: ${cutoffLong('ca')}.*
 `;

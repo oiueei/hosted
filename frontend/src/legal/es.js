@@ -4,6 +4,8 @@
 // compilación (sustitución estática de Vite — ver
 // frontend/scripts/check-legal-env.mjs), así que ni el NIF ni la dirección
 // quedan como código.
+import { cutoffLong } from '../deployment/foundingCutoff';
+
 export default `
 # Nuestro compromiso
 
@@ -53,7 +55,7 @@ OIUEEI es un proyecto personal: no hay ninguna sociedad detrás. Soy su creador,
 
 1. **Qué es.** OIUEEI es una plataforma para compartir cosas entre personas que se conocen. Está en fase **alfa**: nada está terminado y encontrarás bordes sin pulir.
 2. **Tu cuenta.** Se accede con enlaces mágicos por correo; usa un email que puedas leer. Puedes borrar tu cuenta cuando quieras, desde tu perfil.
-3. **Precio.** Durante la fase de pruebas (alfa y beta) el servicio es **gratuito**, y las cuentas creadas en esta etapa lo seguirán siendo. Más adelante está previsto un plan de pago para las cuentas nuevas; los precios se anunciarán aquí y en estos términos, con antelación, antes que en ningún otro sitio.
+3. **Precio.** Mientras OIUEEI esté en pruebas (alfa y beta), crear colecciones es **gratuito**. Más adelante pasará a ser de pago; lo anunciaremos aquí y en estos términos con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces. Las cuentas creadas hasta el ${cutoffLong('es')} siguen siendo gratuitas, como decía la versión anterior de este término.
 4. **Continuidad.** Las herramientas para exportar tus datos ya existen: desde tu perfil, cuando quieras, los tuyos en un fichero y —si gestionas un grupo— el grupo entero (sus cosas, sus miembros, el historial). Si algún día OIUEEI cerrara, avisaré con un **mínimo de 90 días**, tiempo de sobra para llevártelo a otra plataforma o auto-hospedar la aplicación desde GitHub (la licencia lo permite).
 5. **Tu contenido.** Es tuyo y respondes de él. No publiques nada ilegal, dañino o que no te pertenezca. Hay un botón para denunciar contenido y puedo retirar lo que incumpla estas normas.
 6. **Entre personas.** Los intercambios (regalos, ventas, préstamos, alquileres, reservas de espacio) son acuerdos entre usuarios: OIUEEI no es parte de ellos, no procesa pagos y no garantiza las transacciones. Una **fianza** anotada en una ficha es información que acuerdan las dos personas entre sí: OIUEEI no la cobra, no la retiene, no la mueve y no garantiza su devolución.
@@ -68,5 +70,5 @@ OIUEEI es software de código abierto bajo la licencia **EUPL-1.2**, un copyleft
 
 ---
 
-*Última actualización: 3 de noviembre de 2026.*
+*Última actualización: ${cutoffLong('es')}.*
 `;

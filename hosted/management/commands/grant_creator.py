@@ -3,6 +3,7 @@
     python manage.py grant_creator --reason EARLY_ADOPTER --collection ABC123 --collection DEF456
     python manage.py grant_creator --reason EARLY_ADOPTER --collection ABC123 --commit
     python manage.py grant_creator --reason PATRON --until 2027-06-30 --email <address> --commit
+    python manage.py grant_creator --reason FOUNDING --joined-until <YYYY-MM-DD> --commit
 
 **Dry-run is the default**, like ``purge_expired_data``: it says what it would write and
 writes nothing until ``--commit``.
@@ -18,6 +19,11 @@ changes it. Run in bulk with a reason that carries an end date, the command woul
 turn a person who is free for ever into one who is free until a date. With the same reason,
 the end date and the note are updated.
 
+``--joined-until`` marks every account created on or before that day (the day itself
+included), **leaving out the seed characters**, and combines with the rule above: somebody
+already marked for another reason is skipped. With more than fifty people the output is the
+summary and the first ten lines, since a whole deployment may be marked at once.
+
 **The output holds no email address.** It names each person by their user code and lists
 the collections they own among those given; an address that has no account, and a code that
 is no collection, are reported and do not stop the rest.
@@ -28,7 +34,19 @@ from datetime import date
 from django.core.management.base import BaseCommand, CommandError
 
 from core.models import Collection, User
+from hosted.metrics import SEED_USER_CODES
 from hosted.models import CreatorGrant
+
+# Past this many people the lines per person are cut to the first few.
+LISTED_UP_TO = 50
+LISTED_WHEN_CUT = 10
+
+
+def _parse_day(value, option):
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise CommandError(f"{option} must be a date like 2027-06-30.") from exc
 
 
 class Command(BaseCommand):
@@ -54,6 +72,10 @@ class Command(BaseCommand):
             help="The email of an account. Repeatable.",
         )
         parser.add_argument(
+            "--joined-until",
+            help="Every account created on or before this day, YYYY-MM-DD (the seed ones aside).",
+        )
+        parser.add_argument(
             "--replace",
             action="store_true",
             help="Change the reason of a mark that already has another one.",
@@ -65,14 +87,14 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
-        if not options["collection"] and not options["email"]:
-            raise CommandError("Give at least one --collection or --email.")
-        until = None
-        if options["until"]:
-            try:
-                until = date.fromisoformat(options["until"])
-            except ValueError as exc:
-                raise CommandError("--until must be a date like 2027-06-30.") from exc
+        if not options["collection"] and not options["email"] and not options["joined_until"]:
+            raise CommandError("Give at least one --collection, --email or --joined-until.")
+        until = _parse_day(options["until"], "--until") if options["until"] else None
+        joined_until = (
+            _parse_day(options["joined_until"], "--joined-until")
+            if options["joined_until"]
+            else None
+        )
         if len(options["note"]) > CreatorGrant._meta.get_field("note").max_length:
             raise CommandError("--note is too long.")
 
@@ -104,12 +126,21 @@ class Command(BaseCommand):
                 continue
             people.setdefault(user.code, {"user": user, "collections": []})
 
+        if joined_until:
+            joined = User.objects.filter(created__lte=joined_until).exclude(
+                code__in=SEED_USER_CODES
+            )
+            for user in joined:
+                people.setdefault(user.code, {"user": user, "collections": []})
+
+        marks = {g.user_id: g for g in CreatorGrant.objects.filter(user__in=people)}
         created = updated = skipped = 0
+        lines = []
         for code, entry in sorted(people.items()):
-            existing = CreatorGrant.objects.filter(user=entry["user"]).first()
+            existing = marks.get(entry["user"].pk)
             if existing and existing.reason != options["reason"] and not options["replace"]:
                 skipped += 1
-                self.stdout.write(
+                lines.append(
                     self.style.WARNING(
                         f"{code}: has {existing.reason}, skipped; use --replace to change it"
                     )
@@ -131,7 +162,13 @@ class Command(BaseCommand):
             else:
                 created += 1
             owned = ", ".join(entry["collections"]) or "-"
-            self.stdout.write(f"{code}: {verb} ({options['reason']}); collections: {owned}")
+            lines.append(f"{code}: {verb} ({options['reason']}); collections: {owned}")
+
+        if len(people) > LISTED_UP_TO:
+            hidden = len(lines) - LISTED_WHEN_CUT
+            lines = lines[:LISTED_WHEN_CUT] + [f"... and {hidden} more not listed."]
+        for line in lines:
+            self.stdout.write(line)
 
         mode = "Written" if commit else "Dry run, nothing written"
         self.stdout.write(

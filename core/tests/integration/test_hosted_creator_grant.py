@@ -11,8 +11,10 @@ sits here). What it protects:
 - the endpoint tells a signed-in account its mark, and tells nothing of an expired one.
 """
 
+import re
 from datetime import date, timedelta
 from io import StringIO
+from pathlib import Path
 
 import pytest
 from django.core.management import call_command
@@ -21,7 +23,9 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from core.models import Collection, User
+from hosted.metrics import SEED_USER_CODES
 from hosted.models import CreatorGrant
+from hosted.terms import FOUNDING_CUTOFF
 
 URL = "/api/v1/hosted/me/creator-grant/"
 TODAY = date(2026, 11, 30)
@@ -251,6 +255,107 @@ class TestTheCommand:
             run("--reason", "FRIEND", "--email", "a@your-domain.test")
 
 
+def an_account(code, day, **extra):
+    return User.objects.create(
+        code=code, email=f"{code.lower()}@your-domain.test", created=day, **extra
+    )
+
+
+@pytest.mark.django_db
+class TestFoundingAccounts:
+    CUT = date(2026, 6, 15)
+
+    def test_the_reason_fits_its_column(self):
+        assert len("FOUNDING") <= CreatorGrant._meta.get_field("reason").max_length
+        assert "FOUNDING" in CreatorGrant.Reason.values
+
+    def test_the_day_itself_is_in_and_the_day_after_is_out(self):
+        on = an_account("ACC001", self.CUT)
+        before = an_account("ACC002", self.CUT - timedelta(days=1))
+        after = an_account("ACC003", self.CUT + timedelta(days=1))
+
+        run("--reason", "FOUNDING", "--joined-until", self.CUT.isoformat(), "--commit")
+
+        marked = set(CreatorGrant.objects.values_list("user_id", flat=True))
+        assert {on.pk, before.pk} <= marked
+        assert after.pk not in marked
+        assert CreatorGrant.objects.get(user=on).free_until is None
+
+    def test_the_seed_characters_are_left_out(self):
+        seed = an_account(sorted(SEED_USER_CODES)[0], self.CUT)
+        real = an_account("ACC001", self.CUT)
+
+        run("--reason", "FOUNDING", "--joined-until", self.CUT.isoformat(), "--commit")
+
+        assert not CreatorGrant.objects.filter(user=seed).exists()
+        assert CreatorGrant.objects.filter(user=real).exists()
+
+    def test_an_early_adopter_is_not_touched_without_replace(self):
+        early = an_account("ACC001", self.CUT)
+        CreatorGrant.objects.create(user=early, reason="EARLY_ADOPTER")
+        other = an_account("ACC002", self.CUT)
+
+        out = run("--reason", "FOUNDING", "--joined-until", self.CUT.isoformat(), "--commit")
+
+        assert CreatorGrant.objects.get(user=early).reason == "EARLY_ADOPTER"
+        assert CreatorGrant.objects.get(user=other).reason == "FOUNDING"
+        assert "has EARLY_ADOPTER, skipped" in out
+
+    def test_a_dry_run_writes_nothing(self):
+        an_account("ACC001", self.CUT)
+
+        out = run("--reason", "FOUNDING", "--joined-until", self.CUT.isoformat())
+
+        assert not CreatorGrant.objects.exists()
+        assert "Dry run" in out
+
+    def test_it_combines_with_a_collection(self, user):
+        a_collection("COL001", user)
+        an_account("ACC001", self.CUT)
+
+        run(
+            "--reason", "FOUNDING", "--joined-until", self.CUT.isoformat(),
+            "--collection", "COL001", "--commit",
+        )  # fmt: skip
+
+        marked = set(CreatorGrant.objects.values_list("user_id", flat=True))
+        assert marked == {user.pk, "ACC001"}
+
+    def test_a_date_that_is_not_one_is_refused(self):
+        with pytest.raises(CommandError):
+            run("--reason", "FOUNDING", "--joined-until", "yesterday")
+
+    def test_with_many_people_only_the_summary_and_the_first_ten_are_listed(self):
+        for number in range(60):
+            an_account(f"M{number:05d}", self.CUT)
+
+        out = run("--reason", "FOUNDING", "--joined-until", self.CUT.isoformat(), "--commit")
+
+        listed = [line for line in out.splitlines() if "collections:" in line]
+        assert len(listed) == 10
+        assert "60 people" in out
+        assert "more not listed" in out
+
+    def test_with_few_people_every_one_is_listed(self):
+        for number in range(5):
+            an_account(f"F{number:05d}", self.CUT)
+
+        out = run("--reason", "FOUNDING", "--joined-until", self.CUT.isoformat())
+
+        assert len([line for line in out.splitlines() if "collections:" in line]) == 5
+
+
+class TestTheCutoffIsTheSameOnBothSides:
+    def test_the_server_and_the_page_name_the_same_day(self):
+        source = (
+            Path(__file__).resolve().parents[3] / "frontend/src/deployment/foundingCutoff.js"
+        ).read_text()
+        written = re.search(r"FOUNDING_CUTOFF = '(\d{4}-\d{2}-\d{2})'", source)
+
+        assert written, "FOUNDING_CUTOFF not found in foundingCutoff.js"
+        assert written.group(1) == FOUNDING_CUTOFF.isoformat()
+
+
 @pytest.mark.django_db
 class TestTheEndpoint:
     def test_without_a_session_it_is_a_401(self, api_client):
@@ -269,6 +374,11 @@ class TestTheEndpoint:
             "reason": "EARLY_ADOPTER",
             "free_until": None,
         }
+
+    def test_a_founding_account_is_told_as_such(self, authenticated_client, user):
+        CreatorGrant.objects.create(user=user, reason="FOUNDING")
+
+        assert authenticated_client.get(URL).json() == {"reason": "FOUNDING", "free_until": None}
 
     def test_a_mark_with_a_date_says_it(self, authenticated_client, user):
         CreatorGrant.objects.create(user=user, reason="PATRON", free_until=date(2099, 6, 30))

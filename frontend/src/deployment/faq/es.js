@@ -27,6 +27,8 @@
  * a sentence we invent.
  */
 
+import { cutoffLong } from '../foundingCutoff';
+
 export default [
   {
     id: 'que-es',
@@ -36,7 +38,7 @@ export default [
   {
     id: 'precio',
     q: '¿Cuánto cuesta?',
-    a: 'Nada, mientras OIUEEI está en pruebas. Las cuentas creadas durante la alfa y la beta seguirán siendo gratuitas aunque más adelante haya un plan de pago para las cuentas nuevas — está escrito en el término 3 de las condiciones. Todavía no hay precios que anunciar; cuando los haya se dirán aquí y en las condiciones antes que en ningún otro sitio.',
+    a: `Nada mientras OIUEEI está en pruebas. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces. Las cuentas creadas hasta el ${cutoffLong('es')} siguen siendo gratuitas (término 3 de las condiciones).`,
     link: { to: '/legal', label: 'Leer las condiciones' },
   },
   {

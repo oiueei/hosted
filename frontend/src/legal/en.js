@@ -3,6 +3,8 @@
 // injected from VITE_LEGAL_OPERATOR / _NIF / _ADDRESS at build time (Vite
 // static replacement — see frontend/scripts/check-legal-env.mjs), so the NIF
 // and postal address are never committed as source.
+import { cutoffLong } from '../deployment/foundingCutoff';
+
 export default `
 # Our commitment
 
@@ -52,7 +54,7 @@ OIUEEI is a personal project: there is no company behind it. I am its creator, m
 
 1. **What it is.** OIUEEI is a platform for sharing things between people who know each other. It is in **alpha**: nothing is finished and you will find rough edges.
 2. **Your account.** You sign in with magic links by email; use an address you can read. You can delete your account at any time, from your profile.
-3. **Price.** While OIUEEI is in testing (alpha and beta) the service is **free**, and accounts created during this stage stay free. A paid plan for new accounts is planned for later; prices will be announced here, and in these terms, with notice, before anywhere else.
+3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on. Accounts created up to ${cutoffLong('en')} stay free, as the previous version of this term said.
 4. **Continuity.** The tools to export your data already exist: from your profile, whenever you like, yours in one file and — if you run a group — the whole group (its things, its members, the history). If OIUEEI were ever to close, I will give at least **90 days' notice**, ample time to move it to another platform or self-host the application from GitHub (the licence allows it).
 5. **Your content.** It is yours and you are responsible for it. Don't publish anything illegal, harmful or that isn't yours to publish. There is a report button, and I may remove content that breaks these rules.
 6. **Between people.** Exchanges (gifts, sales, loans, rentals, on-site reservations) are agreements between users: OIUEEI is not a party to them, processes no payments and does not guarantee transactions. A **deposit** written on a listing is information the two people agree between themselves: OIUEEI does not charge it, hold it, move it, or guarantee that it comes back.
@@ -67,5 +69,5 @@ OIUEEI is open source software under the **EUPL-1.2**, a strong copyleft licence
 
 ---
 
-*Last updated: 3 November 2026.*
+*Last updated: ${cutoffLong('en')}.*
 `;

@@ -96,6 +96,8 @@ class CreatorGrant(models.Model):
 
     - ``EARLY_ADOPTER``: somebody the operator invited in person at the start. Free for
       ever, so ``free_until`` is empty.
+    - ``FOUNDING``: an account created before the conditions changed (`terms.py`), kept
+      free as those conditions promised. Free for ever too.
     - ``BETA``: somebody who created during the beta. Free until a date.
     - ``PATRON``: somebody who backed the project. Free until a date that follows from what
       they contributed.
@@ -107,6 +109,7 @@ class CreatorGrant(models.Model):
 
     class Reason(models.TextChoices):
         EARLY_ADOPTER = "EARLY_ADOPTER", "Early adopter"
+        FOUNDING = "FOUNDING", "Founding account"
         BETA = "BETA", "Beta"
         PATRON = "PATRON", "Patron"
         COMP = "COMP", "Complimentary"
