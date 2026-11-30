@@ -28,9 +28,17 @@ from django.utils import timezone
 from core.management.commands.device_share import _cell, weekly_device_share
 from core.management.commands.seed_data.common import USERS as _SEED_USERS
 from core.models import FAQ, BookingPeriod, Collection, DailyActivity, Event, Thing, User
+from core.services.collection_slugs import recently_named
 from core.services.invitation_service import invitation_acceptance
 from hosted.emails import send_stats_summary_email
-from hosted.metrics import WEEK_TZ, cohorts_as_of, cycle_as_of, real_events, retired_orphans
+from hosted.metrics import (
+    WEEK_TZ,
+    cohorts_as_of,
+    cycle_as_of,
+    real_events,
+    retired_orphans,
+    week_bounds,
+)
 from hosted.models import AccessInterest, CreatorValidation, Milestone, WeeklySnapshot
 
 SEED_USER_CODES = frozenset(u["code"] for u in _SEED_USERS)
@@ -148,6 +156,7 @@ def build_report():
     sections = [
         _users_section(real, creators, guests),
         _collections_section(creators, guests),
+        _new_names_section(p),
         _things_section(real_list),
         _holds_section(real_list, guests),
         _history_section(events, now),
@@ -205,6 +214,94 @@ def _collections_section(creators, guests):
             ("Avg guests brought per creator", _avg(guests_per_creator, n_creators)),
         ],
     }
+
+
+# Most collections the "new names" section lists; the rest are counted in a last row.
+NEW_NAMES_MAX_ROWS = 100
+
+
+def _new_names_section(partition=None):
+    """The web addresses (`/c/<name>`) given, changed or removed in the last closed ISO week.
+
+    Read live from ``recently_named`` (the product's own log of changes), so nothing is
+    stored in the series. The week is the one the devices and interest sections read, in
+    ``WEEK_TZ``: Monday 00:00 up to, not including, the next Monday 00:00. Demo is left out
+    like everywhere else: onboarding collections and the seed characters' (the function
+    returns every change and filters nothing). Collections are shown by their name and
+    their owner by code, never by address.
+    """
+    p = partition or _partition()
+    creators = p["creators"]
+    local = timezone.now().astimezone(WEEK_TZ).date()
+    week_start = local - timedelta(days=local.weekday()) - timedelta(weeks=1)
+    start, cutoff = week_bounds(week_start)
+
+    changes = [
+        c
+        for c in recently_named(start, cutoff)
+        if not c["is_onboarding"] and c["owner_code"] in creators
+    ]
+    # One entry per collection, in the order of its first change this week.
+    by_collection = {}
+    for change in changes:
+        by_collection.setdefault(change["collection_code"], []).append(change)
+
+    new_names = sum(1 for c in changes if c["slug"] and not c["previous"])
+    renamed = sum(1 for c in changes if c["slug"] and c["previous"])
+    real = Collection.objects.filter(is_onboarding=False, owner_id__in=creators)
+    named = real.filter(slugs__is_current=True).distinct().count()
+
+    rows = [
+        ("New names", new_names),
+        ("Renamed", renamed),
+        ("Real collections with a name", f"{named} / {real.count()}"),
+    ]
+    for history in list(by_collection.values())[:NEW_NAMES_MAX_ROWS]:
+        rows.append(_new_name_row(history))
+    if len(by_collection) > NEW_NAMES_MAX_ROWS:
+        rows.append((f"…and {len(by_collection) - NEW_NAMES_MAX_ROWS} more", "not listed"))
+    if not by_collection:
+        rows.append(("no new names", "—"))
+
+    year, week, _ = week_start.isocalendar()
+    return {
+        "title": "New collection names (last week)",
+        "rows": rows,
+        "note": (
+            f"ISO week {year}-W{week:02d}. New names and renamed count changes; the list has "
+            "one line per collection, with the whole chain of the week. A name is removed by "
+            "deleting it in the Collection admin: it then stays in quarantine for 90 days "
+            "(Retired slugs in the admin lets the end date be extended)."
+        ),
+    }
+
+
+def _new_name_row(history):
+    """One collection's week: ``/c/<name>`` → kind, who may see it, owner code, what happened.
+
+    ``history`` is its changes of the week, oldest first. The name shown is the one it ends
+    the week with, or the last one it had (and "removed") when it ends with none. A name
+    that came into being this week reads ``new``; one that already had a name reads the
+    chain it went through; a collection that only lost its name says so.
+    """
+    first, last = history[0], history[-1]
+    chain = [first["previous"], *(c["slug"] for c in history)]
+    chain = [name for name in chain if name]
+    removed = not last["slug"]
+    shown = last["slug"] or (chain[-1] if chain else "")
+    label = f"/c/{shown}" + (" (removed)" if removed else "")
+
+    renames = any(c["slug"] and c["previous"] for c in history)
+    path = " → ".join(chain)
+    if not first["previous"]:
+        story = "new" + (f", then renamed {path}" if renames else "")
+    elif renames:
+        story = f"renamed from {path}"
+    else:
+        story = "removed"
+    visibility = "public" if first["visibility"] == Collection.Visibility.PUBLIC else "closed"
+    value = f"{first['kind'].lower()}, {visibility}, {first['owner_code']}, {story}"
+    return label, value
 
 
 def _things_section(real_list):

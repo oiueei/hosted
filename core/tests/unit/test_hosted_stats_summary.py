@@ -11,8 +11,10 @@ from django.utils import timezone
 
 from core.management.commands.seed_data import common as seed_common
 from core.models import FAQ, BookingPeriod, Collection, DailyActivity, Event, Thing, User
+from core.models.collection_slug import CollectionSlug, CollectionSlugChange
 from core.models.invitation_record import InvitationRecord
-from core.tests.unit.hosted_story import LALA, adds, creates, joins, log, person
+from core.services.collection_slugs import set_slug
+from core.tests.unit.hosted_story import LALA, adds, creates, joins, log, madrid, person
 from hosted.management.commands.stats_summary import _fraction, build_report
 from hosted.metrics import METRIC_KEYS, cycle_as_of
 from hosted.models import Milestone, WeeklySnapshot
@@ -884,3 +886,234 @@ class TestTheInterestSection:
         assert INTEREST in message.body
         assert "20 seen · 4 asked (20%)" in message.body
         assert INTEREST in message.alternatives[0][0]
+
+
+NEW_NAMES = "New collection names (last week)"
+
+
+@pytest.mark.django_db
+class TestTheNewNamesSection:
+    """The Monday email says which web addresses (`/c/<name>`) were given, changed or removed."""
+
+    NOW = "2026-10-21 12:00"  # Wednesday of ISO week 43; the last closed week is 42 (12–18 Oct).
+    LONG_AGO = madrid(date(2026, 8, 20))  # before the week, and out of the 30-day limits
+
+    def _report(self):
+        with time_machine.travel(self.NOW, tick=False):
+            return build_report()
+
+    def _named(self, owner, code, *names, kind="LIBRARY", visibility="PUBLIC", **kwargs):
+        """A real collection that goes through ``names`` — ``(name, when)`` pairs."""
+        collection = Collection.objects.create(
+            code=code,
+            owner=owner,
+            headline="Real",
+            kind=kind,
+            visibility=visibility,
+            **{"is_onboarding": False, **kwargs},
+        )
+        for name, when in names:
+            set_slug(collection, name, now=when)
+        return collection
+
+    def _lines(self, sections):
+        """The collections listed, by label: everything after the three summary rows."""
+        return dict(_section(sections, NEW_NAMES)["rows"][3:])
+
+    def test_a_name_given_this_week_is_one_line_with_the_kind_the_visibility_and_the_owner(
+        self, user
+    ):
+        self._named(user, "RC0001", ("casa-del-mig", madrid(date(2026, 10, 14))))
+
+        sections = self._report()
+
+        assert self._lines(sections) == {"/c/casa-del-mig": f"library, public, {user.code}, new"}
+        assert _row(sections, NEW_NAMES, "New names") == 1
+        assert _row(sections, NEW_NAMES, "Renamed") == 0
+
+    def test_a_closed_stall_and_a_shed_say_so(self, user):
+        self._named(
+            user,
+            "RC0001",
+            ("tienda", madrid(date(2026, 10, 14))),
+            kind="STALL",
+            visibility="PRIVATE",
+        )
+        self._named(user, "RC0002", ("cobertizo", madrid(date(2026, 10, 15))), kind="SHED")
+
+        lines = self._lines(self._report())
+
+        assert lines["/c/tienda"] == f"stall, closed, {user.code}, new"
+        assert lines["/c/cobertizo"] == f"shed, public, {user.code}, new"
+
+    def test_the_week_includes_monday_at_midnight_and_sunday_at_one_minute_to_it(self, user):
+        self._named(user, "RC0001", ("first-moment", madrid(date(2026, 10, 12), 0, 0)))
+        self._named(user, "RC0002", ("last-minute", madrid(date(2026, 10, 18), 23, 59)))
+
+        assert set(self._lines(self._report())) == {"/c/first-moment", "/c/last-minute"}
+
+    def test_the_minute_before_the_week_and_the_one_after_it_are_another_weeks(self, user):
+        self._named(user, "RC0001", ("the-week-before", madrid(date(2026, 10, 11), 23, 59)))
+        self._named(user, "RC0002", ("the-next-week", madrid(date(2026, 10, 19), 0, 0)))
+
+        sections = self._report()
+
+        assert self._lines(sections) == {"no new names": "—"}
+        assert _row(sections, NEW_NAMES, "New names") == 0
+
+    def test_a_rename_says_what_it_was_and_counts_as_renamed_not_new(self, user):
+        self._named(
+            user, "RC0001", ("old-name", self.LONG_AGO), ("new-name", madrid(date(2026, 10, 14)))
+        )
+
+        sections = self._report()
+
+        assert self._lines(sections) == {
+            "/c/new-name": f"library, public, {user.code}, renamed from old-name → new-name"
+        }
+        assert _row(sections, NEW_NAMES, "New names") == 0
+        assert _row(sections, NEW_NAMES, "Renamed") == 1
+
+    def test_three_changes_of_one_collection_are_one_line_with_the_whole_chain(self, user):
+        self._named(
+            user,
+            "RC0001",
+            ("alpha", self.LONG_AGO),
+            ("beta", madrid(date(2026, 10, 13))),
+            ("gamma", madrid(date(2026, 10, 14))),
+            ("delta", madrid(date(2026, 10, 15))),
+        )
+
+        sections = self._report()
+
+        assert self._lines(sections) == {
+            "/c/delta": f"library, public, {user.code}, renamed from alpha → beta → gamma → delta"
+        }
+        assert _row(sections, NEW_NAMES, "Renamed") == 3
+
+    def test_a_name_given_and_changed_in_the_same_week_still_reads_as_new(self, user):
+        self._named(
+            user,
+            "RC0001",
+            ("first", madrid(date(2026, 10, 13))),
+            ("second", madrid(date(2026, 10, 14))),
+        )
+
+        sections = self._report()
+
+        assert self._lines(sections) == {
+            "/c/second": f"library, public, {user.code}, new, then renamed first → second"
+        }
+        assert _row(sections, NEW_NAMES, "New names") == 1
+        assert _row(sections, NEW_NAMES, "Renamed") == 1
+
+    def test_a_name_taken_away_keeps_the_last_one_and_says_removed(self, user):
+        self._named(user, "RC0001", ("gone-name", self.LONG_AGO), ("", madrid(date(2026, 10, 14))))
+
+        sections = self._report()
+
+        assert self._lines(sections) == {
+            "/c/gone-name (removed)": f"library, public, {user.code}, removed"
+        }
+        assert _row(sections, NEW_NAMES, "New names") == 0
+        assert _row(sections, NEW_NAMES, "Renamed") == 0
+
+    def test_lines_come_in_the_order_of_each_collections_first_change(self, user):
+        self._named(user, "RC0001", ("late-one", madrid(date(2026, 10, 16))))
+        self._named(user, "RC0002", ("early-one", madrid(date(2026, 10, 13))))
+
+        assert list(self._lines(self._report())) == ["/c/early-one", "/c/late-one"]
+
+    def test_demo_collections_and_the_characters_are_left_out(self, user):
+        self._named(user, "RC0001", ("a-real-one", madrid(date(2026, 10, 14))))
+        self._named(user, "ONB001", ("a-demo-one", madrid(date(2026, 10, 14))), is_onboarding=True)
+        lala = person(LALA)
+        self._named(lala, "SEED01", ("a-seed-one", madrid(date(2026, 10, 14))))
+
+        sections = self._report()
+
+        assert set(self._lines(sections)) == {"/c/a-real-one"}
+        assert _row(sections, NEW_NAMES, "New names") == 1
+
+    def test_a_week_with_nothing_says_so_and_counts_zero(self, user):
+        _real_collection(user)
+
+        sections = self._report()
+
+        assert _row(sections, NEW_NAMES, "New names") == 0
+        assert _row(sections, NEW_NAMES, "Renamed") == 0
+        assert _row(sections, NEW_NAMES, "no new names") == "—"
+
+    def test_it_counts_the_real_collections_that_have_a_name_over_all_the_real_ones(self, user):
+        self._named(user, "RC0001", ("named-one", self.LONG_AGO))
+        _real_collection(user, code="RC0002")
+        self._named(user, "ONB001", ("a-demo-one", self.LONG_AGO), is_onboarding=True)
+        removed = self._named(user, "RC0003", ("named-then-not", self.LONG_AGO))
+        set_slug(removed, "", now=self.LONG_AGO + timedelta(days=1))
+
+        assert _row(self._report(), NEW_NAMES, "Real collections with a name") == "1 / 3"
+
+    def test_owners_are_named_by_code_and_never_by_address(self, user):
+        self._named(user, "RC0001", ("casa-del-mig", madrid(date(2026, 10, 14))))
+
+        section = _section(self._report(), NEW_NAMES)
+        text = " ".join(f"{label} {value}" for label, value in section["rows"])
+
+        assert user.code in text
+        assert user.email not in text
+        assert "@" not in text
+
+    def test_after_a_hundred_collections_the_rest_are_counted_in_a_last_line(self, user):
+        when = madrid(date(2026, 10, 14))
+        Collection.objects.bulk_create(
+            [
+                Collection(code=f"BC{n:04d}", owner=user, headline="Real", is_onboarding=False)
+                for n in range(101)
+            ]
+        )
+        CollectionSlugChange.objects.bulk_create(
+            [
+                CollectionSlugChange(collection_id=f"BC{n:04d}", slug=f"name-{n:03d}", at=when)
+                for n in range(101)
+            ]
+        )
+
+        rows = _section(self._report(), NEW_NAMES)["rows"]
+
+        listed = [label for label, _ in rows[3:] if label.startswith("/c/")]
+        assert len(listed) == 100
+        assert rows[-1] == ("…and 1 more", "not listed")
+        # The counts above the list are of every change, listed or not.
+        assert _row(self._report(), NEW_NAMES, "New names") == 101
+
+    def test_the_note_says_which_week_and_how_a_name_is_removed(self):
+        note = _section(self._report(), NEW_NAMES)["note"]
+
+        assert "2026-W42" in note
+        assert "Collection admin" in note
+        assert "90 days" in note
+        assert "Retired slugs" in note
+
+    def test_it_comes_right_after_the_collections_section_and_is_not_in_the_series(self):
+        titles = _titles(self._report())
+
+        assert titles.index(NEW_NAMES) == titles.index("Collections (real)") + 1
+        assert not any("name" in key for key in METRIC_KEYS)
+
+    def test_what_a_row_carries_is_escaped_in_the_email(self, user, monkeypatch):
+        monkeypatch.setenv("STATS_EMAIL", "ops@your-domain.test")
+        collection = _real_collection(user, code="RC0001", kind="LIBRARY", visibility="PUBLIC")
+        CollectionSlug.objects.create(slug="x-y", collection=collection, is_current=True)
+        CollectionSlugChange.objects.create(
+            collection=collection, slug="<b>x&y", at=madrid(date(2026, 10, 14))
+        )
+
+        with time_machine.travel(self.NOW, tick=False):
+            call_command("stats_summary", "--email", stdout=StringIO())
+
+        message = mail.outbox[-1]
+        html = message.alternatives[0][0]
+        assert NEW_NAMES in message.body and NEW_NAMES in html
+        assert "/c/<b>x&y" in message.body
+        assert "/c/&lt;b&gt;x&amp;y" in html
+        assert "<b>x&y" not in html
