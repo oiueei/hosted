@@ -12,6 +12,12 @@ curate it with them: the mark is a person's, and only the person who owns a coll
 the one who creates there. Two collections of the same owner are one mark. The command is
 idempotent: a person who already has a mark has it updated, not doubled.
 
+**A mark of another reason is never changed unless it is asked for.** Somebody who already
+has a mark for a different reason is skipped, and the output says so; ``--replace`` is what
+changes it. Run in bulk with a reason that carries an end date, the command would otherwise
+turn a person who is free for ever into one who is free until a date. With the same reason,
+the end date and the note are updated.
+
 **The output holds no email address.** It names each person by their user code and lists
 the collections they own among those given; an address that has no account, and a code that
 is no collection, are reported and do not stop the rest.
@@ -46,6 +52,11 @@ class Command(BaseCommand):
             action="append",
             default=[],
             help="The email of an account. Repeatable.",
+        )
+        parser.add_argument(
+            "--replace",
+            action="store_true",
+            help="Change the reason of a mark that already has another one.",
         )
         parser.add_argument(
             "--commit",
@@ -93,9 +104,17 @@ class Command(BaseCommand):
                 continue
             people.setdefault(user.code, {"user": user, "collections": []})
 
-        created = updated = 0
+        created = updated = skipped = 0
         for code, entry in sorted(people.items()):
             existing = CreatorGrant.objects.filter(user=entry["user"]).first()
+            if existing and existing.reason != options["reason"] and not options["replace"]:
+                skipped += 1
+                self.stdout.write(
+                    self.style.WARNING(
+                        f"{code}: has {existing.reason}, skipped; use --replace to change it"
+                    )
+                )
+                continue
             verb = "update" if existing else "create"
             if commit:
                 CreatorGrant.objects.update_or_create(
@@ -116,7 +135,8 @@ class Command(BaseCommand):
 
         mode = "Written" if commit else "Dry run, nothing written"
         self.stdout.write(
-            f"{mode}: {len(people)} people ({created} new, {updated} already marked)."
+            f"{mode}: {len(people)} people ({created} new, {updated} already marked, "
+            f"{skipped} skipped)."
         )
-        if not commit and people:
+        if not commit and created + updated:
             self.stdout.write("Run again with --commit to write them.")

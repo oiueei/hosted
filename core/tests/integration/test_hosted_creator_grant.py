@@ -118,11 +118,68 @@ class TestTheCommand:
         a_collection("COL001", user)
         run("--reason", "BETA", "--until", "2027-01-31", "--collection", "COL001", "--commit")
 
-        out = run("--reason", "EARLY_ADOPTER", "--collection", "COL001", "--note", "x", "--commit")
+        out = run("--reason", "BETA", "--collection", "COL001", "--note", "x", "--commit")
 
         grant = CreatorGrant.objects.get(user=user)
-        assert (grant.reason, grant.free_until, grant.note) == ("EARLY_ADOPTER", None, "x")
+        assert (grant.reason, grant.free_until, grant.note) == ("BETA", None, "x")
+        assert CreatorGrant.objects.count() == 1
         assert "updated" in out
+
+    def test_a_mark_of_another_reason_is_left_alone_and_said_so(self, user):
+        a_collection("COL001", user)
+        CreatorGrant.objects.create(user=user, reason="EARLY_ADOPTER")
+
+        out = run(
+            "--reason", "BETA", "--until", "2027-01-31", "--collection", "COL001", "--commit"
+        )  # fmt: skip
+
+        grant = CreatorGrant.objects.get(user=user)
+        assert (grant.reason, grant.free_until) == ("EARLY_ADOPTER", None)
+        assert f"{user.code}: has EARLY_ADOPTER, skipped; use --replace to change it" in out
+        assert "1 skipped" in out
+
+    def test_replace_changes_the_reason_of_a_mark_that_has_another(self, user):
+        a_collection("COL001", user)
+        CreatorGrant.objects.create(user=user, reason="EARLY_ADOPTER")
+
+        run(
+            "--reason", "BETA", "--until", "2027-01-31",
+            "--collection", "COL001", "--replace", "--commit",
+        )  # fmt: skip
+
+        grant = CreatorGrant.objects.get(user=user)
+        assert (grant.reason, grant.free_until) == ("BETA", date(2027, 1, 31))
+
+    def test_the_same_reason_updates_the_date_and_the_note(self, user):
+        a_collection("COL001", user)
+        CreatorGrant.objects.create(user=user, reason="BETA", free_until=date(2027, 1, 31))
+
+        out = run(
+            "--reason", "BETA", "--until", "2027-03-31", "--note", "later",
+            "--collection", "COL001", "--commit",
+        )  # fmt: skip
+
+        grant = CreatorGrant.objects.get(user=user)
+        assert (grant.free_until, grant.note) == (date(2027, 3, 31), "later")
+        assert "skipped" not in out.replace("0 skipped", "")
+
+    def test_a_dry_run_changes_nothing_even_with_replace(self, user):
+        a_collection("COL001", user)
+        CreatorGrant.objects.create(user=user, reason="EARLY_ADOPTER")
+
+        run("--reason", "BETA", "--collection", "COL001", "--replace")
+
+        assert CreatorGrant.objects.get(user=user).reason == "EARLY_ADOPTER"
+
+    def test_the_others_in_the_same_run_are_still_marked(self, user, user2):
+        a_collection("COL001", user)
+        a_collection("COL002", user2)
+        CreatorGrant.objects.create(user=user, reason="EARLY_ADOPTER")
+
+        run("--reason", "BETA", "--collection", "COL001", "--collection", "COL002", "--commit")
+
+        assert CreatorGrant.objects.get(user=user).reason == "EARLY_ADOPTER"
+        assert CreatorGrant.objects.get(user=user2).reason == "BETA"
 
     def test_an_end_date_is_kept(self, user):
         a_collection("COL001", user)
