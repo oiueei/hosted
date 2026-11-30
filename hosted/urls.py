@@ -6,7 +6,7 @@ upstream owns and evolves — is never edited here. See SELF_HOSTING.md §1.
 
 from django.urls import path
 
-from .views import ContactRedirect, NewCollectionRedirect, PopInView
+from .views import ContactRedirect, CreatorGrantView, NewCollectionRedirect, PopInView
 
 app_name = "hosted"
 
@@ -16,6 +16,8 @@ urlpatterns = [
     # share to /auth/join/ when the open door left the standalone; here the old
     # URL goes on answering, served by the view that actually does the old thing.
     path("api/v1/auth/pop-in/", PopInView.as_view(), name="pop-in"),
+    # Whether the signed-in account creates for free (the beta notice on `/new` reads it).
+    path("api/v1/hosted/me/creator-grant/", CreatorGrantView.as_view(), name="creator-grant"),
     # The old addresses of "Request access" (the page, the Tally redirect and the two sections
     # of the page that explained how to ask) go to `/new`. Each is declared with and without
     # the trailing slash, and on purpose: Django's APPEND_SLASH never rescues the slash-less

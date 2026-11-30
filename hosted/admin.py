@@ -13,7 +13,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 
 from .emails import send_creator_validation_decision_email
-from .models import AccessInterest, CreatorValidation, Milestone, WeeklySnapshot
+from .models import AccessInterest, CreatorGrant, CreatorValidation, Milestone, WeeklySnapshot
 
 # What the two free-text columns say for a row the operator creates by hand and leaves them
 # empty in. The request itself was written in a Tally form and lives there (see `tally.py`);
@@ -148,6 +148,22 @@ class CreatorValidationAdmin(admin.ModelAdmin):
             f"{queryset.count()} request(s) marked {status}; {told} answered by email.",
             messages.SUCCESS,
         )
+
+
+@admin.register(CreatorGrant)
+class CreatorGrantAdmin(admin.ModelAdmin):
+    """Who creates for free and until when, one row per person.
+
+    Find the account by its email (autocomplete: `core.UserAdmin` searches `email`), pick
+    the reason and, unless it is for ever, the last free day. The `grant_creator` command
+    makes rows in bulk from collection codes.
+    """
+
+    list_display = ("user", "reason", "free_until", "created")
+    list_filter = ("reason",)
+    search_fields = ("user__email",)
+    autocomplete_fields = ("user",)
+    ordering = ("-created",)
 
 
 @admin.register(Milestone)

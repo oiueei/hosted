@@ -1,0 +1,252 @@
+"""Who creates for free here: the mark, the command that gives it and the endpoint that says it.
+
+**Tests code that is not in the standalone** (see `test_hosted_popin.py` for why the file
+sits here). What it protects:
+
+- the mark is **per person** (one row each) and says on which days it holds: no end date is
+  for ever, and the end date itself is still free;
+- the command gives the mark to the **owner** of each collection and to nobody who merely
+  curates it, writes nothing without `--commit`, never prints an email address, and a code
+  that is no collection does not stop the others;
+- the endpoint tells a signed-in account its mark, and tells nothing of an expired one.
+"""
+
+from datetime import date, timedelta
+from io import StringIO
+
+import pytest
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.db import IntegrityError, transaction
+from django.utils import timezone
+
+from core.models import Collection, User
+from hosted.models import CreatorGrant
+
+URL = "/api/v1/hosted/me/creator-grant/"
+TODAY = date(2026, 11, 30)
+
+
+def run(*args):
+    out = StringIO()
+    call_command("grant_creator", *args, stdout=out)
+    return out.getvalue()
+
+
+def a_collection(code, owner, **extra):
+    return Collection.objects.create(code=code, owner=owner, headline=f"Group {code}", **extra)
+
+
+@pytest.mark.django_db
+class TestTheMark:
+    def test_with_no_end_date_it_holds_for_ever(self, user):
+        grant = CreatorGrant.objects.create(user=user, reason="EARLY_ADOPTER")
+
+        assert grant.is_active(TODAY)
+        assert grant.is_active(date(2099, 1, 1))
+
+    def test_the_end_date_itself_is_still_free_and_the_day_after_is_not(self, user):
+        grant = CreatorGrant.objects.create(user=user, reason="BETA", free_until=TODAY)
+
+        assert grant.is_active(TODAY)
+        assert grant.is_active(TODAY - timedelta(days=1))
+        assert not grant.is_active(TODAY + timedelta(days=1))
+
+    def test_a_person_has_one_mark_and_not_two(self, user):
+        CreatorGrant.objects.create(user=user, reason="BETA")
+
+        with pytest.raises(IntegrityError), transaction.atomic():
+            CreatorGrant.objects.create(user=user, reason="PATRON")
+
+    def test_it_is_reachable_from_the_person(self, user):
+        grant = CreatorGrant.objects.create(user=user, reason="COMP", note="a favour")
+
+        assert user.creator_grant == grant
+
+    def test_the_longest_reason_fits_its_column(self, user):
+        longest = max(CreatorGrant.Reason.values, key=len)
+        field = CreatorGrant._meta.get_field("reason")
+
+        assert len(longest) <= field.max_length
+        assert len(CreatorGrant.objects.create(user=user, reason=longest).reason) <= 14
+
+    def test_a_code_is_six_characters(self, user):
+        assert len(CreatorGrant.objects.create(user=user, reason="BETA").code) == 6
+
+
+@pytest.mark.django_db
+class TestTheCommand:
+    def test_the_owner_of_a_collection_gets_the_mark(self, user):
+        a_collection("COL001", user)
+
+        run("--reason", "EARLY_ADOPTER", "--collection", "COL001", "--commit")
+
+        grant = CreatorGrant.objects.get(user=user)
+        assert (grant.reason, grant.free_until) == ("EARLY_ADOPTER", None)
+
+    def test_somebody_who_only_curates_does_not(self, user, user2):
+        collection = a_collection("COL001", user)
+        collection.co_owners.add(user2)
+        collection.invites.add(user2)
+
+        run("--reason", "EARLY_ADOPTER", "--collection", "COL001", "--commit")
+
+        assert CreatorGrant.objects.filter(user=user).exists()
+        assert not CreatorGrant.objects.filter(user=user2).exists()
+
+    def test_two_collections_of_the_same_owner_are_one_mark(self, user):
+        a_collection("COL001", user)
+        a_collection("COL002", user)
+
+        out = run(
+            "--reason", "BETA", "--collection", "COL001", "--collection", "COL002", "--commit"
+        )
+
+        assert CreatorGrant.objects.filter(user=user).count() == 1
+        assert "COL001, COL002" in out
+
+    def test_without_commit_nothing_is_written(self, user):
+        a_collection("COL001", user)
+
+        out = run("--reason", "EARLY_ADOPTER", "--collection", "COL001")
+
+        assert not CreatorGrant.objects.exists()
+        assert "Dry run" in out
+        assert "--commit" in out
+
+    def test_running_it_again_updates_the_mark_and_does_not_double_it(self, user):
+        a_collection("COL001", user)
+        run("--reason", "BETA", "--until", "2027-01-31", "--collection", "COL001", "--commit")
+
+        out = run("--reason", "EARLY_ADOPTER", "--collection", "COL001", "--note", "x", "--commit")
+
+        grant = CreatorGrant.objects.get(user=user)
+        assert (grant.reason, grant.free_until, grant.note) == ("EARLY_ADOPTER", None, "x")
+        assert "updated" in out
+
+    def test_an_end_date_is_kept(self, user):
+        a_collection("COL001", user)
+
+        run("--reason", "PATRON", "--until", "2027-06-30", "--collection", "COL001", "--commit")
+
+        assert CreatorGrant.objects.get(user=user).free_until == date(2027, 6, 30)
+
+    def test_a_code_that_is_no_collection_is_reported_and_the_rest_go_on(self, user):
+        a_collection("COL001", user)
+
+        out = run(
+            "--reason", "BETA", "--collection", "NOPE00", "--collection", "COL001", "--commit"
+        )
+
+        assert "NOPE00" in out
+        assert CreatorGrant.objects.filter(user=user).exists()
+
+    def test_an_email_gives_the_mark_to_that_account(self, user):
+        run("--reason", "COMP", "--email", user.email.upper(), "--commit")
+
+        assert CreatorGrant.objects.filter(user=user, reason="COMP").exists()
+
+    def test_an_address_with_no_account_is_reported_and_the_rest_go_on(self, user):
+        out = run(
+            "--reason",
+            "COMP",
+            "--email",
+            "nobody@your-domain.test",
+            "--email",
+            user.email,
+            "--commit",
+        )
+
+        assert CreatorGrant.objects.count() == 1
+        assert "skipped" in out
+
+    def test_the_output_never_holds_an_email_address(self, user, user2):
+        a_collection("COL001", user)
+        a_collection("COL002", user2)
+
+        out = run(
+            "--reason", "EARLY_ADOPTER",
+            "--collection", "COL001",
+            "--collection", "COL002",
+            "--email", user.email,
+            "--email", "nobody@your-domain.test",
+            "--commit",
+        )  # fmt: skip
+
+        assert "@" not in out
+        assert user.email not in out and user2.email not in out
+        assert user.code in out and user2.code in out
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            ["--reason", "BETA"],
+            ["--reason", "BETA", "--until", "30/06/2027", "--email", "a@your-domain.test"],
+            ["--reason", "BETA", "--note", "x" * 257, "--email", "a@your-domain.test"],
+        ],
+    )
+    def test_arguments_that_make_no_sense_are_refused(self, args):
+        with pytest.raises(CommandError):
+            run(*args)
+
+    def test_a_reason_that_does_not_exist_is_refused(self):
+        with pytest.raises(CommandError):
+            run("--reason", "FRIEND", "--email", "a@your-domain.test")
+
+
+@pytest.mark.django_db
+class TestTheEndpoint:
+    def test_without_a_session_it_is_a_401(self, api_client):
+        assert api_client.get(URL).status_code == 401
+
+    def test_somebody_with_no_mark_gets_nulls(self, authenticated_client):
+        response = authenticated_client.get(URL)
+
+        assert response.status_code == 200
+        assert response.json() == {"reason": None, "free_until": None}
+
+    def test_a_mark_for_ever_says_its_reason_and_no_date(self, authenticated_client, user):
+        CreatorGrant.objects.create(user=user, reason="EARLY_ADOPTER")
+
+        assert authenticated_client.get(URL).json() == {
+            "reason": "EARLY_ADOPTER",
+            "free_until": None,
+        }
+
+    def test_a_mark_with_a_date_says_it(self, authenticated_client, user):
+        CreatorGrant.objects.create(user=user, reason="PATRON", free_until=date(2099, 6, 30))
+
+        assert authenticated_client.get(URL).json() == {
+            "reason": "PATRON",
+            "free_until": "2099-06-30",
+        }
+
+    def test_an_expired_mark_is_the_same_as_none(self, authenticated_client, user):
+        CreatorGrant.objects.create(
+            user=user, reason="BETA", free_until=timezone.localdate() - timedelta(days=1)
+        )
+
+        assert authenticated_client.get(URL).json() == {"reason": None, "free_until": None}
+
+    def test_the_last_free_day_still_counts(self, authenticated_client, user):
+        CreatorGrant.objects.create(user=user, reason="BETA", free_until=timezone.localdate())
+
+        assert authenticated_client.get(URL).json()["reason"] == "BETA"
+
+    def test_it_tells_nothing_of_anybody_else(self, authenticated_client, user2):
+        CreatorGrant.objects.create(user=user2, reason="EARLY_ADOPTER")
+
+        assert authenticated_client.get(URL).json() == {"reason": None, "free_until": None}
+
+    def test_it_is_only_for_reading(self, authenticated_client):
+        assert authenticated_client.post(URL, {}, format="json").status_code == 405
+
+
+@pytest.mark.django_db
+def test_the_admin_finds_a_mark_by_the_email_of_the_person(user):
+    from django.contrib import admin
+
+    from hosted.admin import CreatorGrantAdmin
+
+    assert "user__email" in CreatorGrantAdmin(CreatorGrant, admin.site).search_fields
+    assert User.objects.filter(pk=user.pk).exists()

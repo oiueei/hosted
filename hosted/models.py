@@ -82,6 +82,61 @@ class CreatorValidation(models.Model):
         return self
 
 
+class CreatorGrant(models.Model):
+    """Who creates for free on this deployment, and until when.
+
+    One row per **person**, not per collection: the free period and, later, a
+    subscription are things a person has, and they hold for every collection that person
+    runs. It lives in this app and not in a column of `core.User` for the same reason
+    `CreatorValidation` does: the state exists only where the policy and the billing that
+    read it exist, so the schema OIUEEI distributes says nothing about a deployment's
+    commercial arrangements and `core/migrations/` never forks.
+
+    The reason says why the row exists:
+
+    - ``EARLY_ADOPTER``: somebody the operator invited in person at the start. Free for
+      ever, so ``free_until`` is empty.
+    - ``BETA``: somebody who created during the beta. Free until a date.
+    - ``PATRON``: somebody who backed the project. Free until a date that follows from what
+      they contributed.
+    - ``COMP``: an exception the operator makes by hand, for whatever reason is in ``note``.
+
+    ``free_until`` empty means **for ever**; a date is the last day that is still free.
+    No date and no amount is written in the code: they are values of the rows.
+    """
+
+    class Reason(models.TextChoices):
+        EARLY_ADOPTER = "EARLY_ADOPTER", "Early adopter"
+        BETA = "BETA", "Beta"
+        PATRON = "PATRON", "Patron"
+        COMP = "COMP", "Complimentary"
+
+    code = models.CharField(max_length=6, primary_key=True, default=generate_id)
+    user = models.OneToOneField(
+        "core.User",
+        on_delete=models.CASCADE,
+        related_name="creator_grant",
+    )
+    # The longest value is EARLY_ADOPTER (13).
+    reason = models.CharField(max_length=14, choices=Reason.choices)
+    free_until = models.DateField(null=True, blank=True)
+    note = models.CharField(max_length=256, blank=True, default="")
+    created = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        db_table = "hosted_creator_grants"
+        ordering = ["-created"]
+        verbose_name = "creator grant"
+
+    def __str__(self):
+        until = self.free_until.isoformat() if self.free_until else "for ever"
+        return f"{self.user_id} ({self.reason}, {until})"
+
+    def is_active(self, today):
+        """Whether the person is still free on ``today``: no end date, or not past it."""
+        return self.free_until is None or self.free_until >= today
+
+
 class Milestone(models.Model):
     """The day a phase of the deployment begins: early adopters, a launch.
 

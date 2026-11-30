@@ -17,12 +17,13 @@ already in the world keep working.
 import logging
 
 from django.conf import settings
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.vary import vary_on_headers
 from django.views.generic import RedirectView
 from django_ratelimit.decorators import ratelimit
 from rest_framework import status
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -38,6 +39,7 @@ from core.utils import get_client_ip, redact_email
 # in the only direction that is safe: the service layer depends on the product.
 from core.views.auth import _join_collection, _send_magic_link, email_ratelimit_key
 
+from .models import CreatorGrant
 from .tally import browser_language, contact_url
 
 security_logger = logging.getLogger("security")
@@ -163,3 +165,22 @@ class ContactRedirect(RedirectView):
 
     def get_redirect_url(self, *args, **kwargs):
         return contact_url(browser_language(self.request))
+
+
+class CreatorGrantView(APIView):
+    """``GET /api/v1/hosted/me/creator-grant/`` — whether this account creates for free.
+
+    ``{"reason": "EARLY_ADOPTER", "free_until": null}`` for somebody with a mark that still
+    holds (no end date means for ever), and ``{"reason": null, "free_until": null}`` for
+    somebody with none or whose has run out: the page that reads it says the general thing to
+    everyone who is not marked, and does not need to tell the two apart.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    @method_decorator(ratelimit(key="user", rate="60/m", method="GET", block=True))
+    def get(self, request):
+        grant = CreatorGrant.objects.filter(user=request.user).first()
+        if grant is None or not grant.is_active(timezone.localdate()):
+            return Response({"reason": None, "free_until": None})
+        return Response({"reason": grant.reason, "free_until": grant.free_until})
