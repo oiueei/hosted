@@ -5,6 +5,7 @@ import en from '../legal/en';
 import faqEs from './faq/es';
 import faqCa from './faq/ca';
 import faqEn from './faq/en';
+import { readFileSync } from 'node:fs';
 import { FOUNDING_CUTOFF, cutoffLong } from './foundingCutoff';
 
 /**
@@ -16,6 +17,10 @@ import { FOUNDING_CUTOFF, cutoffLong } from './foundingCutoff';
 
 const LONG = { es: '1 de diciembre de 2026', ca: '1 de desembre de 2026', en: '1 December 2026' };
 const LEGAL = { es, ca, en };
+// The source of each text: the last-updated line must not call `cutoffLong`.
+const legalSources = Object.fromEntries(
+  ['es', 'ca', 'en'].map((lang) => [lang, readFileSync(`src/legal/${lang}.js`, 'utf8')])
+);
 const FAQ = { es: faqEs, ca: faqCa, en: faqEn };
 
 const term3 = (text) => text.split('\n').find((line) => line.startsWith('3. **'));
@@ -39,8 +44,13 @@ describe.each(Object.keys(LONG))('in %s', (lang) => {
     expect(term3(LEGAL[lang])).toContain(LONG[lang]);
   });
 
-  test('the last-updated line is the cutoff', () => {
-    expect(LEGAL[lang]).toMatch(new RegExp(`\\*[^*\\n]+: ${LONG[lang]}\\.\\*`));
+  test('the last-updated line is a date of its own, written out, not read from the cutoff', () => {
+    const line = LEGAL[lang].split('\n').find((l) => /^\*[^*]+: .+\.\*$/.test(l));
+
+    expect(line).toContain(LONG[lang]);
+    expect(legalSources[lang]).not.toMatch(
+      /(Última actualización|Darrera actualització|Last updated)[^\n]*cutoffLong/
+    );
   });
 
   test('the answer about the price names the cutoff and the year free', () => {

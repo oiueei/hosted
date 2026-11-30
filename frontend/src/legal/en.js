@@ -69,5 +69,5 @@ OIUEEI is open source software under the **EUPL-1.2**, a strong copyleft licence
 
 ---
 
-*Last updated: ${cutoffLong('en')}.*
+*Last updated: 1 December 2026.*
 `;

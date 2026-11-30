@@ -1,8 +1,11 @@
 /**
  * The day the conditions changed: accounts created up to and including it stay free.
  *
+ * **The cutoff never moves once deployed**: it is who was promised free for ever. Updating
+ * `/legal` changes its own last-updated line, never this day.
+ *
  * Written once here, with its long form in each language, and read by the `/legal` text
- * (term 3 and its last-updated line) and the FAQ answer about the price. The server has its
+ * (term 3) and the FAQ answer about the price. The server has its
  * own copy (`hosted/terms.py`); a test reads both so they cannot come apart.
  */
 export const FOUNDING_CUTOFF = '2026-12-01';
