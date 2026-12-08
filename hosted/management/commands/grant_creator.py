@@ -3,7 +3,6 @@
     python manage.py grant_creator --reason EARLY_ADOPTER --collection ABC123 --collection DEF456
     python manage.py grant_creator --reason EARLY_ADOPTER --collection ABC123 --commit
     python manage.py grant_creator --reason PATRON --until 2027-06-30 --email <address> --commit
-    python manage.py grant_creator --reason FOUNDING --joined-until <YYYY-MM-DD> --commit
 
 **Dry-run is the default**, like ``purge_expired_data``: it says what it would write and
 writes nothing until ``--commit``.
@@ -19,10 +18,7 @@ changes it. Run in bulk with a reason that carries an end date, the command woul
 turn a person who is free for ever into one who is free until a date. With the same reason,
 the end date and the note are updated.
 
-``--joined-until`` marks every account created on or before that day (the day itself
-included), **leaving out the seed characters**, and combines with the rule above: somebody
-already marked for another reason is skipped. With more than fifty people the output is the
-summary and the first ten lines, since a whole deployment may be marked at once.
+With more than fifty people the output is the summary and the first ten lines.
 
 **The output holds no email address.** It names each person by their user code and lists
 the collections they own among those given; an address that has no account, and a code that
@@ -34,7 +30,6 @@ from datetime import date
 from django.core.management.base import BaseCommand, CommandError
 
 from core.models import Collection, User
-from hosted.metrics import SEED_USER_CODES
 from hosted.models import CreatorGrant
 
 # Past this many people the lines per person are cut to the first few.
@@ -72,10 +67,6 @@ class Command(BaseCommand):
             help="The email of an account. Repeatable.",
         )
         parser.add_argument(
-            "--joined-until",
-            help="Every account created on or before this day, YYYY-MM-DD (the seed ones aside).",
-        )
-        parser.add_argument(
             "--replace",
             action="store_true",
             help="Change the reason of a mark that already has another one.",
@@ -87,14 +78,9 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
-        if not options["collection"] and not options["email"] and not options["joined_until"]:
-            raise CommandError("Give at least one --collection, --email or --joined-until.")
+        if not options["collection"] and not options["email"]:
+            raise CommandError("Give at least one --collection or --email.")
         until = _parse_day(options["until"], "--until") if options["until"] else None
-        joined_until = (
-            _parse_day(options["joined_until"], "--joined-until")
-            if options["joined_until"]
-            else None
-        )
         if len(options["note"]) > CreatorGrant._meta.get_field("note").max_length:
             raise CommandError("--note is too long.")
 
@@ -125,13 +111,6 @@ class Command(BaseCommand):
                 )
                 continue
             people.setdefault(user.code, {"user": user, "collections": []})
-
-        if joined_until:
-            joined = User.objects.filter(created__lte=joined_until).exclude(
-                code__in=SEED_USER_CODES
-            )
-            for user in joined:
-                people.setdefault(user.code, {"user": user, "collections": []})
 
         marks = {g.user_id: g for g in CreatorGrant.objects.filter(user__in=people)}
         created = updated = skipped = 0

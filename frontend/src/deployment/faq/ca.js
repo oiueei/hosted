@@ -9,8 +9,6 @@
  * one language and quietly forgotten in another.
  */
 
-import { cutoffLong } from '../foundingCutoff';
-
 export default [
   {
     id: 'que-es',
@@ -20,7 +18,7 @@ export default [
   {
     id: 'precio',
     q: 'Quant costa?',
-    a: `Res mentre OIUEEI és en proves. Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores. Els comptes creats fins al ${cutoffLong('ca')} continuen sent gratuïts (terme 3 de les condicions).`,
+    a: `Res mentre OIUEEI és en proves. Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.`,
     link: { to: '/legal', label: 'Llegir les condicions' },
   },
   {

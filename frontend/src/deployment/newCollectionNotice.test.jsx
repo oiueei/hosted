@@ -92,7 +92,7 @@ describe('the beta notice on /new', () => {
     expect(screen.queryByText(GENERAL.en)).not.toBeInTheDocument();
   });
 
-  test.each(['FOUNDING', 'BETA', 'PATRON', 'COMP'])(
+  test.each(['BETA', 'PATRON', 'COMP'])(
     'a %s mark reads the general notice, labelled Beta',
     async (reason) => {
       serve({ reason, free_until: null });
