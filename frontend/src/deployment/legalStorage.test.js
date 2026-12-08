@@ -85,8 +85,7 @@ describe('the /legal cookies sentence names every key the app stores (hosted)', 
     }
     // One key: `userCode`. It used to be three (`theeemeColors` and `koro`, the signed-in
     // user's display preferences) until the palette moved to the collection, or to the
-    // app's own served in the page; nothing writes them now and they are removed from
-    // browsers that still have them (`utils/retiredStorage.js`, which only *removes*).
+    // app's own served in the page; nothing writes them now and nothing reads them now.
     expect(scanned.size).toBeGreaterThanOrEqual(1);
 
     for (const key of [...scanned, STALE_CHUNK_KEY, 'i18nextLng']) {
