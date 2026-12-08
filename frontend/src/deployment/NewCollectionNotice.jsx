@@ -7,15 +7,13 @@ import { apiFetch } from '../services/api';
  * The beta notice at the top of `/new`: an information `Notification`, with no close button
  * and no heading of its own, so it sits under the page title without competing with it.
  *
- * It says the general thing to everybody (creating costs nothing for now) and something else to
- * the people this deployment marked as early adopters or as founding accounts, whose mark
- * (`GET /api/v1/hosted/me/creator-grant/`) says it is free for ever. The mark is read without
- * holding the page back: nothing is painted while it loads, and if the read fails the general
- * notice stands, since it is never wrong. Any other reason gets the general notice too.
+ * It says the general thing to everybody (creating costs nothing for now) and thanks the people
+ * this deployment marked as early adopters (`GET /api/v1/hosted/me/creator-grant/`), telling them
+ * it is free for ever. The thank-you is theirs alone because it is addressed to the people invited
+ * in person at the start: another mark, even one that is also free for ever, gets the general
+ * notice. The mark is read without holding the page back: nothing is painted while it loads, and
+ * if the read fails the general notice stands, since it is never wrong.
  */
-// The marks that are free for ever, and whose people read the thank-you.
-const FREE_FOR_EVER = ['EARLY_ADOPTER', 'FOUNDING'];
-
 export default function NewCollectionNotice() {
   const { t } = useTranslation();
   // undefined while loading, then the reason ('' when there is none or the read failed).
@@ -39,7 +37,7 @@ export default function NewCollectionNotice() {
   }, []);
 
   if (reason === undefined) return null;
-  const key = FREE_FOR_EVER.includes(reason) ? 'early' : 'general';
+  const key = reason === 'EARLY_ADOPTER' ? 'early' : 'general';
   return (
     <Notification
       label={t(`newCollectionNotice.${key}Label`)}

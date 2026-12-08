@@ -92,23 +92,16 @@ describe('the beta notice on /new', () => {
     expect(screen.queryByText(GENERAL.en)).not.toBeInTheDocument();
   });
 
-  test('a founding account reads the same thank-you, under the same label', async () => {
-    serve({ reason: 'FOUNDING', free_until: null });
-    await renderNew();
-
-    expect(await screen.findByText(EARLY.en)).toBeInTheDocument();
-    expect(screen.getByText('Early adopter')).toBeInTheDocument();
-    expect(screen.queryByText(GENERAL.en)).not.toBeInTheDocument();
-  });
-
-  test.each(['BETA', 'PATRON', 'COMP'])(
-    'a %s mark reads the general notice for now',
+  test.each(['FOUNDING', 'BETA', 'PATRON', 'COMP'])(
+    'a %s mark reads the general notice, labelled Beta',
     async (reason) => {
-      serve({ reason, free_until: '2099-01-31' });
+      serve({ reason, free_until: null });
       await renderNew();
 
       expect(await screen.findByText(GENERAL.en)).toBeInTheDocument();
+      expect(screen.getByText('Beta')).toBeInTheDocument();
       expect(screen.queryByText(EARLY.en)).not.toBeInTheDocument();
+      expect(screen.queryByText('Early adopter')).not.toBeInTheDocument();
     }
   );
 
