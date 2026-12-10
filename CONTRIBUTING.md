@@ -16,11 +16,12 @@ there.
 
 ## The short version of the standalone's rules
 
-- **Pull requests are not being accepted yet.** One maintainer, and no
-  contributor agreement in place — accepting outside code without one would
-  permanently close the relicensing options that a single copyright holder
-  keeps open. When that changes it is announced in the standalone's
-  `CONTRIBUTING.md`. No timeline is promised.
+- **Pull requests are not being accepted yet.** A code change is proposed as
+  an issue on `oiueei/standalone`, with a fork linked on a branch of its own.
+  If it is wanted just as you wrote it, you sign the standalone's
+  [Contributor License Agreement](https://github.com/oiueei/standalone/blob/main/CLA.md)
+  for that change; see
+  [what happens to an improvement](https://github.com/oiueei/standalone/blob/main/CONTRIBUTING.md#what-happens-to-an-improvement).
 - **Issues are welcome — in the standalone repo.** Bug reports, self-hosting
   problems, accessibility and translation findings all get read.
 - **The licence is EUPL-1.2**, the same as the standalone: a strong copyleft
