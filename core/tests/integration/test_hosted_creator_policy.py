@@ -26,7 +26,7 @@ from django.contrib.auth.models import AnonymousUser
 from rest_framework import status
 
 from core.models import Collection, Thing
-from core.models.collection import kind_for_thing_type
+from core.models.collection import KIND_MODES, kind_for_thing_type
 from hosted.models import CreatorValidation
 from hosted.policy import HostedCreatorPolicy
 
@@ -72,11 +72,11 @@ def thing_in_its_own_collection(client, owner, thing_type, headline, **extra):
 
 @pytest.mark.django_db
 class TestAnAccountWithNoRequestBehindIt:
-    @pytest.mark.parametrize("kind", ["STALL", "LIBRARY", "SHED"])
+    @pytest.mark.parametrize("kind", list(KIND_MODES))
     def test_it_opens_a_collection_of_any_kind(self, authenticated_client, kind):
         response = authenticated_client.post(
             "/api/v1/collections/",
-            {"headline": f"Open {kind}", "mode": "PROPRIETARY", "kind": kind},
+            {"headline": f"Open {kind}", "mode": KIND_MODES[kind][0], "kind": kind},
             format="json",
         )
 
@@ -154,7 +154,7 @@ class TestTheAdvertisedListIsTheAcceptedList:
         for kind in advertised["collection_kinds"]:
             response = authenticated_client.post(
                 "/api/v1/collections/",
-                {"headline": f"Open {kind}", "mode": "PROPRIETARY", "kind": kind},
+                {"headline": f"Open {kind}", "mode": KIND_MODES[kind][0], "kind": kind},
                 format="json",
             )
             assert response.status_code == status.HTTP_201_CREATED, kind

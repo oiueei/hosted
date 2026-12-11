@@ -6,6 +6,7 @@ import i18n from 'i18next';
 import './testI18n';
 import NewCollectionPage from '../pages/NewCollectionPage';
 import { settle } from '../test/settle';
+import { COLLECTION_KINDS } from '../utils/collectionPath';
 
 /**
  * The beta notice on `/new`: one thing for everybody, another for the people this deployment
@@ -133,11 +134,13 @@ describe('the beta notice on /new', () => {
         </Routes>
       </MemoryRouter>
     );
-    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(3));
+    await waitFor(() =>
+      expect(screen.getAllByRole('listitem')).toHaveLength(COLLECTION_KINDS.length)
+    );
 
     expect(screen.queryByText(GENERAL.en)).not.toBeInTheDocument();
     expect(screen.queryByText(EARLY.en)).not.toBeInTheDocument();
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getAllByRole('listitem')).toHaveLength(COLLECTION_KINDS.length);
   });
 
   test.each(['en', 'es', 'ca'])(

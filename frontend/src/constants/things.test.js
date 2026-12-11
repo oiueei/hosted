@@ -4,7 +4,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   DETAIL_TYPES,
+  KIND_MODES,
   KIND_THING_TYPES,
+  PROJECT_NOTE_MAX,
   TAG_THEMES,
   deriveThingType,
   kindOfThingType,
@@ -24,6 +26,10 @@ const fromNodeModules = (path) =>
 describe('the form and the server agree on the verb a price makes', () => {
   test('the kinds hold exactly the verbs the server says', () => {
     expect(KIND_THING_TYPES).toEqual(parity.kinds);
+  });
+
+  test('each kind may be run in exactly the modes the server says', () => {
+    expect(KIND_MODES).toEqual(parity.modes);
   });
 
   test.each(parity.cases.map((c) => [c.kind, c.fee, c.verb, c.note]))(
@@ -127,5 +133,20 @@ describe('status tag themes use the keys HDS reads', () => {
   test.each(Object.entries(TAG_THEMES))('%s only uses keys of TagTheme', (_name, theme) => {
     expect(accepted.length).toBeGreaterThan(0);
     for (const key of Object.keys(theme)) expect(accepted).toContain(key);
+  });
+});
+
+describe('the note a request carries', () => {
+  test('stops where the server’s column does', () => {
+    // A lower cap refuses notes the server keeps; a higher one lets a note through to
+    // a refusal after the press. Read from the model, so the two cannot disagree.
+    const model = readFileSync(
+      resolve(dirname(fileURLToPath(import.meta.url)), '../../../core/models/booking.py'),
+      'utf8'
+    );
+    const column = model.match(/^ {4}project_note = models\.CharField\(max_length=(\d+)\b/m);
+
+    expect(column).not.toBeNull();
+    expect(PROJECT_NOTE_MAX).toBe(Number(column[1]));
   });
 });

@@ -308,7 +308,7 @@ This provides IDOR protection — users can only see profiles of people who shar
 | **Endpoint** | `GET /api/v1/users/{user_code}/` |
 | **Permission** | `IsAuthenticated` + `can_view_user()` |
 
-Returns user profile. Own profile returns full data (`UserSerializer`), other profiles return public data (`UserPublicSerializer`) plus a `shared_collections` array (collections where both users are connected as owner/invite) with `code`, `headline` and `kind` for each (the app links to `/{kind}/{code}`).
+Returns user profile. Own profile returns full data (`UserSerializer`), other profiles return public data (`UserPublicSerializer`) plus a `shared_collections` array (collections where both users are connected as owner/invite) with `code`, `headline` and `kind` for each (the app links to `/{kind}/{code}`). Opened from a group (`?collection=<code>`, which the links on a thing's card and page add), another person's profile also carries `context_collection` (`code`, `kind`, `headline`, `theeeme_colors`, `koro`) so the page wears that group's palette and leads back to it; it is `null` unless the code is one of `shared_collections`, so a group the two do not share is never told apart from no group at all (one query more, only then). The own profile has no such field.
 
 | | |
 |---|---|
@@ -368,7 +368,7 @@ Unauthenticated endpoint scoped to editing `notify_activity` / `notify_news` on 
 
 The one-click unsubscribe at the foot of every digest. The token signs `{user_code}:{collection_code}` under its own salt (`make_digest_mute_token`), so it can't be exchanged for a preferences token; its blast radius is one row in one M2M, which the member can undo from the collection page.
 
-**POST, not GET** — the same anti-prefetch reasoning as the booking decisions in `VerifyLinkView`: a mail client's link scanner issues a bare GET and runs no JS, so it must not be able to unsubscribe someone. The SPA page at `/digest/mute/:token` fires the POST from JS on mount. Answers 401 on an invalid/expired/tampered token, and never reveals whether the member was subscribed.
+**POST, not GET** — the same anti-prefetch reasoning as the booking decisions in `VerifyLinkView`: a mail client's link scanner issues a bare GET and runs no JS, so it must not be able to unsubscribe someone. The SPA page at `/digest/mute/:token` fires the POST from JS on mount. Answers 401 on an invalid/expired/tampered token, and never reveals whether the member was subscribed. The answer is `{muted, collection_headline, collection_kind}`: the kind lets the page say, for a pool, that the group's emails stopped rather than its summaries (it reveals nothing: whoever holds the token is in the group).
 
 ---
 
@@ -573,9 +573,9 @@ The owner's or a co-owner's in-app answer; the email links reach the same two de
 | **Permission** | `IsAuthenticated` + must be an invited member or the founder |
 | **Rate limit** | 30 requests/hour per user |
 
-A member — or the founder — silences (or un-silences) this one group's digest **and the daily sign-ups email to the team**: `{"muted": true|false}` → `Collection.digest_muted`. The digest goes to the whole team (`invites`, which holds the co-curators, and the founder), so each of them has the switch; anyone else gets **400**. Idempotent (`add`/`remove`), so a double POST is harmless.
+A member — or the founder — silences (or un-silences) this one group's digest, **the daily sign-ups email to the team and, in a pool, the emails about each booking or cancellation of its shared things** (`send_asset_group_email`; the in-app notices keep coming): `{"muted": true|false}` → `Collection.digest_muted`. The digest goes to the whole team (`invites`, which holds the co-curators, and the founder), so each of them has the switch; anyone else gets **400**. Idempotent (`add`/`remove`), so a double POST is harmless.
 
-This is the control that lets `User.notify_news` default to `True` without it being a pre-ticked opt-in (DESIGN §6): leaving one group's summaries costs the member none of their Cat. 2 activity email. Read back as `is_digest_muted` on `CollectionSerializer`. **Two ways out, both one click**: the "Mute the summary" / "Get the summary again" entry of the collection menu (for a member and for whoever runs the group; `useDigestPreference` in the frontend posts here and reads `is_digest_muted` back to word the entry), and the link in every digest's footer (`DigestMuteByTokenView`, below). The hero itself carries no switch any more (2026-09-21).
+This is the control that lets `User.notify_news` default to `True` without it being a pre-ticked opt-in (DESIGN §6): leaving one group's summaries costs the member none of their Cat. 2 activity email. Read back as `is_digest_muted` on `CollectionSerializer`. **Two ways out, both one click**: the "Mute the summary" / "Get the summary again" entry of the collection menu (for a member and for whoever runs the group; `useDigestPreference` in the frontend posts here and reads `is_digest_muted` back to word the entry) — in a pool it is "Mute the group's emails" / "Get the group's emails again" and a member has it even when the pool sends no summary — and the link in every digest's footer and every pool email's (`DigestMuteByTokenView`, below). The hero itself carries no switch any more (2026-09-21).
 
 ### CollectionSlugAvailableView
 
@@ -685,7 +685,7 @@ Mails the acting curator — and nobody else — their `email_note` **draft** (`
 | **Permission** | `IsAuthenticated` + collection curator (owner or co-owner) |
 | **Rate limit** | 5 requests/day per user |
 
-Sends a broadcast email from the acting curator — the owner or a co-owner — to all invitees; the `Reply-To` and the name shown are whoever actually sent it, not necessarily the founding owner. **In a network it is signed with the `display_name` of the sender's pickup point** (the entity's name, else their own), by email and in the inbox notice. Validates `message` (SafeTextField, max 256) via `CollectionBroadcastSerializer`; the subject is auto-generated as `Hey! {collection_headline}` (the owner does not provide one). Returns 400 if the collection has no invitees. Emails carry a `Reply-To` header (the owner) and a link to the collection (labelled "Open the group" — it read "I can help!", a leftover of the retired WISH_THING call-for-help flow, until 2026-09); the in-app `BROADCAST` notification carries `collection_code` so it can deep-link there too. The email send is dispatched off the request thread in production (`_send_broadcast` → daemon thread when `EMAIL_SEND_ASYNC`, mirroring `_send_bulk_invites`) so a large group's sequential SMTP can't exhaust the Heroku 30s window (H12); the in-app notifications are still written synchronously.
+Sends a broadcast email from the acting curator — the owner or a co-owner — to all invitees; the `Reply-To` and the name shown are whoever actually sent it, not necessarily the founding owner. **In a network it is signed with the `display_name` of the sender's pickup point** (the entity's name, else their own), by email and in the inbox notice. Validates `message` (SafeTextField, max 256) via `CollectionBroadcastSerializer`; the subject is auto-generated as `Hey! {collection_headline}` (the owner does not provide one). Returns 400 if the collection has no invitees. Emails carry a `Reply-To` header (the owner) and a link to the collection (labelled "Open the group" — it read "I can help!", a leftover of the retired WISH_THING call-for-help flow, until 2026-09); the in-app `BROADCAST` notification carries `collection_code` so it can deep-link there too. The email send is dispatched off the request thread in production (`_send_broadcast` → `email_service.send_in_background`, a daemon thread that closes its own database connection when `EMAIL_SEND_ASYNC`, as `_send_bulk_invites` does) so a large group's sequential SMTP can't exhaust the Heroku 30s window (H12); the in-app notifications are still written synchronously.
 
 **Request body:**
 ```json
@@ -929,6 +929,10 @@ Lists the twelve palettes a curator can pick for a collection (`theeeme` in the 
 
 **The pause (`Thing.pause_period`) is served the same way**: to anyone who is asking to book (whoever does not manage the thing, and a manager with `?for=request`) it comes as one more whole-day stretch with the full ones; a manager without `?for=request` is served the real bookings only, as before. **With several units (`Thing.units`: a space, a loan or a rental)** a thing is taken only where all of them are on (for a loan or a rental, **`?quantity=N`** — 1 when missing, not a number or outside 1 to `units` — serves as taken the days with fewer than N free, so the request page asks again when the quantity changes; a manager's list carries each booking's `quantity`), so whoever does not manage it is served `saturated_periods(bookings, units)` — the full stretches, without names — instead of the bookings (with one unit it is the bookings, as before). A manager is served the real bookings with names, **unless they ask `?for=request`**: then they are served what a member would be (the request page asks for it, so a curator who books sees the same calendar), through the same serializer without names. `ThingSerializer.bookings` (the owner's list) keeps the real bookings.
 
+**A thing made to order (ORDER_THING)** serves anyone who is not managing it **only its pause**: orders never take a day from each other, so the request page's day picker greys out the pause and nothing else. A manager still gets the full list with names.
+
+**A shared thing (ASSET_THING)** serves its group's members (`has_a_seat`) each stretch with the **bare name** of whoever holds it (`BookingPeriodMemberCalendarSerializer`: dates, times, status, `requester_name`, `displaces` — the booking a waiting request asks for — and `pause`, true on the pause's stretch); never an email, a phone or a note. Anyone else reading it (a visitor of a public pool) gets the stretches with no names. **Neither is served a request to give a booking up that can no longer be answered** (`cede_request_lapsed`: the booking it asks for has started, gone or stopped holding): it holds nothing, even before the daily `expire_bookings` or the next booking marks it expired. The team's own full view is unchanged.
+
 Returns blocked periods for a thing's calendar — PENDING/ACCEPTED bookings not already over (`BookingPeriod.blocking_filter`: undated, or ending yesterday or later); a thing's past is not served, to anyone. A **manager** — the owner, or a curator of a PROPRIETARY collection it sits in (`Thing.can_manage`, 2026-09) — sees full details (`BookingPeriodOwnerCalendarSerializer`); guests see only dates and status (`BookingPeriodCalendarSerializer`).
 
 ### MyBookingsView
@@ -958,11 +962,15 @@ Each row also carries **`lending_contact`**, the borrower's contact details a li
 | | |
 |---|---|
 | **Endpoint** | `POST /api/v1/bookings/{booking_code}/cancel/` |
-| **Permission** | `IsAuthenticated` + booking requester (**or any curator of the reservations collection**, for a RESERVE booking) |
+| **Permission** | `IsAuthenticated` + booking requester (**or any curator of the reservations collection**, for a RESERVE booking; **or whoever manages the thing**, for an accepted ORDER) |
+
+**An accepted order** (`ORDER_THING`, `ACCEPTED`) goes to `booking_service.cancel_order`: its requester or whoever manages the thing (`Thing.can_manage`) may cancel it **before its day** (400 `order_day_reached` on the day or after, 403 `order_cancel_forbidden` for anyone else, 400 `order_inactive` when it stopped being accepted under the lock); the other side gets an `ORDER_CANCELLED` notice and an email. A **pending** order takes the requester-only path below, like any request.
 
 Allows the requester to cancel their own pending booking. Validates `booking.requester_code == request.user`, checks `is_valid()`. Calls `cancel_booking()` service (restores Thing status to ACTIVE for single-use types), and deletes related RSVPs. **The non-RESERVE branch stays requester-only** — a curator kills a LEND/RENT/GIFT/SELL hold by *rejecting* it (`BookingActionView`), which mails the requester a decision.
 
 **RESERVE_THING branch:** when `booking.thing_type == RESERVE_THING` the view calls `cancel_reservation(booking, request.user)` instead — **any curator of the reservations collection may cancel** (2026-09, `Thing.can_manage`; rule 4: they may need the space), and only while the reservation hasn't started. Everyone who didn't cancel is notified — the member (unless they were the one) and every other curator, in-app + email; `other_name` is always whoever actually cancelled. A confirmed reservation is `ACCEPTED`, not `PENDING`, so the `is_valid()` path never applied to it.
+
+**A shared thing's booking (`ASSET_THING`) takes the same branch**, and a request waiting to have it given up is answered by the cancellation itself, in the same transaction: the stretch asked for becomes the asker's (`ACCEPTED`, a `CEDE_ANSWERED` `freed` and an email) when it is free and has not started, and the request lapses (`expired`) otherwise. The holder's links and `CEDE_REQUESTED` go either way. The group hears `ASSET_FREED` and then, when freed, `ASSET_BOOKED`.
 
 **Responses:**
 | Status | Condition |
@@ -971,6 +979,36 @@ Allows the requester to cancel their own pending booking. Validates `booking.req
 | 400 | Booking expired / already processed / reservation already started / not a reservation |
 | 403 | Not the requester (or, for a reservation, not the requester or a curator) |
 | 404 | Booking not found |
+
+### Swap views (`core/views/swaps.py`)
+
+| Endpoint | Behaviour |
+|---|---|
+| `POST /api/v1/things/{code}/swap/` (no body) | Ask for a thing in a swap (`swap_service.request_swap`): a member, not its owner, with at least one ACTIVE thing of their own in the swap (400 `swap_nothing_to_offer`), no other open negotiation for it (409 `swap_already_open`); 403 `not_a_member`, 400 `swap_not_a_swap`, `cannot_request_own_thing`. 201 with the negotiation. **At most 24 an hour per person** (`ratelimit`, 429 with no body of its own, like `ThingRequestView`). |
+| `GET /api/v1/swaps/` | The reader's negotiations, from either side, latest move first (`SwapSerializer`: the thing, the two sides by bare name, the offer, `turn`, `my_side`, `my_turn`). |
+| `GET /api/v1/swaps/{code}/` | One negotiation, for its two sides only (anyone else: 404): also `history`, `requester_things` and the swap's `collection_headline`, `collection_theeeme_colors`, `collection_koro` and `collection_language` (`collection_look`) (the asker's ACTIVE things in the swap, to choose from). |
+| `POST /api/v1/swaps/{code}/offer/` (`{things: [codes]}`) / `accept/` / `reject/` / `withdraw/` | A move, each locking the negotiation and checking the turn under the lock: 409 `swap_not_your_turn`, 400 `swap_not_open`, `swap_offer_invalid` `{max}` (one to three of the asker's own ACTIVE swap things), `swap_nothing_offered`; only the asker withdraws (403 otherwise), at any time. `accept` changes the hands (see `swap_service.accept`) and answers the negotiation AGREED, or CLOSED when one of its things is no longer there. **At most 48 moves an hour per person** (`ratelimit`, 429 with no body of its own). |
+| `POST /api/v1/things/{code}/put-back/` | A thing that came by a swap goes back in it, ACTIVE, by its owner (403 otherwise); its `SWAP_YOURS` notice and link go. Only a swap thing that is hidden or already active (a 200 that changes nothing): any other verb is 400 `swap_not_a_swap`, a swap thing in another state 400 `thing_not_inactive`. `POST /things/{code}/activate/` does the same for a swap thing; the email's `SWAP_REPUBLISH` link (POST only) too. |
+
+`POST /things/{code}/request/` refuses a swap thing (400 `swap_not_requestable`); `/hide/` and deleting a thing close its open negotiations, telling the other side.
+
+### BookingCedeView
+
+| | |
+|---|---|
+| **Endpoint** | `POST /api/v1/bookings/{booking_code}/cede/` · `POST /api/v1/bookings/{booking_code}/keep/` |
+| **Permission** | `IsAuthenticated` + **the holder** of the booking the request displaces (`booking_code` is the request's) |
+
+The holder of a shared thing's booking answers a request to give it up: `cede` (`booking_service.cede_booking`) cancels their booking and accepts the request, or answers `{"outcome": "expired"}` when their booking had started or gone by then; `keep` declines it. 403 `cede_forbidden` for anyone else, 400 `cede_not_pending` once answered or withdrawn, 404 for a booking that is no such request. The same two answers as the email's links (`ASSET_CEDE` / `ASSET_KEEP` in `VerifyLinkView`, POST only, `{"action", "outcome", "thing_headline"}`).
+
+### CollectionAssetStatsView
+
+| | |
+|---|---|
+| **Endpoint** | `GET /api/v1/collections/{collection_code}/asset-stats/[?month=YYYY-MM]` |
+| **Permission** | `IsAuthenticated` + a curator or a member of the collection. **Membership is asked first**: anyone else gets the same 404 (`Http404`, byte for byte) as a code that names nothing, so the endpoint tells neither a private pool nor a private group of another kind from a code that does not exist; only someone inside then gets a 404 of its own when it is not a pool. `AssetStatsPage` treats any refusal as a failure, so no code is read |
+
+`{"months": [{"month", "things": [{"code", "headline", "unit", "occupancy", "usage": [{"code", "name", "amount"}]}]}], "collection_headline", "collection_theeeme_colors", "collection_koro", "collection_language"}` (`core.services.asset_stats`; the four `collection_*` from `collection_look`, as a thing's page gets them, so the page reads and looks like the pool's): per shared thing, each member's use in the thing's unit (days or hours), most first, and its occupancy in % of the month; no total across things, which are in different units. Only ACCEPTED bookings count; one across the turn of a month counts its part in each. With no `month`, the month before today's and the one after it; a `month` not written `YYYY-MM` is a 400 `month_invalid`.
 
 ### BookingRemindReturnView
 
@@ -993,6 +1031,8 @@ Order of answers: **404** unknown booking, **403** not a manager, **400** when `
 `send_return_overdue_email` mails the borrower in their own language, naming **whoever pressed** (bare `name`, "A member" when there is none — never the address) with their address as `Reply-To` — the borrower's natural answer ("I'll bring it tomorrow") goes to that person. That is a deliberate exception to the rule that a manager's address never reaches the requester (their request and acceptance emails carry no `Reply-To`): here the manager chose to write, in their own name — and is told before pressing, by a line above the table on `/owner-bookings`. It does not record an event or an in-app notice, and a borrower who has switched activity email off simply receives nothing (the day is spent all the same).
 
 ### BookingActionView
+
+A shed's reservation or a shared thing's booking (`SELF_BOOKED_TYPES`) is never accepted or declined here: 403 `not_allowed` (a request to give one up is answered by its holder, `BookingCedeView`).
 
 | | |
 |---|---|
@@ -1027,10 +1067,19 @@ Rejects a pending booking. Same permission and validation as accept. **In a NETW
 | | |
 |---|---|
 | **Endpoint** | `POST /api/v1/things/{thing_code}/request/` |
-| **Permission** | `IsAuthenticated` + `thing.can_view()` + not owner + **a place in the group**: for every verb the requester must be in `invites` of, or a curator of, **at least one ACTIVE collection of the thing** (`booking_service.require_a_seat`; RESERVE checks its own reservations collection in `request_reservation`). Otherwise **403** `code: "not_a_member"` — the founder of a group is not in `invites` and in COMMUNITY may ask for a member's thing, so curators count. A reader who only browses a PUBLIC group is joined and asked again by the client (see `frontend/CLAUDE.md`). |
+| **Permission** | `IsAuthenticated` + `thing.can_view()` + not owner (**except an `ASSET_THING`**: a pool's team uses its shared things like any member, so its owner and co-curators book them too, and are asked to give one up or ask for one like anyone; their own booking tells the other managers, never themselves; every other verb still answers 400 `cannot_request_own_thing`) + **a place in the group**: for every verb the requester must be in `invites` of, or a curator of, **at least one ACTIVE collection of the thing** (`booking_service.require_a_seat`; RESERVE checks its own reservations collection in `request_reservation`). Otherwise **403** `code: "not_a_member"` — the founder of a group is not in `invites` and in COMMUNITY may ask for a member's thing, so curators count. A reader who only browses a PUBLIC group is joined and asked again by the client (see `frontend/CLAUDE.md`). |
 | **Rate limit** | 10 requests/hour per user |
 
 Creates a reservation/booking request. A loan or rental of a thing with several units (`Thing.units`) takes an optional **`quantity`** in the body (1 to `units`, default 1): outside the range, 400 `quantity_invalid` with `{max}`; a `quantity` other than 1 on a reservation, a gift or a sale is the same 400 with `max` 1. Under the Thing lock the service refuses first a person's second live request on overlapping dates (409 `loan_one_per_person`) and then one that does not fit among the units still free (409 `not_enough_units` with `{count}`); with one unit the clash stays `dates_taken`. The view is **thin**: it runs the shared guards (auth, own-thing, availability, INACTIVE/paused collection, owner email) and validates the type-specific serializers, then dispatches to the `request_*` functions in `core.services.booking_service` (`request_date_based_booking`, `request_standard_booking`, `request_reservation`) which own the locked create + status transition + email fan-out. A business-rule failure raises `BookingRequestError(message, status_code, code=None, params=None)`, which the view maps back with `exc.as_body()`: `{"error": message}` with the same status, plus top-level `"code"` and `"params"` keys when set. **Every rule refusal is coded** — the model's violations return a `core.utils.Refusal` (a `str` carrying `code` + `params`) that `BookingRequestError` picks up on its own, and the service's direct raises name theirs (`not_a_member`, `reservation_max_active` with `{max}`, `time_taken`/`dates_taken` on the 409, …). `core` has no gettext catalogue, so the English `error` sentence is what an unaware client shows; the SPA says the code in the reader's language (`requestErrors.<code>`, `apiErrorMessage` in `frontend/src/services/api.js`). `core/tests/unit/test_refusal_codes.py` reads the codes out of the source and fails if one has no string in any of the three locales. The membership code stays special beyond that: the frontend's auto-join tells that 403 apart from this same endpoint's *other* one (`get_viewable_thing`'s "not authorized", carrying no code) without pattern-matching English prose or treating every 403 alike. Routes based on thing type (RESERVE checked first, since it is also in `DATE_BASED_TYPES`):
+
+**ASSET_THING (`_request_asset`):**
+- Body `{ "start", "end", "note"? (≤512) }` via `AssetRequestSerializer`: ISO dates for a thing booked by days (`end` the day it is free again) or ISO date-times for one booked by hours, read in `TIME_ZONE`. `booking_service.request_asset_booking` judges the rest, each refusal coded: 403 `not_a_member`; 400 `asset_length` `{min, max, unit}`, `asset_off_grid`, `asset_too_soon` `{hours}`, `asset_too_far` `{days}`; 409 `thing_paused`, `asset_own_overlap`, `asset_overlaps_many`, `asset_cede_pending`.
+- Response `201 {"message", "booking_code", "status", "start", "end"}`: `ACCEPTED` for a free stretch (told to **the whole group**, `ASSET_BOOKED` by inbox and email, never to the requester themselves; and a cancellation likewise as `ASSET_FREED`), `PENDING` for a request that the one member whose booking it overlaps give it up. The group's emails are capped at 10 a day per person and pool (`booking_service.POOL_GROUP_EMAILS_PER_DAY`, bookings and cancellations together, with `RATELIMIT_ENABLE`); past it the inbox notices still go and the email does not.
+
+**ORDER_THING (`_request_order`):**
+- Body `{ "day", "quantity"? (default 1), "note"? (≤512), "contact_phone"? }` via `OrderRequestSerializer` (the shape only); `booking_service.request_order` judges the rest under the thing's lock, each refusal coded: 403 `not_a_member`; 400 `quantity_invalid` `{max}` outside 1 to `order_max_quantity`; 400 `order_too_soon` `{days}` before `today + order_notice_days`; 400 `order_too_far` more than 365 days ahead; 409 `thing_paused` on a day of the pause; 409 `already_requested` with a pending order of the same person for the thing.
+- **`contact_phone`**: when the studio asks (`reservation_asks_phone`, resolved like the library's contact: `resolve_request_collection`) it is **required**: an empty one is a 400 `{"contact_phone": [...], "code": "phone_required"}` and nothing is created; it is kept **sealed** in `BookingPeriod.contact_phone`, served opened to whoever manages the order (`OwnerBookingsView`, the reservation's rule) and `""` from the day after the order (`end_date <= today`), emptied for good by `purge_expired_data`, never in an email or the calendar file. A studio that does not ask drops one that came, without an error.
+- Created **PENDING** (`start_date` = the day, `end_date` the day after, `quantity`, `project_note` = the note) and fanned out like any request (`send_booking_request_notifications`: each manager's own RSVP pair, the requester's confirmation, `BOOKING_REQUESTED` with `day`). Decided through `BookingActionView`/the RSVP links like a SELL request, but the thing never changes status and no `ThingTransfer` is written. Response `201 {"message": "Order sent", "booking_code", "day", "quantity"}`.
 
 **RESERVE_THING (`_request_reservation`):**
 - Body `{ "start_date", "duration_days"? (1–7), "start_time"?, "end_time"?, "project_note"? (≤512), "contact_phone"? }` via `ReservationRequestSerializer` — **either `duration_days` or `start_time`+`end_time`, never both, never neither**, matching whichever unit (`DAY`/`HOUR`) the resolved collection is in.

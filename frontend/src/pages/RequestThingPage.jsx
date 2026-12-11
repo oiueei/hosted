@@ -3,7 +3,13 @@ import { useParams, useNavigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Notification, TextArea, TextInput } from 'hds-react';
 import BoundedNumberInput from '../components/BoundedNumberInput';
-import { DATE_TYPES, amountTimes, hasAmount } from '../constants/things';
+import {
+  DATE_TYPES,
+  PAUSABLE_TYPES,
+  PROJECT_NOTE_MAX,
+  amountTimes,
+  hasAmount,
+} from '../constants/things';
 import { useFormatMoney } from '../utils/formatMoney';
 import {
   isPickupDisabled,
@@ -18,6 +24,7 @@ import {
   reservationMaxDays,
 } from '../utils/rental';
 import { apiFetch, apiErrorMessage, codedErrorMessage } from '../services/api';
+import { assetLengthError } from '../utils/assetRules';
 import PageLayout from '../components/PageLayout';
 import LoadingSpinner from '../components/LoadingSpinner';
 import DemoNotice from '../components/DemoNotice';
@@ -41,6 +48,10 @@ import HourlyReservationFields from '../components/request/HourlyReservationFiel
 import FreeRentalFields from '../components/request/FreeRentalFields';
 import LendingContactFields from '../components/request/LendingContactFields';
 import LendingTermsCheckbox from '../components/request/LendingTermsCheckbox';
+import OrderFields from '../components/request/OrderFields';
+import AssetFields from '../components/request/AssetFields';
+import AssetOverlapNotice from '../components/request/AssetOverlapNotice';
+import useAssetRequest from '../hooks/useAssetRequest';
 
 export default function RequestThingPage() {
   const { code, thingCode } = useParams();
@@ -57,6 +68,8 @@ export default function RequestThingPage() {
   const L = useLocalized();
   const headline = L(thing?.headline);
   const isReservation = thing?.type === 'RESERVE_THING';
+  // A studio's thing: a number of them, for a day, with a note; the studio decides.
+  const isOrder = thing?.type === 'ORDER_THING';
   useCollectionLanguage(thing?.collection_language, [thing?.headline, thing?.description]);
   useCollectionTheeeme(thing?.collection_theeeme_colors, thing?.collection_koro);
   useDocumentTitle(
@@ -77,12 +90,18 @@ export default function RequestThingPage() {
   // stays as the defence at the moment of sending.
   const [quantity, setQuantity] = useState(1);
   const [projectNote, setProjectNote] = useState('');
+  // What the success notice says when the request went to whoever holds the stretch.
+  const [successMessage, setSuccessMessage] = useState('');
   // The optional contact phone: only on a reservation whose collection asks for it.
   const [contactPhone, setContactPhone] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [attempted, setAttempted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [blockedPeriods, setBlockedPeriods] = useState([]);
+  // A pool's shared thing: a stretch by days or by date-time, free or asking whoever
+  // holds it to give theirs up.
+  const asset = useAssetRequest(thing, blockedPeriods);
+  const { isAsset } = asset;
   const [toast, setToast] = useState(null);
   const [success, setSuccess] = useState(false);
   // What was actually booked, restated in the success notice — read off the
@@ -131,22 +150,27 @@ export default function RequestThingPage() {
       .catch(() => setFailedCode(thingCode));
   }, [userCode, thingCode, code]);
 
-  // Several identical ones to a loan or a rental: the field, and what it asks for.
-  const hasQuantity = !!thing && thing.type !== 'RESERVE_THING' && thing.units > 1;
+  // Several identical ones to a loan or a rental: the field, and what it asks for. An
+  // order asks for a number of its own, up to the thing's most per order (its field
+  // lives with the day, in `OrderFields`).
+  const hasQuantity = !!thing && thing.type !== 'RESERVE_THING' && !isOrder && thing.units > 1;
+  const quantityMax = isOrder ? thing?.order_max_quantity || 1 : thing?.units || 1;
   // A loan or a rental of a library that asks for the borrower's contact details, or for its
   // terms to be accepted: both are required, and a press with something missing says which.
   // Gifts, sales and reservations never show them.
   const lendingRequest = useLendingRequest(thing);
   const { asksLendingContact, asksTerms } = lendingRequest;
-  const askedQuantity = hasQuantity
-    ? Math.min(thing.units, Math.max(1, Math.round(Number(quantity)) || 1))
-    : 1;
+  const askedQuantity =
+    hasQuantity || isOrder
+      ? Math.min(quantityMax, Math.max(1, Math.round(Number(quantity)) || 1))
+      : 1;
   // What the dates were when the calendar was last asked for, read by the effect below
   // when a new answer comes in — a ref, so the request is not made again for each date.
   const datesRef = useRef({});
 
   useEffect(() => {
-    if (!userCode || !thing || !DATE_TYPES.includes(thing.type)) return undefined;
+    // An order's calendar is only its pause: the days that cannot be asked for.
+    if (!userCode || !thing || !PAUSABLE_TYPES.includes(thing.type)) return undefined;
     // `for=request`: a curator who books is shown what a member is — the stretches in
     // which every unit is taken — not the bookings with names. With several units,
     // `quantity` is how many are wanted: the days with fewer free come back as taken.
@@ -183,7 +207,11 @@ export default function RequestThingPage() {
   // Holidays / closures — no handoff (LEND/RENT) or reservation span on one.
   const closedDates = thing?.closed_dates || [];
   const isConstrainedRental =
-    !!thing && DATE_TYPES.includes(thing.type) && !isReservation && rentalDurations.length > 0;
+    !!thing &&
+    DATE_TYPES.includes(thing.type) &&
+    !isReservation &&
+    !isAsset &&
+    rentalDurations.length > 0;
 
   // RESERVE: the renter picks a pickup date + a length of 1..reservation_max_days.
   // The Select is omitted (length fixed to 1) when the collection caps it at 1.
@@ -276,7 +304,14 @@ export default function RequestThingPage() {
         : {};
     const isDateBased = thing && DATE_TYPES.includes(thing.type);
     let body = null;
-    if (isReservation && hourly.isHourly) {
+    if (isAsset) {
+      body = asset.body(projectNote);
+      if (!body) return null;
+    } else if (isOrder) {
+      const dayIso = displayToIso(startDate);
+      if (!dayIso) return null;
+      body = { day: dayIso, quantity: askedQuantity, note: projectNote.trim(), ...phone };
+    } else if (isReservation && hourly.isHourly) {
       // Pickup date + a chosen slot; the backend derives end_date = start + 1
       // and auto-confirms.
       const slot = hourly.slot();
@@ -324,6 +359,10 @@ export default function RequestThingPage() {
     return body;
   };
 
+  // What was asked for, said back on success: a shared thing's stretch in words, or
+  // what the body of any other request carries.
+  const whenOf = (body) => asset.when ?? formatRequestedWhen(body);
+
   // Shared by the first attempt's non-403 branches and the retry after an
   // auto-join below — a business-rule failure reads the same either way.
   const showRequestError = async (res) => {
@@ -334,13 +373,23 @@ export default function RequestThingPage() {
       // (apiErrorMessage); anything else is the server's own text.
       const data = await res.json();
       if (data?.contact_phone) {
-        // A field error belongs on the field, not in a toast.
-        setPhoneError(t('reservation.phoneInvalid'));
+        // A field error belongs on the field, not in a toast. A studio that asks for a
+        // phone refuses an order without one, coded.
+        setPhoneError(
+          data.code === 'phone_required'
+            ? t('requestErrors.phone_required')
+            : t('reservation.phoneInvalid')
+        );
         return;
       }
       // The terms' box and the borrower's contact details say so on their own fields.
       if (lendingRequest.applyRefusal(data)) return;
-      setToast({ type: 'error', message: apiErrorMessage(data) || t('thingPage.invalidRequest') });
+      setToast({
+        type: 'error',
+        // A shared thing's length comes in days or minutes: said in words, never raw.
+        message:
+          assetLengthError(t, data) || apiErrorMessage(data) || t('thingPage.invalidRequest'),
+      });
     } else if (res.status === 403) {
       const data = await res.json();
       setToast({ type: 'error', message: apiErrorMessage(data) || t('request.errorSending') });
@@ -413,7 +462,7 @@ export default function RequestThingPage() {
           body: JSON.stringify(body),
         });
         if (retryRes.ok) {
-          setBookedWhen(formatRequestedWhen(body));
+          setBookedWhen(whenOf(body));
           setSuccess(true);
         } else {
           await showRequestError(retryRes);
@@ -433,11 +482,15 @@ export default function RequestThingPage() {
     // field, what is missing. The dates come first on the page, so while one of them is
     // missing it keeps the focus question to itself.
     const lendingMissing = lendingRequest.flagMissing({ focus: !!body });
+    // A studio that asks for a phone wants it on every order: say so on the field.
+    const phoneMissing =
+      isOrder && !!thing?.collection_reservation_asks_phone && !contactPhone.trim();
+    if (phoneMissing) setPhoneError(t('request.orderPhoneRequired'));
     if (!body) {
       hourly.focusMissingChoice();
       return;
     }
-    if (lendingMissing) return;
+    if (lendingMissing || phoneMissing) return;
 
     setSubmitting(true);
     setToast(null);
@@ -448,7 +501,12 @@ export default function RequestThingPage() {
         body: JSON.stringify(body),
       });
       if (res.ok) {
-        setBookedWhen(formatRequestedWhen(body));
+        setBookedWhen(whenOf(body));
+        if (asset.holder) {
+          setSuccessMessage(
+            t('request.assetCedeSent', { name: asset.holder.requester_name || t('common.aMember') })
+          );
+        }
         setSuccess(true);
       } else if (res.status === 403) {
         // Only this specific marker means "not a member" — any *other* 403
@@ -517,8 +575,10 @@ export default function RequestThingPage() {
       <TextArea
         id={id}
         label={t('reservation.projectNoteLabel')}
-        helperText={t('reservation.projectNoteHelper', { remaining: 512 - projectNote.length })}
-        maxLength={512}
+        helperText={t('reservation.projectNoteHelper', {
+          remaining: PROJECT_NOTE_MAX - projectNote.length,
+        })}
+        maxLength={PROJECT_NOTE_MAX}
         value={projectNote}
         onChange={(e) => setProjectNote(e.target.value)}
       />
@@ -539,7 +599,6 @@ export default function RequestThingPage() {
 
   return (
     <PageLayout
-      heroClassName="form-hero--request"
       title={
         isReservation
           ? t('reservation.pageTitle', { headline })
@@ -578,6 +637,7 @@ export default function RequestThingPage() {
       {success ? (
         <RequestSuccess
           isReservation={isReservation}
+          message={successMessage}
           headline={headline}
           bookedWhen={bookedWhen}
           joinedGroup={joinedGroup}
@@ -679,7 +739,41 @@ export default function RequestThingPage() {
               {projectNoteField('reservation-project-note-hourly')}
             </HourlyReservationFields>
           )}
-          {isDateBased && !isConstrainedRental && !isReservation && (
+          {isOrder && (
+            <OrderFields
+              thing={thing}
+              quantity={quantity}
+              onQuantity={setQuantity}
+              day={startDate}
+              onDay={setStartDate}
+              note={projectNote}
+              onNote={setProjectNote}
+              asksPhone={!!thing.collection_reservation_asks_phone}
+              phone={contactPhone}
+              onPhone={(value) => {
+                setContactPhone(value);
+                setPhoneError('');
+              }}
+              phoneError={phoneError}
+              attempted={attempted}
+              blockedPeriods={blockedPeriods}
+            />
+          )}
+          {isAsset && (
+            <AssetFields
+              thing={thing}
+              values={asset.values}
+              onChange={asset.change}
+              attempted={attempted}
+              durationHours={asset.durationHours}
+              note={projectNote}
+              onNote={setProjectNote}
+            />
+          )}
+          {isAsset && (
+            <AssetOverlapNotice meets={asset.meets} blocked={asset.blocked} holder={asset.holder} />
+          )}
+          {isDateBased && !isConstrainedRental && !isReservation && !isAsset && (
             <FreeRentalFields
               startDate={startDate}
               onStartDate={setStartDate}
@@ -738,10 +832,17 @@ export default function RequestThingPage() {
                 termsUrl={lendingRequest.termsUrl}
               />
             )}
-            <Button fullWidth disabled={submitting} onClick={handleSubmit} style={btnStyle}>
+            <Button
+              fullWidth
+              disabled={submitting || asset.blocked}
+              onClick={handleSubmit}
+              style={btnStyle}
+            >
               {submitting
                 ? t('common.sending')
-                : t(`thingCard.action.${thing?.type}`, { defaultValue: t('thingCard.hold') })}
+                : asset.holder
+                  ? t('request.assetAskCede')
+                  : t(`thingCard.action.${thing?.type}`, { defaultValue: t('thingCard.hold') })}
             </Button>
             <Button
               variant="secondary"

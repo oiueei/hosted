@@ -3,6 +3,8 @@ import { useNavigate, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Notification, StatusLabel, Tag, IconCrossCircle } from 'hds-react';
 import { apiFetch } from '../services/api';
+import { answerCede as answerCedeRequest } from '../services/cede';
+import { SELF_BOOKED_TYPES } from '../constants/things';
 import PageLayout from '../components/PageLayout';
 import LoadingSpinner from '../components/LoadingSpinner';
 import Toast from '../components/Toast';
@@ -13,6 +15,7 @@ import { formatDate, formatBookingWhen, toISODate } from '../utils/rental';
 import { markMixedVerbs } from '../utils/bookingRows';
 import ButtonLink from '../components/ButtonLink';
 import CancelReservationDialog from '../components/CancelReservationDialog';
+import InlineConfirm from '../components/InlineConfirm';
 import ResponsiveTable from '../components/ResponsiveTable';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import { errorKey, translateError } from '../utils/errorKey';
@@ -41,6 +44,8 @@ export default function MyBookingsPage() {
   const [error, setError] = useState('');
   const [toast, setToast] = useState(null);
   const [cancelling, setCancelling] = useState(null);
+  // The request to give up a booking whose confirm is open: one at a time.
+  const [cedeConfirmFor, setCedeConfirmFor] = useState(null);
   // A confirmed reservation waiting on the member's confirm before it is
   // cancelled — see CancelReservationDialog. A pending request of their own
   // still withdraws on one press.
@@ -73,7 +78,51 @@ export default function MyBookingsPage() {
     fetchBookings();
   }, [navigate, t]);
 
-  const handleCancel = async (bookingCode, { reservation = false } = {}) => {
+  // Answer a request to give up one of the reader's bookings: the row shows it given
+  // up (cancelled) or kept, and the request is gone from it either way.
+  const answerCede = async (requestCode, answer) => {
+    setCancelling(requestCode);
+    const result = await answerCedeRequest(requestCode, answer);
+    setCancelling(null);
+    if (result.ok) {
+      setBookings((prev) =>
+        prev.map((b) =>
+          b.cede_request?.code === requestCode
+            ? {
+                ...b,
+                cede_request: null,
+                status: result.outcome === 'ceded' ? 'CANCELLED' : b.status,
+              }
+            : b
+        )
+      );
+      setToast({
+        type: 'success',
+        message: t(result.outcome === 'ceded' ? 'myBookings.ceded' : 'myBookings.kept'),
+      });
+    } else if (result.network) {
+      setToast({ type: 'error', message: t('common.connectionError') });
+    } else {
+      setToast({ type: 'error', message: result.error || t('common.error') });
+    }
+  };
+
+  // The reader's swaps, from either side: whose turn it is, and the way to each.
+  // `null` until they are known, so the page never says "no requests" before it has
+  // heard of them.
+  const [swaps, setSwaps] = useState(null);
+  useEffect(() => {
+    let live = true;
+    apiFetch('/api/v1/swaps/')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => live && setSwaps(Array.isArray(data) ? data : []))
+      .catch(() => live && setSwaps([]));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const handleCancel = async (bookingCode, { doneKey = 'myBookings.requestCancelled' } = {}) => {
     setCancelling(bookingCode);
     try {
       const res = await apiFetch(`/api/v1/bookings/${bookingCode}/cancel/`, {
@@ -85,9 +134,7 @@ export default function MyBookingsPage() {
         );
         setToast({
           type: 'success',
-          message: reservation
-            ? t('myBookings.reservationCancelled')
-            : t('myBookings.requestCancelled'),
+          message: t(doneKey),
         });
       } else {
         setToast({ type: 'error', message: t('myBookings.errorCancelling') });
@@ -134,9 +181,39 @@ export default function MyBookingsPage() {
     );
   }
 
-  if (!bookings) {
+  if (!bookings || !swaps) {
     return <LoadingSpinner />;
   }
+
+  // The swaps: open ones where it is the reader's turn, then open ones waiting on the
+  // other side, then closed ones, each group in the server's order (latest move first).
+  // With one open, the section goes above the bookings; otherwise it stays below them.
+  const swapRank = (swap) => (swap.status !== 'OPEN' ? 2 : swap.my_turn ? 0 : 1);
+  const orderedSwaps = [...swaps].sort((a, b) => swapRank(a) - swapRank(b));
+  const swapsFirst = swaps.some((swap) => swap.status === 'OPEN');
+  const swapSection = swaps.length > 0 && (
+    <section aria-labelledby="my-swaps-title">
+      <h2 id="my-swaps-title">{t('myBookings.swapsHeading')}</h2>
+      <ul>
+        {orderedSwaps.map((swap) => {
+          const other = swap.my_side === 'OWNER' ? swap.requester : swap.owner;
+          const state =
+            swap.status !== 'OPEN'
+              ? t(`swap.status.${swap.status}`)
+              : swap.my_turn
+                ? t('swap.yourTurn')
+                : t('swap.theirTurn', { name: other.name || t('common.aMember') });
+          return (
+            <li key={swap.code}>
+              <Link to={`/swaps/${swap.code}`}>{L(swap.thing.headline)}</Link>
+              {' — '}
+              {t('myBookings.swapWith', { name: other.name || t('common.aMember') })} · {state}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 
   const rows = bookings.map((b) => ({
     _id: b.code,
@@ -155,6 +232,10 @@ export default function MyBookingsPage() {
     _when: formatBookingWhen(b),
     _created: b.created,
     _projectNote: b.project_note,
+    // A shared thing's booking someone asks the reader to give up, and the reader's own
+    // request to someone else.
+    _cedeRequest: b.cede_request || null,
+    _displaces: b.displaces || null,
   }));
 
   // The reader's own day, not UTC's: past midnight in Spain, UTC is still yesterday.
@@ -162,15 +243,26 @@ export default function MyBookingsPage() {
   // A confirmed reservation that hasn't started is "current", not "past" — and
   // the requester can still cancel it (frees the slot; the owner is told).
   const isFutureReservation = (row) =>
-    row._type === 'RESERVE_THING' && row._status === 'ACCEPTED' && row._startDate >= todayIso;
+    SELF_BOOKED_TYPES.includes(row._type) &&
+    row._status === 'ACCEPTED' &&
+    row._startDate >= todayIso;
+  // An accepted order is current until its day, and either side may still cancel it
+  // before then (the day itself is too late: the server refuses it).
+  const isFutureOrder = (row) =>
+    row._type === 'ORDER_THING' && row._status === 'ACCEPTED' && row._startDate > todayIso;
+  const isConfirmedAhead = (row) => isFutureReservation(row) || isFutureOrder(row);
 
   // What cancelling does, once, for the table's icon and the card's button alike:
-  // a reservation that is coming up asks first, a pending request goes at once.
+  // a reservation or an order that is coming up asks first, a pending request goes at once.
   const cancelAction = (row) =>
-    isFutureReservation(row) ? setCancelRow(row) : handleCancel(row._code);
+    isConfirmedAhead(row) ? setCancelRow(row) : handleCancel(row._code);
   const cancelLabel = (row) =>
-    isFutureReservation(row) ? t('myBookings.cancelReservation') : t('myBookings.cancelTooltip');
-  const canCancel = (row) => row._status === 'PENDING' || isFutureReservation(row);
+    isFutureOrder(row)
+      ? t('myBookings.cancelOrder')
+      : isFutureReservation(row)
+        ? t('myBookings.cancelReservation')
+        : t('myBookings.cancelTooltip');
+  const canCancel = (row) => row._status === 'PENDING' || isConfirmedAhead(row);
 
   const cols = [
     {
@@ -194,6 +286,72 @@ export default function MyBookingsPage() {
             })}
           </p>
           <p>{row._when || t('myBookings.noDates')}</p>
+          {/* Someone asks the reader to give this booking up: who, for when, and the two
+              answers, the same as the email's. */}
+          {row._cedeRequest && (
+            <div className="table-cell-line--note">
+              <p>
+                {t('myBookings.cedeAsked', {
+                  name: row._cedeRequest.requester_name || t('common.aMember'),
+                  when: formatBookingWhen(row._cedeRequest),
+                })}
+              </p>
+              {row._cedeRequest.note && (
+                <p>{t('reservation.noteFrom', { note: row._cedeRequest.note })}</p>
+              )}
+              <div className="button-row-wide confirm-actions">
+                <InlineConfirm
+                  open={cedeConfirmFor === row._cedeRequest.code}
+                  onTriggerClick={() =>
+                    setCedeConfirmFor((open) =>
+                      open === row._cedeRequest.code ? null : row._cedeRequest.code
+                    )
+                  }
+                  onClose={() => setCedeConfirmFor(null)}
+                  triggerLabel={t('cede.give')}
+                  triggerProps={{
+                    size: 'small',
+                    style: btnStyle,
+                    disabled: cancelling === row._cedeRequest.code,
+                  }}
+                  title={t('cede.confirmTitle')}
+                  body={t('cede.confirmBody', {
+                    name: row._cedeRequest.requester_name || t('common.aMemberInline'),
+                  })}
+                  confirmLabel={t('cede.give')}
+                  confirmProps={{ size: 'small', style: btnStyle }}
+                  confirming={cancelling === row._cedeRequest.code}
+                  onConfirm={async () => {
+                    await answerCede(row._cedeRequest.code, 'cede');
+                    setCedeConfirmFor(null);
+                  }}
+                />
+                <Button
+                  size="small"
+                  variant="secondary"
+                  style={btnSecondaryStyle}
+                  disabled={cancelling === row._cedeRequest.code}
+                  onClick={() => answerCede(row._cedeRequest.code, 'keep')}
+                >
+                  {t('cede.keep')}
+                </Button>
+              </div>
+            </div>
+          )}
+          {/* The reader's own request: whose booking it asks for. */}
+          {row._displaces && row._status === 'PENDING' && (
+            <p className="table-cell-line--note">
+              {t('myBookings.cedeAsking', {
+                name: row._displaces.holder_name || t('common.aMember'),
+              })}
+            </p>
+          )}
+          {/* What an order was asked with: the note goes to the studio and stays here. */}
+          {row._type === 'ORDER_THING' && row._projectNote && (
+            <p className="table-cell-line--note">
+              {t('myBookings.yourNote', { note: row._projectNote })}
+            </p>
+          )}
         </div>
       ),
     },
@@ -254,28 +412,39 @@ export default function MyBookingsPage() {
 
   return (
     <PageLayout title={t('myBookings.pageTitle')} backTo="/" backLabel={t('common.home')}>
+      {swapsFirst && (
+        <>
+          {swapSection}
+          {bookings.length > 0 && <div className="spacer-xl" />}
+        </>
+      )}
       {bookings.length === 0 ? (
-        <div>
-          <p>{t('myBookings.noBookings')}</p>
-          <div className="spacer-m" />
-          <div className="button-row-wide">
-            <ButtonLink to="/" style={btnStyle}>
-              {t('myBookings.goHome')}
-            </ButtonLink>
+        // Empty only with neither requests nor swaps; with swaps alone, they are the page.
+        swaps.length === 0 && (
+          <div>
+            <p>{t('myBookings.noBookings')}</p>
+            <div className="spacer-m" />
+            <div className="button-row-wide">
+              <ButtonLink to="/" style={btnStyle}>
+                {t('myBookings.goHome')}
+              </ButtonLink>
+            </div>
           </div>
-        </div>
+        )
       ) : (
         <>
           {(() => {
             // Each table decides on its own whether its rows carry the verb's label:
             // only when it mixes verbs.
             const pendingRows = markMixedVerbs(
-              rows.filter((r) => r._status === 'PENDING' || isFutureReservation(r))
+              rows.filter((r) => r._status === 'PENDING' || isConfirmedAhead(r))
             );
             const otherRows = markMixedVerbs(
-              rows.filter((r) => !(r._status === 'PENDING' || isFutureReservation(r)))
+              rows.filter((r) => !(r._status === 'PENDING' || isConfirmedAhead(r)))
             );
-            const topHeading = rows.some((r) => r._type === 'RESERVE_THING')
+            const topHeading = rows.some(
+              (r) => SELF_BOOKED_TYPES.includes(r._type) || r._type === 'ORDER_THING'
+            )
               ? t('myBookings.currentHeading')
               : t('myBookings.statusPending');
             return (
@@ -335,16 +504,32 @@ export default function MyBookingsPage() {
         </>
       )}
 
+      {!swapsFirst && swapSection && (
+        <>
+          {bookings.length > 0 && <div className="spacer-xl" />}
+          {swapSection}
+        </>
+      )}
+
       {cancelRow && (
         <CancelReservationDialog
           row={cancelRow}
-          body={t('myBookings.cancelReservationConfirmBody')}
-          confirmLabel={t('myBookings.cancelReservation')}
+          title={isFutureOrder(cancelRow) ? t('order.cancelConfirmTitle') : undefined}
+          body={
+            isFutureOrder(cancelRow)
+              ? t('myBookings.cancelOrderConfirmBody')
+              : t('myBookings.cancelReservationConfirmBody')
+          }
+          confirmLabel={cancelLabel(cancelRow)}
           busy={cancelling === cancelRow._code}
           onConfirm={() => {
             const row = cancelRow;
             setCancelRow(null);
-            handleCancel(row._code, { reservation: true });
+            handleCancel(row._code, {
+              doneKey: isFutureOrder(row)
+                ? 'myBookings.orderCancelled'
+                : 'myBookings.reservationCancelled',
+            });
           }}
           onClose={() => setCancelRow(null)}
           btnStyle={btnStyle}

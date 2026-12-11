@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Button, Notification } from 'hds-react';
-import { apiFetch } from '../services/api';
+import { apiFetch, codedErrorMessage } from '../services/api';
+import { answerCede as answerCedeRequest } from '../services/cede';
 import InlineConfirm from './InlineConfirm';
 import useTheeeme from '../hooks/useTheeeme';
 import { curatorGuidePath } from '../deployment';
@@ -47,13 +48,21 @@ const SUCCESS_TYPES = new Set([
 // or sale (no dates in the payload) shows only the registration line.
 // BOOKING_DECIDED does not exist until 2026-09-29's team-notice work; it rides
 // along here so the rule is one list.
-const RESERVATION_TYPES = new Set(['RESERVATION_MADE', 'RESERVATION_CANCELLED']);
+const RESERVATION_TYPES = new Set([
+  'RESERVATION_MADE',
+  'RESERVATION_CANCELLED',
+  'CEDE_REQUESTED',
+  'CEDE_ANSWERED',
+  'ASSET_BOOKED',
+  'ASSET_FREED',
+]);
 const BOOKING_NOTICE_TYPES = new Set([
   ...RESERVATION_TYPES,
   'BOOKING_REQUESTED',
   'BOOKING_ACCEPTED',
   'BOOKING_REJECTED',
   'BOOKING_DECIDED',
+  'ORDER_CANCELLED',
 ]);
 
 // The quiet meta lines under a notice, sized like a helper rather than body
@@ -95,7 +104,7 @@ const notificationType = (type) => {
  */
 export default function InboxNotifications({ collection, reloadKey = 0, onNetworkError }) {
   const { t, i18n } = useTranslation();
-  const { btnStyle } = useTheeeme();
+  const { btnStyle, btnSecondaryStyle } = useTheeeme();
   // Owner content in a payload (headlines) may carry one text per language.
   const L = useLocalized();
   const [notifications, setNotifications] = useState([]);
@@ -192,6 +201,49 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
     }
   };
 
+  // The holder of a shared booking answers a request to give it up from here, as from
+  // the email: give it up, or keep it. The notice goes once answered.
+  const [answering, setAnswering] = useState(null);
+  // What a press on a notice's own buttons could not do, by notice: said under the
+  // buttons, the notice staying to try again; pressing again clears it.
+  const [answerErrors, setAnswerErrors] = useState({});
+  const setAnswerError = (code, message) =>
+    setAnswerErrors((prev) => ({ ...prev, [code]: message }));
+  const removeNotice = (code) =>
+    setNotifications((prev) => prev.filter((other) => other.code !== code));
+
+  // A thing that came by a swap: one press puts it back in the swap.
+  const putBack = async (n) => {
+    setAnswering(n.code);
+    setAnswerError(n.code, null);
+    try {
+      const res = await apiFetch(`/api/v1/things/${n.payload.thing_code}/put-back/`, {
+        method: 'POST',
+      });
+      if (res.ok) {
+        removeNotice(n.code);
+      } else {
+        const data = await res.json().catch(() => null);
+        setAnswerError(n.code, codedErrorMessage(data) || t('common.error'));
+      }
+    } catch (err) {
+      onNetworkError?.(err);
+    } finally {
+      setAnswering(null);
+    }
+  };
+
+  const answerCede = async (n, answer) => {
+    setAnswering(n.code);
+    setAnswerError(n.code, null);
+    const result = await answerCedeRequest(n.payload.booking_code, answer);
+    setAnswering(null);
+    // Already answered, or expired: how it ended comes in a notice of its own.
+    if (result.ok || result.code === 'cede_not_pending') removeNotice(n.code);
+    else if (result.network) onNetworkError?.(result.cause);
+    else setAnswerError(n.code, result.error || t('common.error'));
+  };
+
   const dismiss = async (code) => {
     setNotifications((prev) => prev.filter((n) => n.code !== code));
     try {
@@ -236,6 +288,7 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
     removed_by_name: named(payload.removed_by_name),
     proposer_name: named(payload.proposer_name),
     other_name: named(payload.other_name),
+    holder_name: named(payload.holder_name),
     decider_name: named(payload.decider_name),
   });
 
@@ -285,6 +338,22 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
         return t('home.reservationMadeLabel');
       case 'RESERVATION_CANCELLED':
         return t('home.reservationCancelledLabel');
+      case 'ORDER_CANCELLED':
+        return t('home.orderCancelledLabel');
+      case 'ASSET_BOOKED':
+        return t('home.assetBookedLabel');
+      case 'ASSET_FREED':
+        return t('home.assetFreedLabel');
+      case 'CEDE_REQUESTED':
+        return t('home.cedeRequestedLabel');
+      case 'SWAP_MOVE':
+        return t(`home.swapMove.${p.move}Label`);
+      case 'SWAP_CLOSED':
+        return t('home.swapClosedLabel');
+      case 'SWAP_YOURS':
+        return t('home.swapYoursLabel');
+      case 'CEDE_ANSWERED':
+        return t(`home.cedeAnswered.${p.outcome}Label`);
       case 'PROMOTED_CO_OWNER':
         return t('home.promotedLabel');
       case 'DEMOTED_CO_OWNER':
@@ -437,6 +506,41 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
           other_name: p.other_name,
           thing_headline: p.thing_headline,
         });
+      case 'SWAP_MOVE':
+        return t(`home.swapMove.${p.move}Body`, {
+          other_name: p.other_name,
+          thing_headline: p.thing_headline,
+        });
+      case 'SWAP_CLOSED':
+        return t('home.swapClosedBody', { thing_headline: p.thing_headline });
+      case 'SWAP_YOURS':
+        return t('home.swapYoursBody', { thing_headline: p.thing_headline });
+      case 'CEDE_REQUESTED':
+        return t('home.cedeRequestedBody', {
+          requester_name: p.requester_name,
+          thing_headline: p.thing_headline,
+        });
+      case 'CEDE_ANSWERED':
+        return t(`home.cedeAnswered.${p.outcome}Body`, {
+          holder_name: p.holder_name,
+          thing_headline: p.thing_headline,
+        });
+      case 'ASSET_BOOKED':
+        return t('home.assetBookedBody', {
+          requester_name: p.requester_name,
+          thing_headline: p.thing_headline,
+        });
+      case 'ASSET_FREED':
+        return t('home.assetFreedBody', {
+          other_name: p.other_name,
+          thing_headline: p.thing_headline,
+        });
+      case 'ORDER_CANCELLED':
+        // The requester hears their own order was cancelled; the team, that one was.
+        return t(p.cancelled_by_team ? 'home.orderCancelledYoursBody' : 'home.orderCancelledBody', {
+          other_name: p.other_name,
+          thing_headline: p.thing_headline,
+        });
       case 'PROMOTED_CO_OWNER':
         // In a network a dinamizador runs their own things only: the body says so.
         return t(p.network ? 'home.promotedNetworkBody' : 'home.promotedBody', {
@@ -460,6 +564,10 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
   // thing, so the owner should land there in one click. Returns {to, label} or null.
   const notificationLink = (n) => {
     const p = n.payload || {};
+    // A swap's notices lead to the negotiation.
+    if ((n.type === 'SWAP_MOVE' || n.type === 'SWAP_CLOSED') && p.swap_code) {
+      return { to: `/swaps/${p.swap_code}`, label: t('home.viewSwap') };
+    }
     // A pending recommendation is a question, and the guest list is where the
     // owner answers it — landing them on the collection would leave them hunting
     // for the button. The two resolved states just point at the group.
@@ -581,11 +689,14 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
           // loan or rental reads pickup — return. Either line with nothing to
           // say (an unparseable stamp, a payload without dates) stays out.
           const registeredAt = BOOKING_NOTICE_TYPES.has(n.type) ? formatDateTime(n.created) : '';
-          const scheduledFor = n.payload?.start_date
-            ? RESERVATION_TYPES.has(n.type)
-              ? formatBookingWhen(n.payload, 'RESERVE_THING')
-              : formatBookingWhen(n.payload)
-            : '';
+          // An order's notices carry the one `day` it is for.
+          const scheduledFor = n.payload?.day
+            ? formatBookingWhen(n.payload)
+            : n.payload?.start_date
+              ? RESERVATION_TYPES.has(n.type)
+                ? formatBookingWhen(n.payload, 'RESERVE_THING')
+                : formatBookingWhen(n.payload)
+              : '';
           return (
             <Notification
               key={n.code}
@@ -613,6 +724,46 @@ export default function InboxNotifications({ collection, reloadKey = 0, onNetwor
                   {' '}
                   <Link to={curatorGuidePath}>{t('curatorGuide.link')}</Link>
                 </>
+              )}
+              {n.type === 'SWAP_YOURS' && (
+                <div className="button-row-wide inbox-actions">
+                  <Button
+                    style={btnStyle}
+                    disabled={answering === n.code}
+                    onClick={() => putBack(n)}
+                  >
+                    {t('swap.putBack')}
+                  </Button>
+                </div>
+              )}
+              {n.type === 'CEDE_REQUESTED' && (
+                <div className="button-row-wide confirm-actions inbox-actions">
+                  <InlineConfirm
+                    triggerLabel={t('cede.give')}
+                    triggerProps={{ style: btnStyle, disabled: answering === n.code }}
+                    title={t('cede.confirmTitle')}
+                    body={t('cede.confirmBody', {
+                      name: n.payload?.requester_name || t('common.aMemberInline'),
+                    })}
+                    confirmLabel={t('cede.give')}
+                    confirmProps={{ style: btnStyle }}
+                    confirming={answering === n.code}
+                    onConfirm={() => answerCede(n, 'cede')}
+                  />
+                  <Button
+                    variant="secondary"
+                    style={btnSecondaryStyle}
+                    disabled={answering === n.code}
+                    onClick={() => answerCede(n, 'keep')}
+                  >
+                    {t('cede.keep')}
+                  </Button>
+                </div>
+              )}
+              {answerErrors[n.code] && (
+                <p role="alert" style={META_LINE_STYLE}>
+                  {answerErrors[n.code]}
+                </p>
               )}
               {registeredAt && (
                 <p style={META_LINE_STYLE}>

@@ -129,7 +129,9 @@ export default function CollectionMenu({
     <button type="button" disabled={digest.busy} onClick={runAndClose(digest.toggle)}>
       {digest.muted ? <IconBell aria-hidden="true" /> : <IconBellCrossed aria-hidden="true" />}
       <span>
-        {digest.muted ? t('collectionMenu.unmuteDigest') : t('collectionMenu.muteDigest')}
+        {digest.pool
+          ? t(digest.muted ? 'collectionMenu.unmuteGroupEmails' : 'collectionMenu.muteGroupEmails')
+          : t(digest.muted ? 'collectionMenu.unmuteDigest' : 'collectionMenu.muteDigest')}
       </span>
     </button>
   );
@@ -174,6 +176,13 @@ export default function CollectionMenu({
               <span>{welcomeDocLabel}</span>
             </a>
           )}
+          {/* A pool's figures: who uses its shared things, and how full they are. */}
+          {kind === 'POOL' && (
+            <Link to={`${base}/stats`} onClick={close}>
+              <IconGraphColumns aria-hidden="true" />
+              <span>{t('assetStats.menuEntry')}</span>
+            </Link>
+          )}
           {isCurator ? (
             <>
               <Link to={`${base}/add`} onClick={close}>
@@ -214,7 +223,8 @@ export default function CollectionMenu({
                   <span>{t('calendarExport.downloadButton')}</span>
                 </button>
               )}
-              {hasDateThings && googleCalendar?.enabled && (
+              {/* A studio's orders go in the calendar file but are not synced to Google. */}
+              {hasDateThings && googleCalendar?.enabled && kind !== 'STUDIO' && (
                 <Link to={`${base}/google-calendar`} onClick={close}>
                   <IconGoogle aria-hidden="true" />
                   <span>
