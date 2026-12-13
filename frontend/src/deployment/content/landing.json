@@ -1,0 +1,308 @@
+{
+  "en": {
+    "title": "OIUEEI — library of things and sharing app for your neighbourhood",
+    "description": "Start a library of things, lend or rent out tools, book rooms and machines, take orders or swap with your people. No ads.",
+    "beta": "OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.",
+    "buttons": {
+      "login": "Have an account? Log in →",
+      "examples": "See the examples →",
+      "try": "Try it free →"
+    },
+    "h1": {
+      "lead": "Share what you have with the people around you:",
+      "tail": "then invite the people you trust."
+    },
+    "phrases": [
+      "a stall to give away or sell,",
+      "a library of things to lend or rent out,",
+      "a shed to book by days or hours,",
+      "a studio that takes orders,",
+      "a van the group shares,",
+      "a swap with no money involved,"
+    ],
+    "pause": "Pause",
+    "play": "Play",
+    "screensAlt": "Screens of OIUEEI: a library of things, a bakery, a makerspace and a group's appearance settings.",
+    "waysHeading": "Six ways to share, one for each need",
+    "ways": [
+      {
+        "kind": "STALL",
+        "title": "Give away or sell",
+        "text": "Things to sell or give away: whoever takes one keeps it."
+      },
+      {
+        "kind": "LIBRARY",
+        "title": "Lend or rent out",
+        "text": "Things to lend or rent out: people take them home and bring them back."
+      },
+      {
+        "kind": "SHED",
+        "title": "Book rooms and machines",
+        "text": "Machines and spaces someone runs, used right where they are, booked by the day or by the hour."
+      },
+      {
+        "kind": "STUDIO",
+        "title": "Take orders",
+        "text": "Things made to order: whoever orders picks how many and for which day."
+      },
+      {
+        "kind": "POOL",
+        "title": "Share in your group",
+        "text": "Things like a car or a drone are booked, and if two bookings overlap, people ask each other."
+      },
+      {
+        "kind": "SWAP",
+        "title": "Swap, no money involved",
+        "text": "Things to swap: each person puts theirs in and swaps are proposed."
+      }
+    ],
+    "commitmentHeading": "Our commitment",
+    "commitment": "OIUEEI runs without ads and without third-party analytics: nobody tracks you while you use it. Your data is not the product — it is never sold or shared with anyone. You won't see a cookie banner: there is nothing to consent to, and you don't have to take our word for it — you can check. Everything that touches your data runs on European servers. OIUEEI's code is open source under the EUPL-1.2, a strong copyleft licence. The project lives on GitHub, where ideas, issues and collaboration are welcome.",
+    "howHeading": "How it works",
+    "how": "It's simple. Someone starts a group of things or resources, on their own or with a team. They decide whether only they add things or every member can, and whether the group is open to anyone or only to the people they invite. OIUEEI is made for groups that trust each other: a parish, a co-op, the neighbours, a group of friends. Your people, giving things a second life — sharing them, lending them, making them. It's yours.",
+    "questionsHeading": "Three common questions",
+    "questions": [
+      {
+        "id": "precio",
+        "q": "What does it cost?",
+        "a": "Nothing while OIUEEI is in beta. Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.",
+        "link": {
+          "to": "/legal",
+          "label": "Read the conditions"
+        }
+      },
+      {
+        "id": "red-social",
+        "q": "Is it a social network?",
+        "a": "No. There are no feeds, no likes, no ads and no algorithm deciding what you see. A group is a list of things and the people who share them, and who gets in is always decided by a real person."
+      },
+      {
+        "id": "compras",
+        "q": "Are there in-app purchases?",
+        "a": "No. Nothing is sold inside the app: no extras, no premium features, no paid boosts."
+      }
+    ],
+    "more": {
+      "before": "These and all the other questions are in the ",
+      "faq": "FAQ",
+      "between": ". Still unsure? ",
+      "write": "Write to us",
+      "after": " and we'll answer."
+    },
+    "founder": {
+      "heading": "Hey, I'm Carlos Alberto.",
+      "paragraphs": [
+        "I started OIUEEI a few months ago, first at night and at weekends, and in recent months full time.",
+        "I'm a designer. Fifteen years ago I watched a TED talk where the speaker said that people don't want a drill: they want a hole in the wall. The idea stayed with me.",
+        "Working with Claude Code let me finally build it. It is online now as an open-source app anyone can host, and as this hosted version, where your group is up and running in ten minutes without you having to worry about a thing."
+      ],
+      "closing": "You don't need to own a drill. You need to know who has one.",
+      "signature": "— Carlos Alberto, designer and maintainer of OIUEEI",
+      "photoAlt": "Carlos Alberto, in a woolly hat and sunglasses, in a snowy forest"
+    }
+  },
+  "es": {
+    "title": "OIUEEI — biblioteca de cosas y app para prestar, compartir y reservar entre vecinos",
+    "description": "Monta una biblioteca de cosas, presta o alquila herramientas, reserva salas y máquinas, acepta encargos o haz trueques con tu gente. Sin anuncios.",
+    "beta": "OIUEEI está en beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.",
+    "buttons": {
+      "login": "¿Tienes cuenta? Entra →",
+      "examples": "Mira los ejemplos →",
+      "try": "Pruébalo gratis →"
+    },
+    "h1": {
+      "lead": "Comparte lo que tienes con la gente que te rodea:",
+      "tail": "y luego invita a la gente de confianza."
+    },
+    "phrases": [
+      "un rastrillo para regalar o vender,",
+      "una biblioteca de cosas para prestar o alquilar,",
+      "un taller para reservar por días u horas,",
+      "un obrador que acepta encargos,",
+      "una furgoneta que comparte el grupo,",
+      "un trueque sin dinero de por medio,"
+    ],
+    "pause": "Pausa",
+    "play": "Reproducir",
+    "screensAlt": "Pantallas de OIUEEI: una biblioteca de cosas, un obrador, un taller y los ajustes de apariencia de un grupo.",
+    "waysHeading": "Seis maneras de compartir, una para cada necesidad",
+    "ways": [
+      {
+        "kind": "STALL",
+        "title": "Regalar o vender",
+        "text": "Cosas para vender o regalar: quien se la lleva, se la queda."
+      },
+      {
+        "kind": "LIBRARY",
+        "title": "Prestar o alquilar",
+        "text": "Cosas para prestar o alquilar: se las llevan a casa y las devuelven."
+      },
+      {
+        "kind": "SHED",
+        "title": "Reservar salas y máquinas",
+        "text": "Máquinas y espacios que alguien gestiona y que se usan allí mismo, con reserva por días o por horas."
+      },
+      {
+        "kind": "STUDIO",
+        "title": "Aceptar encargos",
+        "text": "Cosas hechas por encargo: quien encarga elige cuántas y para qué día."
+      },
+      {
+        "kind": "POOL",
+        "title": "Compartir en el grupo",
+        "text": "Cosas como un coche o un dron se reservan y, si dos reservas coinciden, se piden que se cedan."
+      },
+      {
+        "kind": "SWAP",
+        "title": "Intercambiar sin dinero",
+        "text": "Cosas para intercambiar: cada cual sube las suyas y se proponen cambios."
+      }
+    ],
+    "commitmentHeading": "Nuestro compromiso",
+    "commitment": "OIUEEI funciona sin anuncios y sin analíticas de terceros: nadie te rastrea mientras la usas. Tus datos no son el producto — no se venden ni se comparten con nadie. No verás un banner de cookies: no hay nada que consentir, y no hace falta que te fíes de nuestra palabra — puedes comprobarlo. Todo lo que toca tus datos funciona en servidores europeos. El código de OIUEEI es abierto, bajo la licencia EUPL-1.2, un copyleft fuerte. El proyecto vive en GitHub: ideas, propuestas y colaboración, allí.",
+    "howHeading": "Cómo funciona",
+    "how": "Es sencillo. Alguien abre un grupo de cosas o recursos, por su cuenta o con un equipo. Decide si las cosas las añade solo quien lo abre o cualquier miembro, y si el grupo está abierto a todo el mundo o solo a quien invite. OIUEEI está hecho para grupos que se fían entre sí: una parroquia, una cooperativa, los vecinos, un grupo de amigos. Tu gente, dando una segunda vida a las cosas — compartiéndolas, prestándolas, haciéndolas. Es tuyo.",
+    "questionsHeading": "Tres preguntas frecuentes",
+    "questions": [
+      {
+        "id": "precio",
+        "q": "¿Cuánto cuesta?",
+        "a": "Nada mientras OIUEEI está en beta. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.",
+        "link": {
+          "to": "/legal",
+          "label": "Leer las condiciones"
+        }
+      },
+      {
+        "id": "red-social",
+        "q": "¿Es una red social?",
+        "a": "No. No hay muro, ni «me gusta», ni anuncios, ni un algoritmo que decida lo que ves. Un grupo es una lista de cosas y de las personas que las comparten, y quién entra lo decide siempre una persona."
+      },
+      {
+        "id": "compras",
+        "q": "¿Hay compras dentro de la app?",
+        "a": "No. Dentro de la app no se vende nada: ni extras, ni funciones premium, ni pagos por destacar."
+      }
+    ],
+    "more": {
+      "before": "Estas y todas las demás preguntas están en las ",
+      "faq": "preguntas frecuentes",
+      "between": ". ¿Aún tienes dudas? ",
+      "write": "Escríbenos",
+      "after": " y te respondemos."
+    },
+    "founder": {
+      "heading": "Hola, soy Carlos Alberto.",
+      "paragraphs": [
+        "Empecé OIUEEI hace unos meses, primero de noche y los fines de semana, y los últimos meses a tiempo completo.",
+        "Soy diseñador. Hace quince años vi una charla TED en la que decían que la gente no quiere un taladro: quiere un agujero en la pared. La idea se me quedó.",
+        "Trabajar con Claude Code me ha dejado construirla por fin. Ya está en línea como app de código abierto que cualquiera puede alojar, y como esta versión alojada, donde tu grupo está en marcha en diez minutos sin que tengas que preocuparte de nada."
+      ],
+      "closing": "No necesitas tener un taladro. Necesitas saber quién tiene uno.",
+      "signature": "— Carlos Alberto, diseñador y mantenedor de OIUEEI",
+      "photoAlt": "Carlos Alberto, con gorro y gafas de sol, en un bosque nevado"
+    }
+  },
+  "ca": {
+    "title": "OIUEEI — biblioteca d'objectes i app per prestar, compartir i reservar entre veïns",
+    "description": "Munta una biblioteca de coses, presta o lloga eines, reserva sales i màquines, accepta encàrrecs o fes bescanvis amb la teva gent. Sense anuncis.",
+    "beta": "OIUEEI és en beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.",
+    "buttons": {
+      "login": "Tens compte? Entra →",
+      "examples": "Mira els exemples →",
+      "try": "Prova-ho gratis →"
+    },
+    "h1": {
+      "lead": "Comparteix el que tens amb la gent del teu voltant:",
+      "tail": "i després convida la gent de confiança."
+    },
+    "phrases": [
+      "una paradeta per regalar o vendre,",
+      "una biblioteca de coses per prestar o llogar,",
+      "un taller per reservar per dies o hores,",
+      "un obrador que accepta encàrrecs,",
+      "una furgoneta que comparteix el grup,",
+      "un bescanvi sense diners pel mig,"
+    ],
+    "pause": "Pausa",
+    "play": "Reprodueix",
+    "screensAlt": "Pantalles d'OIUEEI: una biblioteca de coses, un obrador, un taller i els ajustos d'aparença d'un grup.",
+    "waysHeading": "Sis maneres de compartir, una per a cada necessitat",
+    "ways": [
+      {
+        "kind": "STALL",
+        "title": "Regalar o vendre",
+        "text": "Coses per vendre o regalar: qui se l'emporta, se la queda."
+      },
+      {
+        "kind": "LIBRARY",
+        "title": "Prestar o llogar",
+        "text": "Coses per prestar o llogar: se les emporten a casa i les tornen."
+      },
+      {
+        "kind": "SHED",
+        "title": "Reservar sales i màquines",
+        "text": "Màquines i espais que algú gestiona i que es fan servir allà mateix, amb reserva per dies o per hores."
+      },
+      {
+        "kind": "STUDIO",
+        "title": "Acceptar encàrrecs",
+        "text": "Coses fetes per encàrrec: qui encarrega tria quantes i per a quin dia."
+      },
+      {
+        "kind": "POOL",
+        "title": "Compartir en el grup",
+        "text": "Coses com un cotxe o un dron es reserven i, si dues reserves coincideixen, es demanen que se cedeixin."
+      },
+      {
+        "kind": "SWAP",
+        "title": "Bescanviar sense diners",
+        "text": "Coses per intercanviar: cadascú hi puja les seves i es proposen canvis."
+      }
+    ],
+    "commitmentHeading": "El nostre compromís",
+    "commitment": "OIUEEI funciona sense anuncis i sense analítiques de tercers: ningú no et rastreja mentre la fas servir. Les teves dades no són el producte — no es venen ni es comparteixen amb ningú. No veuràs cap bàner de galetes: no hi ha res a consentir, i no cal que et refiïs de la nostra paraula — ho pots comprovar. Tot el que toca les teves dades funciona en servidors europeus. El codi d'OIUEEI és obert, sota la llicència EUPL-1.2, un copyleft fort. El projecte viu a GitHub: idees, propostes i col·laboració, allà.",
+    "howHeading": "Com funciona",
+    "how": "És senzill. Algú obre un grup de coses o recursos, pel seu compte o amb un equip. Decideix si les coses les afegeix només qui l'obre o qualsevol membre, i si el grup és obert a tothom o només a qui convidi. OIUEEI està fet per a grups que es refien els uns dels altres: una parròquia, una cooperativa, els veïns, una colla d'amics. La teva gent, donant una segona vida a les coses — compartint-les, prestant-les, fent-les. És teu.",
+    "questionsHeading": "Tres preguntes freqüents",
+    "questions": [
+      {
+        "id": "precio",
+        "q": "Quant costa?",
+        "a": "Res mentre OIUEEI és en beta. Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.",
+        "link": {
+          "to": "/legal",
+          "label": "Llegir les condicions"
+        }
+      },
+      {
+        "id": "red-social",
+        "q": "És una xarxa social?",
+        "a": "No. No hi ha mur, ni «m'agrada», ni anuncis, ni cap algorisme que decideixi què veus. Un grup és una llista de coses i de les persones que les comparteixen, i qui hi entra ho decideix sempre una persona."
+      },
+      {
+        "id": "compras",
+        "q": "Hi ha compres dins l'app?",
+        "a": "No. Dins l'app no es ven res: ni extres, ni funcions prèmium, ni pagaments per destacar."
+      }
+    ],
+    "more": {
+      "before": "Aquestes i totes les altres preguntes són a les ",
+      "faq": "preguntes freqüents",
+      "between": ". Encara tens dubtes? ",
+      "write": "Escriu-nos",
+      "after": " i et respondrem."
+    },
+    "founder": {
+      "heading": "Hola, sóc en Carlos Alberto.",
+      "paragraphs": [
+        "Vaig començar OIUEEI fa uns mesos, primer de nit i els caps de setmana, i els darrers mesos a temps complet.",
+        "Sóc dissenyador. Fa quinze anys vaig veure una xerrada TED en què deien que la gent no vol un trepant: vol un forat a la paret. La idea se'm va quedar.",
+        "Treballar amb Claude Code m'ha permès construir-la per fi. Ja és en línia com a app de codi obert que qualsevol pot allotjar, i com aquesta versió allotjada, on el teu grup funciona en deu minuts sense que t'hagis de preocupar de res."
+      ],
+      "closing": "No et cal tenir un trepant. Et cal saber qui en té un.",
+      "signature": "— Carlos Alberto, dissenyador i mantenidor d'OIUEEI",
+      "photoAlt": "Carlos Alberto, amb gorra de llana i ulleres de sol, en un bosc nevat"
+    }
+  }
+}

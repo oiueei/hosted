@@ -20,6 +20,7 @@ export { deploymentI18n } from './i18n';
 const PopInPage = lazy(() => import('./pages/PopInPage'));
 const WelcomePage = lazy(() => import('./pages/WelcomePage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
 
 export const deploymentRoutes = [
   // The open door: enter an email, get a magic link, land in the demo
@@ -31,25 +32,24 @@ export const deploymentRoutes = [
   // The help page: price, who runs this, what state it is in. Same reason as
   // /welcome — the answers are one operator's, not the product's.
   { path: '/faq', Component: FaqPage },
+  // The front page in one language each, for whoever arrives from a search: the address
+  // fixes the language. In English it is `/` itself (see `visitorHome`).
+  { path: '/es', Component: LandingPage },
+  { path: '/ca', Component: LandingPage },
+  // The same page for someone with a session too, to whom `/` is their own home.
+  { path: '/about', Component: LandingPage },
 ];
 
-// No page of its own at `/` for a visitor yet: the address leads to /login until there is
-// a session.
-export const visitorHome = null;
+// The front page: what somebody with no session finds at `/` (with one, it is the app's
+// Home, as upstream).
+export const visitorHome = LandingPage;
 
-// Where the "new here?" button on /login goes: the page that says what this
-// service is. The name is upstream's and means "where a
-// stranger who is new is sent from /login" — upstream it is the open door
-// itself, the only page a newcomer needs, but here the newcomer first reads
-// /welcome, whose last row of buttons (after the personas — a stranger's hero has
-// none since 2026-10-05) offers both ways on: "Create an account" to the open door above
-// and "Already have an account?" back to /login. So this is deliberately NOT
-// '/popin' any more, though that route is still declared and still reached.
-export const popInPath = '/welcome';
-
-// The footer's "what OIUEEI is" link and the second button of Home's empty state
-// ("See how it works") — the two places upstream leaves to the deployment.
-export const aboutPath = '/welcome';
+// Where the "new here?" button on /login goes, and the footer's "what OIUEEI is" link and
+// the second button of Home's empty state ("See how it works"): the front page under an
+// address that shows it with a session too. The open door ('/popin') and the example
+// collections ('/welcome') are reached from it.
+export const popInPath = '/about';
+export const aboutPath = '/about';
 
 // The help/FAQ link at the foot of /login, the last thing in the page's content
 // (the "trouble signing in?" line that used to sit above it is gone: "Contact us"

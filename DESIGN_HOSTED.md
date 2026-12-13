@@ -56,9 +56,14 @@ service* is gets told here.
   service — who runs it, where the data lives, what is promised — belong to the
   operator and must not contradict `/legal`, which is the page the privacy claims tell
   people to go and check.
-- It is what the footer's about link and Home's empty state point at (`aboutPath`,
-  supplied through `frontend/src/deployment/`). Shared components must never assume the
-  page exists; upstream they render one link fewer, and that is correct, not degraded.
+- The front page leads to it ("See the examples").
+
+**The front page** (`/about`, and `/` for a visitor) is what the footer's about link and
+Home's empty state point at (`aboutPath`, supplied through `frontend/src/deployment/`).
+Shared components must never assume the page exists; upstream they render one link
+fewer, and that is correct, not degraded. Its claims follow the same two rules as above.
+It is a marketing page, not a screen of the app: its styles all hang from `.landing`, and
+the app gains none from it.
 
 ## 3. The door is open
 

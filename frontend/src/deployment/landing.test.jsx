@@ -1,0 +1,275 @@
+import { readFileSync } from 'node:fs';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import i18n from 'i18next';
+import { MemoryRouter } from 'react-router';
+import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
+
+import './testI18n';
+import App from '../App';
+import en from '../i18n/locales/en.json';
+import es from '../i18n/locales/es.json';
+import ca from '../i18n/locales/ca.json';
+import content from './content/landing.json';
+import LandingPage from './pages/LandingPage';
+import { externalForms, visitorHome } from './index';
+
+expect.extend(toHaveNoViolations);
+window.scrollTo = vi.fn();
+
+const json = (body, status = 200) =>
+  Promise.resolve({
+    ok: status < 400,
+    status,
+    headers: { get: () => null },
+    json: () => Promise.resolve(body),
+  });
+
+/** A visitor by default: every call is refused, as it is with no session. */
+const asVisitor = () => {
+  globalThis.fetch = vi.fn(() => json({}, 401));
+};
+
+beforeEach(async () => {
+  localStorage.clear();
+  await i18n.changeLanguage('en');
+  asVisitor();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  delete window.matchMedia;
+});
+
+const visit = (path) => {
+  window.history.pushState({}, '', path);
+  return render(<App />);
+};
+
+const title = () => screen.findByRole('heading', { level: 1 });
+const fullName = (lang) =>
+  `${content[lang].h1.lead} ${content[lang].phrases[0]} ${content[lang].h1.tail}`;
+
+describe('the front page is at /, /es and /ca, and at /about', () => {
+  test('it is what this deployment shows a visitor at /', () => {
+    expect(visitorHome).not.toBeNull();
+  });
+
+  test.each([
+    ['/', 'en'],
+    ['/es', 'es'],
+    ['/ca', 'ca'],
+    ['/about', 'en'],
+  ])('%s is the page in %s, with its title and three doors', async (path, lang) => {
+    visit(path);
+
+    expect(await title()).toHaveAccessibleName(fullName(lang));
+    await waitFor(() => expect(document.title).toBe(content[lang].title));
+
+    const { buttons } = content[lang];
+    for (const [name, href] of [
+      [buttons.login, '/login'],
+      [buttons.examples, '/welcome'],
+      [buttons.try, '/popin'],
+    ]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
+    expect(screen.getByText(content[lang].beta)).toBeInTheDocument();
+  });
+
+  test.each(['es', 'ca'])(
+    'the address /%s sets the language of the app, and keeps it',
+    async (l) => {
+      visit(`/${l}`);
+      await title();
+      await waitFor(() => expect(i18n.language).toBe(l));
+      expect(document.querySelector('.landing')).toHaveAttribute('lang', l);
+    }
+  );
+
+  test('/ follows the language already in use, and leaves it alone', async () => {
+    await i18n.changeLanguage('ca');
+    visit('/');
+    expect(await title()).toHaveAccessibleName(fullName('ca'));
+    expect(i18n.language).toBe('ca');
+  });
+
+  test('with a session / is still the Home, and /about still shows the page', async () => {
+    localStorage.setItem('userCode', 'ABC123');
+    globalThis.fetch = vi.fn((url) => {
+      if (String(url).includes('/auth/me/')) return json({ code: 'ABC123', name: 'Lala' });
+      if (String(url).includes('/collections/') && !String(url).includes('invited'))
+        return json({ results: [], next: null });
+      return json([]);
+    });
+
+    const home = visit('/');
+    expect(
+      await screen.findByRole('heading', { name: en.userPage.myCollections })
+    ).toBeInTheDocument();
+    expect(document.querySelector('.landing')).toBeNull();
+    home.unmount();
+
+    visit('/about');
+    expect(await title()).toHaveAccessibleName(fullName('en'));
+  });
+
+  test('the footer of the page leads to it as "What OIUEEI is"', async () => {
+    visit('/about');
+    await title();
+    expect(screen.getByRole('link', { name: en.footer.about })).toHaveAttribute('href', '/about');
+  });
+});
+
+describe('the rotating line of the title', () => {
+  const mount = () =>
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <LandingPage />
+      </MemoryRouter>
+    );
+  const shown = () => document.querySelector('.landing-phrase.is-current').textContent;
+  const advance = (ms) => act(() => vi.advanceTimersByTime(ms));
+
+  test('goes through the six, every three seconds, and starts again', () => {
+    vi.useFakeTimers();
+    mount();
+    const { phrases } = content.en;
+    expect(phrases).toHaveLength(6);
+
+    for (const phrase of [...phrases, phrases[0]]) {
+      expect(shown()).toBe(phrase);
+      advance(3000);
+    }
+  });
+
+  test('the title reads the same whatever is shown, and nothing is announced', () => {
+    vi.useFakeTimers();
+    mount();
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1).toHaveAccessibleName(fullName('en'));
+    advance(3000);
+    expect(h1).toHaveAccessibleName(fullName('en'));
+    expect(document.querySelector('.landing-rotator')).toHaveAttribute('aria-hidden', 'true');
+    expect(document.querySelector('.landing [aria-live]')).toBeNull();
+  });
+
+  test('Pause stops it and shows the six; Play sets it going again', () => {
+    vi.useFakeTimers();
+    mount();
+    const button = screen.getByRole('button', { name: content.en.pause });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(button).toHaveAccessibleName(content.en.play);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('is-paused');
+    advance(9000);
+    expect(shown()).toBe(content.en.phrases[0]);
+
+    fireEvent.click(button);
+    advance(3000);
+    expect(shown()).toBe(content.en.phrases[1]);
+  });
+
+  test('a reader who asked for less motion finds it paused', () => {
+    window.matchMedia = vi.fn((query) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    vi.useFakeTimers();
+    mount();
+
+    expect(screen.getByRole('button', { name: content.en.play })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('is-paused');
+    advance(9000);
+    expect(shown()).toBe(content.en.phrases[0]);
+  });
+});
+
+describe('what the page says', () => {
+  test('six ways, three questions with the first open, and who to write to', async () => {
+    visit('/about');
+    await title();
+    const page = document.querySelector('.landing');
+
+    const ways = within(page.querySelector('.landing-cards')).getAllByRole('heading', { level: 3 });
+    expect(ways.map((h) => h.textContent)).toEqual(content.en.ways.map((w) => w.title));
+
+    const questions = [...page.querySelectorAll('details')];
+    expect(questions.map((d) => d.open)).toEqual([true, false, false]);
+    expect(questions.map((d) => d.querySelector('summary h3').textContent)).toEqual(
+      content.en.questions.map((q) => q.q)
+    );
+    expect(screen.getByRole('link', { name: /Read the conditions/ })).toHaveAttribute(
+      'href',
+      '/legal'
+    );
+
+    expect(within(page).getByRole('link', { name: content.en.more.faq })).toHaveAttribute(
+      'href',
+      '/faq'
+    );
+    const write = within(page).getByRole('link', { name: /^Write to us/ });
+    expect(write).toHaveAttribute('href', externalForms.contact.en);
+    expect(write).toHaveAttribute('target', '_blank');
+
+    expect(screen.getByRole('img', { name: content.en.founder.photoAlt })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: content.en.screensAlt })).toBeInTheDocument();
+  });
+
+  test('has no accessibility violation that axe can see', async () => {
+    visit('/about');
+    await title();
+    expect(await axe(document.body)).toHaveNoViolations();
+  });
+});
+
+describe('the copy', () => {
+  const shape = (value) => {
+    if (Array.isArray(value)) return value.map(shape);
+    if (value && typeof value === 'object')
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]));
+    expect(typeof value).toBe('string');
+    expect(value.trim()).not.toBe('');
+    return 'text';
+  };
+
+  test('says the same things in the three languages', () => {
+    expect(Object.keys(content)).toEqual(['en', 'es', 'ca']);
+    expect(shape(content.es)).toEqual(shape(content.en));
+    expect(shape(content.ca)).toEqual(shape(content.en));
+  });
+
+  test.each([
+    ['en', en],
+    ['es', es],
+    ['ca', ca],
+  ])("%s repeats the app's own words where it uses them", (lang, locale) => {
+    expect(content[lang].beta).toBe(locale.common.betaNotice);
+    // The card of the shared things is worded shorter on the front page, on purpose.
+    for (const way of content[lang].ways.filter((w) => w.kind !== 'POOL')) {
+      expect(way.text).toBe(locale.kinds[way.kind].what);
+    }
+  });
+});
+
+describe("the page's stylesheet", () => {
+  test('hangs every rule from .landing: it stays loaded once the reader moves on', () => {
+    const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const selectors = [...sheet.matchAll(/([^{}]+)\{/g)]
+      .map((m) => m[1].trim())
+      .filter((list) => !list.startsWith('@'))
+      .flatMap((list) => list.split(',').map((s) => s.trim()));
+
+    expect(selectors.length).toBeGreaterThan(40);
+    expect(selectors.filter((s) => !/^\.landing(\s|$)/.test(s))).toEqual([]);
+  });
+});

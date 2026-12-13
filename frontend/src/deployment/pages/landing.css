@@ -1,0 +1,364 @@
+/*
+ * The front page's own stylesheet, imported only by it. Once loaded it stays in the
+ * document while the reader moves on to the app, so every rule hangs from `.landing`.
+ * The colours are this page's, not a palette of the app.
+ */
+.landing {
+  --landing-tan: #d4a27f;
+  --landing-card: #f2e3d9;
+  --landing-engel: #ffe977;
+  --landing-tiili: #bd2719;
+  --landing-line: #d9d9d9;
+  --landing-margin: 16px;
+  flex: 1 0 auto;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .landing {
+    --landing-margin: 24px;
+  }
+}
+
+.landing .landing-col {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding-left: var(--landing-margin);
+  padding-right: var(--landing-margin);
+}
+
+.landing h1,
+.landing h2,
+.landing h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.landing h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.landing h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+}
+
+.landing h3 {
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1248px) {
+  .landing h1 {
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .landing h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+  }
+
+  .landing h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+  }
+}
+
+.landing p {
+  margin: 0;
+}
+
+.landing a:not(.landing-btn) {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.landing .landing-beta {
+  padding: 12px var(--landing-margin);
+  background: var(--landing-engel);
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.landing .landing-hero {
+  padding-top: 24px;
+  background: var(--landing-tan);
+}
+
+.landing .landing-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.landing .landing-logo {
+  width: 116px;
+  height: 33px;
+  background-color: #000;
+  mask: url('/oiueei-logo.svg') no-repeat center / contain;
+  -webkit-mask: url('/oiueei-logo.svg') no-repeat center / contain;
+}
+
+.landing .landing-top-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.landing .landing-btn {
+  --min-size: 56px;
+  --border-color: #000;
+  --border-color-hover: #000;
+  --border-color-focus: #000;
+  --outline-color-focus: #000;
+}
+
+.landing .landing-btn--primary {
+  --background-color: #000;
+  --background-color-hover: #333;
+  --background-color-focus: #000;
+  --color: #fff;
+  --color-hover: #fff;
+  --color-focus: #fff;
+}
+
+.landing .landing-btn--secondary {
+  --background-color: #fff;
+  --background-color-hover: var(--landing-card);
+  --background-color-focus: #fff;
+  --color: #000;
+  --color-hover: #000;
+  --color-focus: #000;
+}
+
+@media (max-width: 767px) {
+  .landing .landing-top-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .landing .landing-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.landing .landing-title-wrap {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.landing .landing-rotator {
+  display: grid;
+  color: var(--landing-tiili);
+}
+
+/* Every phrase takes the same cell, so the line keeps the height of the longest. */
+.landing .landing-phrase {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.landing .landing-phrase.is-current {
+  opacity: 1;
+}
+
+.landing .landing-title.is-paused .landing-rotator {
+  display: block;
+}
+
+.landing .landing-title.is-paused .landing-phrase {
+  display: block;
+  opacity: 1;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing .landing-phrase {
+    transition: none;
+  }
+}
+
+.landing .landing-pause {
+  --color: #000;
+  margin-top: 16px;
+}
+
+.landing .landing-screens {
+  display: block;
+  width: 100%;
+  max-width: 848px;
+  height: auto;
+  margin: 32px auto 0;
+}
+
+.landing .landing-koro {
+  display: block;
+}
+
+/* ── Content ──────────────────────────────────────────────────────────────── */
+.landing .landing-content {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.landing section > h2 {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.landing .landing-prose {
+  text-align: center;
+}
+
+.landing .landing-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .landing .landing-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .landing .landing-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.landing .landing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--landing-card);
+  text-align: center;
+}
+
+/* ── Questions ────────────────────────────────────────────────────────────── */
+.landing .landing-faq {
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--landing-line);
+}
+
+.landing .landing-faq details {
+  padding: 16px;
+  border-top: 1px solid var(--landing-line);
+}
+
+.landing .landing-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.landing .landing-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing .landing-faq summary h3 {
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.landing .landing-faq summary::after {
+  content: '+';
+  content: '+' / '';
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 32px;
+}
+
+.landing .landing-faq details[open] summary::after {
+  content: '−';
+  content: '−' / '';
+}
+
+.landing .landing-faq details p {
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+.landing summary:focus-visible,
+.landing a:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+/* ── Who makes it ─────────────────────────────────────────────────────────── */
+.landing .landing-founder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 48px;
+  padding: 24px;
+  background: var(--landing-card);
+}
+
+@media (min-width: 768px) {
+  .landing .landing-founder {
+    padding: 48px;
+  }
+}
+
+.landing .landing-founder-text {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 20px;
+  font-weight: 400;
+}
+
+.landing .landing-founder-text h2 {
+  text-align: left;
+}
+
+.landing .landing-founder-closing {
+  font-weight: 700;
+}
+
+.landing .landing-founder-photo {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .landing .landing-founder-photo {
+    margin: 0;
+  }
+}

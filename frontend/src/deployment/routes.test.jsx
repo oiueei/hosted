@@ -31,16 +31,23 @@ beforeEach(() => {
 
 describe('this deployment declares its own pages', () => {
   test('every route, and the paths the shared components read', () => {
-    expect(deploymentRoutes.map((route) => route.path)).toEqual(['/popin', '/welcome', '/faq']);
+    expect(deploymentRoutes.map((route) => route.path)).toEqual([
+      '/popin',
+      '/welcome',
+      '/faq',
+      '/es',
+      '/ca',
+      '/about',
+    ]);
     // The three values that make LoginPage, SiteFooter, CollectionPage and
     // VerifyPage behave as a hosted service rather than as an invite-only
     // checkout, without any of them being edited. Each must name a route
     // declared above: upstream's rule is that a null means no link at all,
     // precisely so that no link ever points at a page that is not there.
-    // The "new here?" button on /login goes to the page that says what this is,
-    // not straight to the open door: /welcome offers the door in its hero.
-    expect(popInPath).toBe('/welcome');
-    expect(aboutPath).toBe('/welcome');
+    // The "new here?" button on /login goes to the front page, not straight to the
+    // open door: the page offers the door itself.
+    expect(popInPath).toBe('/about');
+    expect(aboutPath).toBe('/about');
     expect(faqPath).toBe('/faq');
 
     const declared = deploymentRoutes.map((route) => route.path);
@@ -111,7 +118,7 @@ describe('the app serves them', () => {
     }
   );
 
-  test('/login\'s "new here?" button leads to /welcome, not straight to /popin', async () => {
+  test('/login\'s "new here?" button leads to /about, not straight to /popin', async () => {
     // Someone new reads what this is before being asked for an
     // email. The path is the deployment's `popInPath`, which LoginPage reads
     // without being edited — so this is what pins it end to end, in the page.
@@ -119,7 +126,7 @@ describe('the app serves them', () => {
     render(<App />);
 
     const button = await screen.findByRole('link', { name: /new here/i });
-    expect(button).toHaveAttribute('href', '/welcome');
+    expect(button).toHaveAttribute('href', '/about');
     expect(document.querySelector('a[href="/popin"]')).toBeNull();
   });
 
@@ -140,6 +147,6 @@ describe('the app serves them', () => {
 
     // Upstream this link is absent (there is no such page); here it is the
     // stranger's way in from every page in the app.
-    await waitFor(() => expect(document.querySelector('a[href="/welcome"]')).not.toBeNull());
+    await waitFor(() => expect(document.querySelector('a[href="/about"]')).not.toBeNull());
   });
 });
