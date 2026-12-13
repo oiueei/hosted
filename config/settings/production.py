@@ -224,6 +224,10 @@ DEPLOYMENT_URLCONFS = [*DEPLOYMENT_URLCONFS, "hosted.urls"]  # noqa: F405
 # app turn it on themselves.
 CREATOR_POLICY = "hosted.policy.HostedCreatorPolicy"
 
+# The front page as whoever runs no JavaScript reads it, at /, /es and /ca, and in the
+# sitemap. Not in development.py either: the upstream suite expects the site's card at /.
+DEPLOYMENT_PAGES = "hosted.pages.pages"
+
 # Where `manage.py stats_summary` mails its weekly report, and on which weekday
 # (0=Monday … 6=Sunday). Unset STATS_EMAIL and the command still prints to the
 # log and simply skips the email — which is what a review app should do.
