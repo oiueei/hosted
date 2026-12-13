@@ -33,6 +33,10 @@ export const deploymentRoutes = [
   { path: '/faq', Component: FaqPage },
 ];
 
+// No page of its own at `/` for a visitor yet: the address leads to /login until there is
+// a session.
+export const visitorHome = null;
+
 // Where the "new here?" button on /login goes: the page that says what this
 // service is. The name is upstream's and means "where a
 // stranger who is new is sent from /login" — upstream it is the open door

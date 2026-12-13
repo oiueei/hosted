@@ -95,17 +95,18 @@ describe('the app serves them', () => {
     ['signed out', null],
     ['signed in', 'USER01'],
   ])(
-    '/welcome, %s: one link to /faq on the whole page, and no "Enter" button',
+    '/welcome, %s: the page and the footer each link /faq once, and no "Enter" button',
     async (_who, userCode) => {
-      // The FAQ moved from a link in the commitment section to a button in the
-      // closing row; rendered whole, so a stray second link
-      // anywhere in the App — hero, footer, a leftover — would be counted.
+      // The page has its button in the closing row and the site footer links the
+      // FAQ too (`faqPath`); rendered whole, so a stray third link anywhere in
+      // the App — the hero, a leftover — would be counted.
       if (userCode) localStorage.setItem('userCode', userCode);
       window.history.pushState({}, '', '/welcome');
       render(<App />);
       await screen.findByRole('heading', { level: 1, name: /Welcome to OIUEEI/i });
 
-      expect(document.querySelectorAll('a[href="/faq"]')).toHaveLength(1);
+      const links = [...document.querySelectorAll('a[href="/faq"]')];
+      expect(links.map((link) => Boolean(link.closest('footer')))).toEqual([false, true]);
       expect(screen.queryByText(/enter and see how it works/i)).toBeNull();
     }
   );
