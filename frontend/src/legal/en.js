@@ -51,7 +51,7 @@ OIUEEI is a personal project: there is no company behind it. I am its creator, m
 
 # Terms and conditions
 
-1. **What it is.** OIUEEI is a platform for sharing things between people who know each other. It is in **alpha**: nothing is finished and you will find rough edges.
+1. **What it is.** OIUEEI is a platform for sharing things between people who know each other. It is in **beta**: it works and groups use it, but we are still polishing it and you will find rough edges.
 2. **Your account.** You sign in with magic links by email; use an address you can read. You can delete your account at any time, from your profile.
 3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on.
 4. **Continuity.** The tools to export your data already exist: from your profile, whenever you like, yours in one file and — if you run a group — the whole group (its things, its members, the history). If OIUEEI were ever to close, I will give at least **90 days' notice**, ample time to move it to another platform or self-host the application from GitHub (the licence allows it).
@@ -64,9 +64,9 @@ OIUEEI is a personal project: there is no company behind it. I am its creator, m
 
 # The code
 
-OIUEEI is open source software under the **EUPL-1.2**, a strong copyleft licence: you can read it, modify it and self-host it in production, including as a service. What the licence asks in return is reciprocity — run a modified OIUEEI as a network service and its source is owed to your users under the same licence; an unmodified deployment owes nothing beyond keeping the notices. The project lives on GitHub (github.com/oiueei/standalone). OIUEEI is in alpha: nothing is finished and you will find rough edges.
+OIUEEI is open source software under the **EUPL-1.2**, a strong copyleft licence: you can read it, modify it and self-host it in production, including as a service. What the licence asks in return is reciprocity — run a modified OIUEEI as a network service and its source is owed to your users under the same licence; an unmodified deployment owes nothing beyond keeping the notices. The project lives on GitHub (github.com/oiueei/standalone). OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.
 
 ---
 
-*Last updated: 8 December 2026.*
+*Last updated: 13 December 2026.*
 `;

@@ -52,7 +52,7 @@ OIUEEI es un proyecto personal: no hay ninguna sociedad detrás. Soy su creador,
 
 # Términos y condiciones
 
-1. **Qué es.** OIUEEI es una plataforma para compartir cosas entre personas que se conocen. Está en fase **alfa**: nada está terminado y encontrarás bordes sin pulir.
+1. **Qué es.** OIUEEI es una plataforma para compartir cosas entre personas que se conocen. Está en fase **beta**: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.
 2. **Tu cuenta.** Se accede con enlaces mágicos por correo; usa un email que puedas leer. Puedes borrar tu cuenta cuando quieras, desde tu perfil.
 3. **Precio.** Mientras OIUEEI esté en pruebas (alfa y beta), crear colecciones es **gratuito**. Más adelante pasará a ser de pago; lo anunciaremos aquí y en estos términos con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.
 4. **Continuidad.** Las herramientas para exportar tus datos ya existen: desde tu perfil, cuando quieras, los tuyos en un fichero y —si gestionas un grupo— el grupo entero (sus cosas, sus miembros, el historial). Si algún día OIUEEI cerrara, avisaré con un **mínimo de 90 días**, tiempo de sobra para llevártelo a otra plataforma o auto-hospedar la aplicación desde GitHub (la licencia lo permite).
@@ -65,9 +65,9 @@ OIUEEI es un proyecto personal: no hay ninguna sociedad detrás. Soy su creador,
 
 # El código
 
-OIUEEI es software de código abierto bajo la licencia **EUPL-1.2**, un copyleft fuerte: puedes leerlo, modificarlo y auto-hospedarlo en producción, también como servicio. Lo que la licencia pide a cambio es reciprocidad — si ofreces un OIUEEI modificado como servicio en red, debes poner su código fuente a disposición de tus usuarios bajo la misma licencia; un despliegue sin modificar no debe nada más allá de conservar los avisos. El proyecto vive en GitHub (github.com/oiueei/standalone). OIUEEI está en fase alfa: nada está terminado y encontrarás bordes sin pulir.
+OIUEEI es software de código abierto bajo la licencia **EUPL-1.2**, un copyleft fuerte: puedes leerlo, modificarlo y auto-hospedarlo en producción, también como servicio. Lo que la licencia pide a cambio es reciprocidad — si ofreces un OIUEEI modificado como servicio en red, debes poner su código fuente a disposición de tus usuarios bajo la misma licencia; un despliegue sin modificar no debe nada más allá de conservar los avisos. El proyecto vive en GitHub (github.com/oiueei/standalone). OIUEEI está en fase beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.
 
 ---
 
-*Última actualización: 8 de diciembre de 2026.*
+*Última actualización: 13 de diciembre de 2026.*
 `;

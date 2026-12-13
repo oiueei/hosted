@@ -35,7 +35,7 @@ export default [
   {
     id: 'terminado',
     q: 'Is it finished?',
-    a: 'No. OIUEEI is in **alpha**: nothing is finished and you will find rough edges. The legal notice and the repository say the same, and the day that changes it will change everywhere at once.',
+    a: 'No. OIUEEI is in **beta**: it works and groups use it, but we are still polishing it and you will find rough edges. The legal notice and the repository say the same, and the day that changes it will change everywhere at once.',
   },
   {
     id: 'idiomas',

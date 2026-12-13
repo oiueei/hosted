@@ -35,7 +35,7 @@ export default [
   {
     id: 'terminado',
     q: 'Està acabat?',
-    a: "No. OIUEEI és en **fase alfa**: res no està acabat i hi trobaràs vores per polir. Ho diuen també l'avís legal i el repositori, i el dia que això canviï ho farà a tot arreu alhora.",
+    a: "No. OIUEEI és en **fase beta**: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar. Ho diuen també l'avís legal i el repositori, i el dia que això canviï ho farà a tot arreu alhora.",
   },
   {
     id: 'idiomas',

@@ -52,7 +52,7 @@ OIUEEI és un projecte personal: no hi ha cap societat al darrere. En soc el cre
 
 # Termes i condicions
 
-1. **Què és.** OIUEEI és una plataforma per compartir coses entre persones que es coneixen. És en fase **alfa**: res no està acabat i hi trobaràs vores per polir.
+1. **Què és.** OIUEEI és una plataforma per compartir coses entre persones que es coneixen. És en fase **beta**: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.
 2. **El teu compte.** S'hi accedeix amb enllaços màgics per correu; fes servir un email que puguis llegir. Pots esborrar el teu compte quan vulguis, des del teu perfil.
 3. **Preu.** Mentre OIUEEI sigui en proves (alfa i beta), crear col·leccions és **gratuït**. Més endavant passarà a ser de pagament; ho anunciarem aquí i en aquests termes amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.
 4. **Continuïtat.** Les eines per exportar les teves dades ja existeixen: des del teu perfil, quan vulguis, les teves en un fitxer i —si gestiones un grup— el grup sencer (les seves coses, els seus membres, l'historial). Si algun dia OIUEEI tanqués, avisaré amb un **mínim de 90 dies**, temps de sobra per emportar-t'ho a una altra plataforma o auto-hospedar l'aplicació des de GitHub (la llicència ho permet).
@@ -65,9 +65,9 @@ OIUEEI és un projecte personal: no hi ha cap societat al darrere. En soc el cre
 
 # El codi
 
-OIUEEI és programari de codi obert sota la llicència **EUPL-1.2**, un copyleft fort: pots llegir-lo, modificar-lo i auto-hospedar-lo en producció, també com a servei. El que la llicència demana a canvi és reciprocitat — si ofereixes un OIUEEI modificat com a servei en xarxa, has de posar el seu codi font a disposició dels teus usuaris sota la mateixa llicència; un desplegament sense modificar no deu res més enllà de conservar els avisos. El projecte viu a GitHub (github.com/oiueei/standalone). OIUEEI és en fase alfa: res no està acabat i hi trobaràs vores per polir.
+OIUEEI és programari de codi obert sota la llicència **EUPL-1.2**, un copyleft fort: pots llegir-lo, modificar-lo i auto-hospedar-lo en producció, també com a servei. El que la llicència demana a canvi és reciprocitat — si ofereixes un OIUEEI modificat com a servei en xarxa, has de posar el seu codi font a disposició dels teus usuaris sota la mateixa llicència; un desplegament sense modificar no deu res més enllà de conservar els avisos. El projecte viu a GitHub (github.com/oiueei/standalone). OIUEEI és en fase beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.
 
 ---
 
-*Darrera actualització: 8 de desembre de 2026.*
+*Darrera actualització: 13 de desembre de 2026.*
 `;
