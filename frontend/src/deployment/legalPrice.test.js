@@ -28,9 +28,9 @@ const PRICE = {
   en: 'Nothing while OIUEEI is in beta. Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.',
 };
 const UPDATED = {
-  es: '*Última actualización: 13 de diciembre de 2026.*',
-  ca: '*Darrera actualització: 13 de desembre de 2026.*',
-  en: '*Last updated: 13 December 2026.*',
+  es: '*Última actualización: 14 de diciembre de 2026.*',
+  ca: '*Darrera actualització: 14 de desembre de 2026.*',
+  en: '*Last updated: 14 December 2026.*',
 };
 
 describe.each(['es', 'ca', 'en'])('in %s', (lang) => {
