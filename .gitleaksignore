@@ -1,0 +1,3 @@
+# A made-up IndexNow key in a test (32 hexadecimal characters, written there before it was
+# replaced by a low-entropy one). It was never a real key; the finding stays in the history.
+c639402fbc844cc558c71035dfb494867cedc8f1:core/tests/integration/test_hosted_indexnow.py:generic-api-key:14

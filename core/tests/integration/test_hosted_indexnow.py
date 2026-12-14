@@ -11,7 +11,7 @@ from django.test import Client
 
 from core.models import Collection, Thing, User
 
-KEY = "0123456789abcdef0123456789abcdef"
+KEY = "ab" * 16
 ROOT = "https://testserver"
 POST = "hosted.management.commands.ping_indexnow.requests.post"
 
