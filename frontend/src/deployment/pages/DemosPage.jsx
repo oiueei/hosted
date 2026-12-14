@@ -1,11 +1,13 @@
 import { Koros } from 'hds-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import AccountMenu from '../../components/AccountMenu';
 import BackLink from '../../components/BackLink';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { collectionPath } from '../../utils/collectionPath';
 import content from '../content/demos.json';
+import landings from '../content/landings.json';
 import usePageLang from './usePageLang';
 import './landing.css';
 import './demos.css';
@@ -48,7 +50,11 @@ export default function DemosPage() {
 
         {content.blocks.map((block) => (
           <section key={block.id} className="demos-block">
-            <h2>{copy.blocks[block.id]}</h2>
+            <h2>
+              <Link to={landings.pages[block.id].paths[lang]}>
+                {copy.blocks[block.id]} <span aria-hidden="true">→</span>
+              </Link>
+            </h2>
             <ul className="demos-cards">
               {block.groups.map(({ code, kind, open }) => {
                 const card = copy.cards[code];

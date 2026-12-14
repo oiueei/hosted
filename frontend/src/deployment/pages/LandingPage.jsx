@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Button, IconPlaybackPause, IconPlaybackPlay, Koros } from 'hds-react';
+import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import content from '../content/landing.json';
+import landings from '../content/landings.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
 import screensCa from '../assets/landing-screens-ca.webp';
 import screensCa2x from '../assets/landing-screens-ca@2x.webp';
@@ -134,6 +136,24 @@ export default function LandingPage() {
         <section>
           <h2>{copy.howHeading}</h2>
           <p className="landing-prose">{copy.how}</p>
+        </section>
+
+        <section>
+          <h2>{copy.detailHeading}</h2>
+          <ul className="landing-cards landing-detail">
+            {copy.details.map((detail) => (
+              <li key={detail.id} className="landing-card">
+                <p>{detail.text}</p>
+                <ButtonLink
+                  to={landings.pages[detail.id].paths[lang]}
+                  fullWidth
+                  className="landing-btn landing-btn--primary"
+                >
+                  {detail.button} <span aria-hidden="true">→</span>
+                </ButtonLink>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <LandingQuestions front={copy} questions={copy.questions} lang={lang} />

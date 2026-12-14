@@ -111,6 +111,19 @@ class TestEachAddress:
         for href in ("/login", demos, "/popin", "/faq", "/legal"):
             assert f'<a href="{href}">' in text
 
+    def test_leads_to_the_page_of_each_kind_in_its_language(self, built, path, lang):
+        text = _root(_get(path))
+        copy = COPY[lang]
+
+        assert f"<h2>{escape(copy['detailHeading'])}</h2>" in text
+        for detail, (kind, *paths) in zip(copy["details"], KINDS, strict=True):
+            target = paths[("en", "es", "ca").index(lang)]
+            assert detail["id"] == kind
+            assert (
+                f"<p>{escape(detail['text'])}</p>"
+                f'<p><a href="{target}">{escape(detail["button"])}</a></p>'
+            ) in text
+
     def test_describes_the_app_in_its_language(self, built, path, lang):
         script = re.search(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
         data = json.loads(script.group(1))
@@ -147,8 +160,9 @@ class TestEachDemosAddress:
         copy = DEMOS[lang]
 
         assert f"<h1>{escape(copy['heading'])}</h1><p>{escape(copy['intro'])}</p>" in text
-        for block in copy["blocks"].values():
-            assert f"<h2>{escape(block)}</h2>" in text
+        for block, label in copy["blocks"].items():
+            landing = LANDINGS["pages"][block]["paths"][lang]
+            assert f'<h2><a href="{landing}">{escape(label)}</a></h2>' in text
         cards = re.findall(r'<h3>(.*?)</h3><p>(.*?)</p><p><a href="([^"]+)">(.*?)</a></p>', text)
         targets = [
             *("/stall/La1aC1", "/stall/l0l0C1", "/stall/L3L3C1", "/library/l1l1C1"),
@@ -331,7 +345,9 @@ def test_the_sitemap_lists_each_with_its_versions(built):
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
     urls = {url.find("s:loc", ns).text: url.findall("x:link", ns) for url in tree}
 
-    for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS):
+    kinds = [landing["paths"] for landing in LANDINGS["pages"].values()]
+    assert len(kinds) == 3
+    for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS, *kinds):
         for path in paths.values():
             links = urls[f"http://testserver{path}"]
             assert {link.get("hreflang"): link.get("href") for link in links} == {

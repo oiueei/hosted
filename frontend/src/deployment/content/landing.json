@@ -60,6 +60,24 @@
     "commitment": "OIUEEI runs without ads and without third-party analytics: nobody tracks you while you use it. Your data is not the product — it is never sold or shared with anyone. You won't see a cookie banner: there is nothing to consent to, and you don't have to take our word for it — you can check. Everything that touches your data runs on European servers. OIUEEI's code is open source under the EUPL-1.2, a strong copyleft licence. The project lives on GitHub, where ideas, issues and collaboration are welcome.",
     "howHeading": "How it works",
     "how": "It's simple. Someone starts a group of things or resources, on their own or with a team. They decide whether only they add things or every member can, and whether the group is open to anyone or only to the people they invite. OIUEEI is made for groups that trust each other: a parish, a co-op, the neighbours, a group of friends. Your people, giving things a second life — sharing them, lending them, making them. It's yours.",
+    "detailHeading": "See it in detail",
+    "details": [
+      {
+        "id": "give",
+        "text": "Give away or sell what you no longer use, among your people.",
+        "button": "Give away and sell"
+      },
+      {
+        "id": "lend",
+        "text": "A library of things for your neighbourhood, your school or your association.",
+        "button": "Library of things"
+      },
+      {
+        "id": "other",
+        "text": "Book rooms and machines, take orders, share a car or swap things.",
+        "button": "Book and share"
+      }
+    ],
     "questionsHeading": "Three common questions",
     "questions": [
       {
@@ -162,6 +180,24 @@
     "commitment": "OIUEEI funciona sin anuncios y sin analíticas de terceros: nadie te rastrea mientras la usas. Tus datos no son el producto — no se venden ni se comparten con nadie. No verás un banner de cookies: no hay nada que consentir, y no hace falta que te fíes de nuestra palabra — puedes comprobarlo. Todo lo que toca tus datos funciona en servidores europeos. El código de OIUEEI es abierto, bajo la licencia EUPL-1.2, un copyleft fuerte. El proyecto vive en GitHub: ideas, propuestas y colaboración, allí.",
     "howHeading": "Cómo funciona",
     "how": "Es sencillo. Alguien abre un grupo de cosas o recursos, por su cuenta o con un equipo. Decide si las cosas las añade solo quien lo abre o cualquier miembro, y si el grupo está abierto a todo el mundo o solo a quien invite. OIUEEI está hecho para grupos que se fían entre sí: una parroquia, una cooperativa, los vecinos, un grupo de amigos. Tu gente, dando una segunda vida a las cosas — compartiéndolas, prestándolas, haciéndolas. Es tuyo.",
+    "detailHeading": "Míralo en detalle",
+    "details": [
+      {
+        "id": "give",
+        "text": "Regala o vende lo que ya no usas, entre tu gente.",
+        "button": "Regalar y vender"
+      },
+      {
+        "id": "lend",
+        "text": "Una biblioteca de cosas para tu barrio, tu escuela o tu asociación.",
+        "button": "Biblioteca de cosas"
+      },
+      {
+        "id": "other",
+        "text": "Reserva salas y máquinas, acepta encargos, comparte un coche o intercambia cosas.",
+        "button": "Reservar y compartir"
+      }
+    ],
     "questionsHeading": "Tres preguntas frecuentes",
     "questions": [
       {
@@ -264,6 +300,24 @@
     "commitment": "OIUEEI funciona sense anuncis i sense analítiques de tercers: ningú no et rastreja mentre la fas servir. Les teves dades no són el producte — no es venen ni es comparteixen amb ningú. No veuràs cap bàner de galetes: no hi ha res a consentir, i no cal que et refiïs de la nostra paraula — ho pots comprovar. Tot el que toca les teves dades funciona en servidors europeus. El codi d'OIUEEI és obert, sota la llicència EUPL-1.2, un copyleft fort. El projecte viu a GitHub: idees, propostes i col·laboració, allà.",
     "howHeading": "Com funciona",
     "how": "És senzill. Algú obre un grup de coses o recursos, pel seu compte o amb un equip. Decideix si les coses les afegeix només qui l'obre o qualsevol membre, i si el grup és obert a tothom o només a qui convidi. OIUEEI està fet per a grups que es refien els uns dels altres: una parròquia, una cooperativa, els veïns, una colla d'amics. La teva gent, donant una segona vida a les coses — compartint-les, prestant-les, fent-les. És teu.",
+    "detailHeading": "Mira-ho en detall",
+    "details": [
+      {
+        "id": "give",
+        "text": "Regala o ven el que ja no fas servir, entre la teva gent.",
+        "button": "Regalar i vendre"
+      },
+      {
+        "id": "lend",
+        "text": "Una biblioteca de coses per al teu barri, la teva escola o la teva associació.",
+        "button": "Biblioteca de coses"
+      },
+      {
+        "id": "other",
+        "text": "Reserva sales i màquines, accepta encàrrecs, comparteix un cotxe o bescanvia coses.",
+        "button": "Reservar i compartir"
+      }
+    ],
     "questionsHeading": "Tres preguntes freqüents",
     "questions": [
       {

@@ -53,6 +53,12 @@ const visit = async (path) => {
 
 const cards = () => [...document.querySelectorAll('.demos-card')];
 
+const LANDINGS = {
+  en: ['/give-away-or-sell', '/library-of-things', '/book-order-share-swap'],
+  es: ['/es/regalar-o-vender', '/es/biblioteca-de-cosas', '/es/reservar-encargar-compartir'],
+  ca: ['/ca/regalar-o-vendre', '/ca/biblioteca-de-coses', '/ca/reservar-encarregar-compartir'],
+};
+
 describe.each([
   ['/demos', 'en'],
   ['/es/demos', 'es'],
@@ -67,13 +73,13 @@ describe.each([
     expect(document.querySelector('.demos')).toHaveAttribute('lang', lang);
     expect(screen.getByText(copy.intro)).toBeInTheDocument();
 
-    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
-      copy.blocks.give,
-      copy.blocks.lend,
-      copy.blocks.other,
-    ]);
-    // No landing exists yet for a block to lead to.
-    expect(document.querySelector('.demos h2 a')).toBeNull();
+    // Each block's heading leads to the page of its kinds of group, in the same language.
+    const headings = screen.getAllByRole('heading', { level: 2 });
+    const links = headings.map((h) => within(h).getByRole('link'));
+    links.forEach((link, i) =>
+      expect(link).toHaveAccessibleName([copy.blocks.give, copy.blocks.lend, copy.blocks.other][i])
+    );
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(LANDINGS[lang]);
 
     const codes = content.blocks.flatMap((b) => b.groups.map((g) => g.code));
     expect(cards()).toHaveLength(10);

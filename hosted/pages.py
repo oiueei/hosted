@@ -61,7 +61,17 @@ def _questions(front, questions):
     return "".join(parts)
 
 
-def _body(copy, demos_path):
+def _details(copy, landings, lang):
+    """The three cards that lead to the page of each kind of group, in this language."""
+    cards = "".join(
+        f"{_paragraph(detail['text'])}"
+        f"<p>{_link(landings['pages'][detail['id']]['paths'][lang], detail['button'])}</p>"
+        for detail in copy["details"]
+    )
+    return f"<h2>{escape(copy['detailHeading'])}</h2>{cards}"
+
+
+def _body(copy, demos_path, details):
     """The front page's text, in the order the SPA paints it."""
     title = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
     ways = "".join(
@@ -80,6 +90,7 @@ def _body(copy, demos_path):
             _paragraph(copy["commitment"]),
             f"<h2>{escape(copy['howHeading'])}</h2>",
             _paragraph(copy["how"]),
+            details,
             _questions(copy, copy["questions"]),
             f"<h2>{escape(founder['heading'])}</h2>",
             *(_paragraph(text) for text in founder["paragraphs"]),
@@ -120,11 +131,13 @@ def _target(group):
     return f"/{group['kind'].lower()}/{group['code']}" if group["open"] else "/popin"
 
 
-def _demos_body(blocks, copy):
-    """The text of ``/demos``, in the order the SPA paints it."""
+def _demos_body(blocks, copy, landings, lang):
+    """The text of ``/demos``, in the order the SPA paints it. Each block's heading leads to
+    the page of its kinds of group."""
     parts = ["<main>", f"<h1>{escape(copy['heading'])}</h1>", _paragraph(copy["intro"])]
     for block in blocks:
-        parts.append(f"<h2>{escape(copy['blocks'][block['id']])}</h2>")
+        landing = landings["pages"][block["id"]]["paths"][lang]
+        parts.append(f"<h2>{_link(landing, copy['blocks'][block['id']])}</h2>")
         for group in block["groups"]:
             card = copy["cards"][group["code"]]
             parts.append(
@@ -188,13 +201,14 @@ def pages(_instance_lang):
     # The site's own address, worked out as the emails do: MAGIC_LINK_BASE_URL ends in /verify.
     root = settings.MAGIC_LINK_BASE_URL.rsplit("/", 1)[0]
     result = {}
+    landings = _read(LANDINGS_FILE)
     for lang, path in PATHS.items():
         copy = _read(COPY_FILE)[lang]
         result[path] = _page(
             copy,
             lang,
             PATHS,
-            _body(copy, DEMOS_PATHS[lang]),
+            _body(copy, DEMOS_PATHS[lang], _details(copy, landings, lang)),
             _app(f"{root}{path}", copy, lang),
         )
 
@@ -205,11 +219,10 @@ def pages(_instance_lang):
             copy,
             lang,
             DEMOS_PATHS,
-            _demos_body(demos["blocks"], copy),
+            _demos_body(demos["blocks"], copy, landings, lang),
             _demos_list(demos["blocks"], copy, root, lang),
         )
 
-    landings = _read(LANDINGS_FILE)
     for landing in landings["pages"].values():
         for lang, path in landing["paths"].items():
             copy = landing[lang]

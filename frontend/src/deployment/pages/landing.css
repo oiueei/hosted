@@ -301,6 +301,12 @@
   text-align: center;
 }
 
+/* The three ways in to the pages of each kind: every button at the foot of its card. */
+.landing .landing-detail .landing-btn {
+  margin-top: auto;
+  justify-content: center;
+}
+
 /* ── Questions ────────────────────────────────────────────────────────────── */
 .landing .landing-faq {
   margin-bottom: 24px;

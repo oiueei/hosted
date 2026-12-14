@@ -222,6 +222,37 @@ describe('what the page says', () => {
     expect(screen.getByRole('img', { name: content.en.screensAlt })).toBeInTheDocument();
   });
 
+  // The addresses are written out, as in the test of those pages.
+  test.each([
+    ['/about', 'en', '/give-away-or-sell', '/library-of-things', '/book-order-share-swap'],
+    [
+      '/es',
+      'es',
+      '/es/regalar-o-vender',
+      '/es/biblioteca-de-cosas',
+      '/es/reservar-encargar-compartir',
+    ],
+    [
+      '/ca',
+      'ca',
+      '/ca/regalar-o-vendre',
+      '/ca/biblioteca-de-coses',
+      '/ca/reservar-encarregar-compartir',
+    ],
+  ])('%s leads to the page of each kind of group in %s', async (path, lang, ...targets) => {
+    visit(path);
+    await title();
+
+    const { detailHeading, details } = content[lang];
+    const section = screen.getByRole('heading', { name: detailHeading }).closest('section');
+    const links = within(section).getAllByRole('link');
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(targets);
+    details.forEach((detail, i) => {
+      expect(links[i]).toHaveAccessibleName(detail.button);
+      expect(within(section).getByText(detail.text)).toBeInTheDocument();
+    });
+  });
+
   test('has no accessibility violation that axe can see', async () => {
     visit('/about');
     await title();
