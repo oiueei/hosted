@@ -1,6 +1,6 @@
 {
   "en": {
-    "title": "Library of things and lending among friends · OIUEEI",
+    "title": "Library of things and sharing among friends · OIUEEI",
     "description": "A website to share things with your people: a library of things, give away, sell, lend, book or swap. For friends, neighbours and co-ops.",
     "beta": "OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.",
     "buttons": {
@@ -120,7 +120,7 @@
     }
   },
   "es": {
-    "title": "Biblioteca de cosas y préstamos entre amigos · OIUEEI",
+    "title": "Biblioteca de cosas y compartir entre amigos · OIUEEI",
     "description": "Una web para compartir cosas con tu gente: biblioteca de cosas, regalar, vender, prestar, reservar o intercambiar. Para amigos, vecinos y cooperativas.",
     "beta": "OIUEEI está en beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.",
     "buttons": {
@@ -240,7 +240,7 @@
     }
   },
   "ca": {
-    "title": "Biblioteca de coses i préstecs entre amics · OIUEEI",
+    "title": "Biblioteca de coses i compartir entre amics · OIUEEI",
     "description": "Una web per compartir coses amb la teva gent: biblioteca de coses, regalar, vendre, prestar, reservar o intercanviar. Per a amics, veïns i cooperatives.",
     "beta": "OIUEEI és en beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.",
     "buttons": {
