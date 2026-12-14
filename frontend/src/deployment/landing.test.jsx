@@ -239,8 +239,31 @@ describe('the screens', () => {
     await title();
 
     const screens = await screen.findByRole('img', { name: content[lang].screensAlt });
-    expect(screens.getAttribute('src')).toContain(`landing-screens-${lang}`);
+    expect(screens.getAttribute('src')).toMatch(new RegExp(`landing-screens-${lang}\\.png$`));
+    const set = screens.getAttribute('srcset').split(', ');
+    expect(set).toHaveLength(2);
+    expect(set[0]).toMatch(new RegExp(`landing-screens-${lang}\\.png 1x$`));
+    expect(set[1]).toMatch(new RegExp(`landing-screens-${lang}(@|%40)2x\\.png 2x$`));
   });
+
+  test.each(['en', 'es', 'ca'])(
+    '%s declares the size of its 1x file, so nothing moves while it loads',
+    async (lang) => {
+      // A PNG's width and height are the eight bytes from the sixteenth.
+      const size = (name) => {
+        const head = readFileSync(`src/deployment/assets/${name}.png`);
+        return [head.readUInt32BE(16), head.readUInt32BE(20)];
+      };
+      const [width, height] = size(`landing-screens-${lang}`);
+      visit(lang === 'en' ? '/about' : `/${lang}`);
+      await title();
+
+      const screens = await screen.findByRole('img', { name: content[lang].screensAlt });
+      expect(screens).toHaveAttribute('width', String(width));
+      expect(screens).toHaveAttribute('height', String(height));
+      expect(size(`landing-screens-${lang}@2x`)[0]).toBe(width * 2);
+    }
+  );
 
   // The picture they replaced was taken from a mock-up with real people's data in it.
   test('the mock-up picture is not in the repository', () => {

@@ -8,15 +8,23 @@ import { externalFormUrl } from '../../utils/externalForms';
 import content from '../content/landing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
 import screensCa from '../assets/landing-screens-ca.png';
+import screensCa2x from '../assets/landing-screens-ca@2x.png';
 import screensEn from '../assets/landing-screens-en.png';
+import screensEn2x from '../assets/landing-screens-en@2x.png';
 import screensEs from '../assets/landing-screens-es.png';
+import screensEs2x from '../assets/landing-screens-es@2x.png';
 import usePageLang from './usePageLang';
 import './landing.css';
 
 const ROTATION_MS = 3000;
 
-// The app's own screens, one picture per language.
-const SCREENS = { en: screensEn, es: screensEs, ca: screensCa };
+// The app's own screens, one picture per language, at one and two pixels per CSS pixel.
+// The height is the 1x file's, so nothing moves while it loads.
+const SCREENS = {
+  en: { x1: screensEn, x2: screensEn2x, height: 576 },
+  es: { x1: screensEs, x2: screensEs2x, height: 587 },
+  ca: { x1: screensCa, x2: screensCa2x, height: 587 },
+};
 
 const reducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -113,11 +121,11 @@ export default function LandingPage() {
         <div className="landing-col">
           <img
             className="landing-screens"
-            src={SCREENS[lang]}
+            src={SCREENS[lang].x1}
+            srcSet={`${SCREENS[lang].x1} 1x, ${SCREENS[lang].x2} 2x`}
             alt={copy.screensAlt}
-            // The shape to keep free while it loads; the file's own takes over after.
-            width="880"
-            height="600"
+            width="848"
+            height={SCREENS[lang].height}
           />
         </div>
         <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
