@@ -4,9 +4,9 @@ They are declared here rather than in `config/urls.py` so that file — which
 upstream owns and evolves — is never edited here. See SELF_HOSTING.md §1.
 """
 
-from django.urls import path
+from django.urls import path, re_path
 
-from .seo import llms_txt
+from .seo import indexnow_key_file, llms_txt
 from .views import ContactRedirect, CreatorGrantView, NewCollectionRedirect, PopInView
 
 app_name = "hosted"
@@ -40,4 +40,7 @@ urlpatterns = [
     # What AI assistants read about the site. Without it the SPA catch-all answered
     # with the app and a 200.
     path("llms.txt", llms_txt, name="llms-txt"),
+    # IndexNow's key file. Only the shape of a key, so robots.txt and the rest are not
+    # caught here.
+    re_path(r"^(?P<name>[0-9a-fA-F]{32})\.txt$", indexnow_key_file, name="indexnow-key"),
 ]

@@ -5,7 +5,10 @@ Addresses come from where each page's own address lives (``pages``, ``landings.j
 file here pointing at where it was.
 """
 
-from django.http import HttpResponse
+import re
+
+from django.conf import settings
+from django.http import Http404, HttpResponse
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_safe
 
@@ -33,6 +36,12 @@ Housing co-ops, associations and neighbourhood groups use it to share what they 
 """  # noqa: E501  (prose, served as written)
 
 
+def indexnow_key():
+    """The deployment's IndexNow key, or ``""`` when there is none that would work."""
+    key = settings.INDEXNOW_KEY
+    return key if re.fullmatch(r"[0-9a-fA-F]{32}", key) else ""
+
+
 def llms_text():
     root = site_root()
     landings = read_content(LANDINGS_FILE)["pages"]
@@ -56,3 +65,12 @@ def llms_text():
 @cache_control(public=True, max_age=3600)
 def llms_txt(request):
     return HttpResponse(llms_text(), content_type="text/plain; charset=utf-8")
+
+
+@require_safe
+def indexnow_key_file(request, name):
+    """``/<key>.txt``, how IndexNow checks that whoever sends the addresses runs the
+    site. Any other name is not a file here."""
+    if not indexnow_key() or name != indexnow_key():
+        raise Http404
+    return HttpResponse(name, content_type="text/plain; charset=utf-8")

@@ -113,6 +113,9 @@ LOGGING = {
 # ─────────────────────────────────────────────────────────────
 INSTALLED_APPS += ["hosted"]  # noqa: F405
 DEPLOYMENT_URLCONFS = [*DEPLOYMENT_URLCONFS, "hosted.urls"]  # noqa: F405
+# IndexNow (`hosted.seo`): 32 hexadecimal characters; unset, there is no key file and
+# `ping_indexnow` refuses to run.
+INDEXNOW_KEY = os.environ.get("INDEXNOW_KEY", "")
 
 # Present in development too so `pytest` — which runs on these settings — sees the
 # app's models and routes. Without it the suite in this repo would exercise the
