@@ -69,7 +69,7 @@ describe('the front page is at /, /es and /ca, and at /about', () => {
     const { buttons } = content[lang];
     for (const [name, href] of [
       [buttons.login, '/login'],
-      [buttons.examples, '/welcome'],
+      [buttons.examples, `${path === '/es' || path === '/ca' ? path : ''}/demos`],
       [buttons.try, '/popin'],
     ]) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);

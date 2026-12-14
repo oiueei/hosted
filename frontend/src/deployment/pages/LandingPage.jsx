@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button, IconPlaybackPause, IconPlaybackPlay, Koros } from 'hds-react';
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
@@ -8,17 +8,8 @@ import { externalFormUrl } from '../../utils/externalForms';
 import content from '../content/landing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
 import screens from '../assets/landing-screens.jpg';
+import usePageLang from './usePageLang';
 import './landing.css';
-
-/** The addresses that fix the language of the page; `/` and `/about` follow the reader's. */
-const ADDRESS_LANG = { '/es': 'es', '/ca': 'ca' };
-
-/** The language of the copy for the one the app is in (eu and gl fall back to es, as there). */
-function copyLang(language) {
-  const base = String(language || 'en').split('-')[0];
-  if (content[base]) return base;
-  return base === 'eu' || base === 'gl' ? 'es' : 'en';
-}
 
 const ROTATION_MS = 3000;
 
@@ -87,20 +78,12 @@ function RotatingTitle({ copy }) {
  * page adds no style to the app.
  */
 export default function LandingPage() {
-  const { t, i18n } = useTranslation();
-  const { pathname } = useLocation();
-  const addressLang = ADDRESS_LANG[pathname.replace(/\/+$/, '').toLowerCase()];
-  const lang = addressLang ?? copyLang(i18n.language);
+  const { t } = useTranslation();
+  const { lang, prefix } = usePageLang();
   const copy = content[lang];
   const contact = externalFormUrl('contact', lang);
 
   useDocumentTitle(copy.title);
-
-  // The address says the language; the rest of the app (the footer, and whatever the
-  // reader opens next) follows it, and keeps it, as if they had chosen it.
-  useEffect(() => {
-    if (addressLang && i18n.language !== addressLang) i18n.changeLanguage(addressLang);
-  }, [addressLang, i18n, i18n.language]);
 
   return (
     <div className="landing" lang={lang}>
@@ -113,7 +96,7 @@ export default function LandingPage() {
             <ButtonLink to="/login" className="landing-btn landing-btn--secondary">
               {copy.buttons.login}
             </ButtonLink>
-            <ButtonLink to="/welcome" className="landing-btn landing-btn--secondary">
+            <ButtonLink to={`${prefix}/demos`} className="landing-btn landing-btn--secondary">
               {copy.buttons.examples}
             </ButtonLink>
             <ButtonLink to="/popin" className="landing-btn landing-btn--primary">

@@ -18,7 +18,8 @@ export { deploymentI18n } from './i18n';
 
 // Lazy, like every route in App.jsx, so each page ships as its own chunk.
 const PopInPage = lazy(() => import('./pages/PopInPage'));
-const WelcomePage = lazy(() => import('./pages/WelcomePage'));
+const DemosPage = lazy(() => import('./pages/DemosPage'));
+const WelcomeRedirect = lazy(() => import('./pages/WelcomeRedirect'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 
@@ -26,11 +27,15 @@ export const deploymentRoutes = [
   // The open door: enter an email, get a magic link, land in the demo
   // collections. Its API half is the `hosted` Django app.
   { path: '/popin', Component: PopInPage },
-  // What this service is — the personas, the commitment, the example
-  // collections. One operator's pitch, which is why it is not upstream.
-  { path: '/welcome', Component: WelcomePage },
+  // The example groups, to look around before creating one; in one language each at
+  // `/es/demos` and `/ca/demos`, like the front page.
+  { path: '/demos', Component: DemosPage },
+  { path: '/es/demos', Component: DemosPage },
+  { path: '/ca/demos', Component: DemosPage },
+  // The page that used to show the examples; its address is still out there.
+  { path: '/welcome', Component: WelcomeRedirect },
   // The help page: price, who runs this, what state it is in. Same reason as
-  // /welcome — the answers are one operator's, not the product's.
+  // the front page — the answers are one operator's, not the product's.
   { path: '/faq', Component: FaqPage },
   // The front page in one language each, for whoever arrives from a search: the address
   // fixes the language. In English it is `/` itself (see `visitorHome`).
@@ -47,7 +52,7 @@ export const visitorHome = LandingPage;
 // Where the "new here?" button on /login goes, and the footer's "what OIUEEI is" link and
 // the second button of Home's empty state ("See how it works"): the front page under an
 // address that shows it with a session too. The open door ('/popin') and the example
-// collections ('/welcome') are reached from it.
+// groups ('/demos') are reached from it.
 export const popInPath = '/about';
 export const aboutPath = '/about';
 

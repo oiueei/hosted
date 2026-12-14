@@ -216,6 +216,8 @@ LOGGING = {
 # ─────────────────────────────────────────────────────────────
 INSTALLED_APPS += ["hosted"]  # noqa: F405
 DEPLOYMENT_URLCONFS = [*DEPLOYMENT_URLCONFS, "hosted.urls"]  # noqa: F405
+# The old addresses of pages that moved. Only here, not in development.py: see the module.
+DEPLOYMENT_URLCONFS = [*DEPLOYMENT_URLCONFS, "hosted.moved_urls"]
 
 # Community collections, lending and renting wait for a person to be read and
 # approved; giving and selling never do. Set here and NOT in development.py: the

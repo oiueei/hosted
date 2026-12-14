@@ -40,50 +40,6 @@ export const deploymentI18n = {
       earlyLabel: 'Early adopter',
       early: 'Thank you for being here from the start: for you, OIUEEI is free forever.',
     },
-    welcome: {
-      greeting: 'Hello, {{name}}',
-      pageTitle: 'Welcome to OIUEEI!',
-      description:
-        'OIUEEI is an open source platform for sharing within trusted communities. Create collections for gifts, sales, rentals, loans and bookable spaces — then invite friends to browse, reserve and interact. Everything stays between people who know each other.',
-      createShare:
-        "OIUEEI revolves around your own collections. Create one for anything you'd like to share — gifts, sales, rentals, loans or a space people can book — and invite your circles: family, friends, neighbours, your street. Only the people you invite can see it and join in.",
-      commitmentTitle: 'Our commitment',
-      commitmentBody1:
-        'OIUEEI runs without ads and without third-party analytics: nobody tracks you while you use it. Your data is not the product — it is never sold or shared with anyone.',
-      commitmentBody2:
-        'The code is public and you can read all of it; this commitment is <1>written into our design rules</1>. OIUEEI is in beta — we are still polishing it — but this is not the fine print, it is the starting point.',
-      createCollection: 'Create collection',
-      editProfile: 'Edit profile',
-      // The two doors for someone with no session, at the end of the page: the
-      // primary opens the door, the secondary goes back to /login.
-      newHereCta: 'Create an account',
-      haveAccountCta: 'Already have an account?',
-      whoUsesTitle: 'Who uses OIUEEI?',
-      exampleIntro:
-        "To show you how it works, we've shared a few example collections with you. Meet the people below and step into their collections — read on and you'll get the idea.",
-      exampleIntroEmpty: 'These stories show the kinds of things people share on OIUEEI.',
-      personaLalaTitle: 'Lala — The Declutterer.',
-      personaLalaBody:
-        "Off on sabbatical and clearing out the flat with zero fuss — a tenner each, you come collect, everything gone by the 25th. Whatever's left goes straight to the local orphanage.",
-      personaLeleTitle: 'Lele — The Neighbour.',
-      personaLeleBody:
-        'She lives in a housing cooperative where almost nothing gets done alone. Every Sunday she sets up a swap-meet-party-lunch in the courtyard: everyone brings down what they no longer use, someone puts music on, and there is always more food than people. Bring a dish, leave with a recipe.',
-      personaLiliTitle: 'Lili — The Lender.',
-      personaLiliBody:
-        "Her neighbourhood lending library has the lot: drills and steam cleaners, but also kitchen kit, garden gear, sports and baby bits — because nobody should buy what they'll only use once in a blue moon. Borrow it, use it, return it clean. That's the deal.",
-      personaLoloTitle: 'Lolo — The Green Thumb.',
-      personaLoloBody:
-        'A plant parent with far too many green babies, giving away succulent cuttings from a beautifully curated collection — echeverias, jades, sedums, the lot. Adopt a pup; the only rule is that you have to name it.',
-      personaLuluTitle: 'Lulu — The Connector.',
-      personaLuluBody:
-        'Nobody quite knows how they hear about everything first, but they do. Now they keep the neighbourhood shared workshop: the tools belong to everyone, anyone can add theirs and anyone can lend them out. Every neighbourhood needs one.',
-      personaLeleLink1: 'The Sunday swap-meet',
-      personaLiliLink1: "Lili's Lending Library",
-      personaLuluLink1: "Lulu's shared workshop",
-      personaLoloLink1: "Lolo's Leafy Lounge",
-      personaLalaLink2: "Lala's sabbatical sale",
-      faqLink: 'Frequently asked questions',
-    },
     login: {
       operator:
         'Everything that touches your data runs on European servers. The person who maintains OIUEEI lives in Barcelona and is named, in full, in the legal notice.',
@@ -93,7 +49,6 @@ export const deploymentI18n = {
     },
     titles: {
       popin: 'Pop in — OIUEEI',
-      welcome: 'Welcome — OIUEEI',
       faqPage: 'Frequently asked questions — OIUEEI',
     },
   },
@@ -125,49 +80,6 @@ export const deploymentI18n = {
       earlyLabel: 'Early adopter',
       early: 'Gracias por estar desde el principio: para ti, OIUEEI es gratis para siempre.',
     },
-    welcome: {
-      greeting: 'Hola, {{name}}',
-      pageTitle: '¡Bienvenido a OIUEEI!',
-      description:
-        'OIUEEI es una plataforma de código abierto para compartir dentro de comunidades de confianza. Crea colecciones para regalos, ventas, alquileres, préstamos y espacios que se reservan — luego invita a amigos a explorar, reservar e interactuar. Todo queda entre personas que se conocen.',
-      createShare:
-        'OIUEEI gira en torno a tus propias colecciones. Crea una para lo que quieras compartir —regalos, ventas, alquileres, préstamos o un espacio que se reserva— e invita a tus círculos: familia, amigos, vecinos, tu calle. Solo quienes invites pueden verla y participar.',
-      commitmentTitle: 'Nuestro compromiso',
-      commitmentBody1:
-        'OIUEEI funciona sin anuncios y sin analíticas de terceros: nadie te rastrea mientras la usas. Tus datos no son el producto — no se venden ni se comparten con nadie.',
-      commitmentBody2:
-        'El código es público y puedes leerlo todo; este compromiso está <1>escrito en nuestras reglas de diseño</1>. OIUEEI está en beta —aún lo estamos puliendo— pero esto no es la letra pequeña: es el punto de partida.',
-      createCollection: 'Crear colección',
-      editProfile: 'Editar perfil',
-      newHereCta: 'Crear una cuenta',
-      haveAccountCta: '¿Ya tienes cuenta?',
-      whoUsesTitle: '¿Quién usa OIUEEI?',
-      exampleIntro:
-        'Para enseñarte cómo funciona, te hemos compartido algunas colecciones de ejemplo. Conoce a las personas de abajo y entra en sus colecciones — sigue leyendo y lo entenderás.',
-      exampleIntroEmpty:
-        'Estas historias muestran el tipo de cosas que las personas comparten en OIUEEI.',
-      personaLalaTitle: 'Lala — La Desapegada.',
-      personaLalaBody:
-        'De sabático y vaciando el piso sin complicaciones — diez euros cada cosa, tú lo recoges, todo cerrado antes del 25. Lo que sobre, directo al orfanato del barrio.',
-      personaLeleTitle: 'Lele — La Vecina.',
-      personaLeleBody:
-        'Vive en una cooperativa de viviendas donde casi nada se hace en solitario. Cada domingo monta en el patio un mercadillo-fiesta-comida: cada cual baja lo que ya no usa, alguien pone música y siempre acaba habiendo más comida que gente. Trae plato, te vas con receta.',
-      personaLiliTitle: 'Lili — La Prestadora.',
-      personaLiliBody:
-        'Su biblioteca de préstamos del barrio tiene de todo: taladros y vaporetas, pero también cosas de cocina, jardín, deporte y crianza — porque nadie necesita comprar lo que usa de uvas a peras. Pídelo prestado, úsalo y devuélvelo limpio. Ese es el trato.',
-      personaLoloTitle: 'Lolo — El Jardinero.',
-      personaLoloBody:
-        'Mamá planta con demasiadas crías verdes, regala esquejes de suculentas desde una preciosa colección — echeverias, jades, sedums, de todo. Adopta una cría; la única regla es que tienes que ponerle nombre.',
-      personaLuluTitle: 'Lulu — El Conector.',
-      personaLuluBody:
-        'Nadie sabe muy bien cómo se entera de todo antes que nadie, pero se entera. Ahora guarda el taller compartido del barrio: las herramientas son de todas, cualquiera sube las suyas y cualquiera las presta. En todo barrio hace falta alguien así.',
-      personaLeleLink1: 'El mercadillo de los domingos',
-      personaLiliLink1: 'La biblioteca de préstamos de Lili',
-      personaLuluLink1: 'El taller compartido de Lulu',
-      personaLoloLink1: 'El salón verde de Lolo',
-      personaLalaLink2: 'La venta del sabático de Lala',
-      faqLink: 'Preguntas frecuentes',
-    },
     login: {
       operator:
         'Todo lo que toca tus datos funciona en servidores europeos. Quien mantiene OIUEEI vive en Barcelona y da la cara con nombre y apellidos en el aviso legal.',
@@ -177,7 +89,6 @@ export const deploymentI18n = {
     },
     titles: {
       popin: 'Pásate — OIUEEI',
-      welcome: 'Bienvenido — OIUEEI',
       faqPage: 'Preguntas frecuentes — OIUEEI',
     },
   },
@@ -209,49 +120,6 @@ export const deploymentI18n = {
       earlyLabel: 'Early adopter',
       early: 'Gràcies per ser-hi des del principi: per a tu, OIUEEI és gratis per sempre.',
     },
-    welcome: {
-      greeting: 'Hola, {{name}}',
-      pageTitle: 'Benvingut a OIUEEI!',
-      description:
-        'OIUEEI és una plataforma de codi obert per compartir dins de comunitats de confiança. Crea col·leccions per a regals, vendes, lloguers, préstecs i espais que es reserven — després convida amics a explorar, reservar i interactuar. Tot queda entre persones que es coneixen.',
-      createShare:
-        "OIUEEI gira al voltant de les teves pròpies col·leccions. Crea'n una per a allò que vulguis compartir —regals, vendes, lloguers, préstecs o un espai que es reserva— i convida els teus cercles: família, amics, veïns, el teu carrer. Només qui convidis pot veure-la i participar-hi.",
-      commitmentTitle: 'El nostre compromís',
-      commitmentBody1:
-        'OIUEEI funciona sense anuncis i sense analítiques de tercers: ningú no et rastreja mentre la fas servir. Les teves dades no són el producte — no es venen ni es comparteixen amb ningú.',
-      commitmentBody2:
-        "El codi és públic i pots llegir-lo tot; aquest compromís està <1>escrit a les nostres regles de disseny</1>. OIUEEI és en beta —encara l'estem polint— però això no és la lletra petita: és el punt de partida.",
-      createCollection: 'Crear col·lecció',
-      editProfile: 'Editar perfil',
-      newHereCta: 'Crear un compte',
-      haveAccountCta: 'Ja tens un compte?',
-      whoUsesTitle: 'Qui fa servir OIUEEI?',
-      exampleIntro:
-        "Per ensenyar-te com funciona, t'hem compartit algunes col·leccions d'exemple. Coneix les persones de sota i entra a les seves col·leccions — continua llegint i ho entendràs.",
-      exampleIntroEmpty:
-        'Aquestes històries mostren els tipus de coses que la gent comparteix a OIUEEI.',
-      personaLalaTitle: 'Lala — La Despresa.',
-      personaLalaBody:
-        "De sabàtic i buidant el pis sense complicacions — deu euros cada cosa, tu ho recolls, tot tancat abans del 25. El que sobri, directe a l'orfenat del barri.",
-      personaLeleTitle: 'Lele — La Veïna.',
-      personaLeleBody:
-        "Viu en una cooperativa d'habitatge on gairebé res no es fa en solitari. Cada diumenge munta al pati un mercadet-festa-dinar: cadascú baixa el que ja no fa servir, algú posa música i sempre acaba havent-hi més menjar que gent. Porta plat, te'n vas amb recepta.",
-      personaLiliTitle: 'Lili — La Prestadora.',
-      personaLiliBody:
-        'La seva biblioteca de préstecs del barri ho té tot: trepants i vaporetes, però també coses de cuina, jardí, esport i criança — perquè ningú no hauria de comprar el que fa servir de Pasqua a Rams. Demana-ho en préstec, fes-ho servir i torna-ho net. Aquest és el tracte.',
-      personaLoloTitle: 'Lolo — El Jardiner.',
-      personaLoloBody:
-        "Mare planta amb massa cries verdes, regala esqueixos de suculentes d'una preciosa col·lecció — echeverias, jades, sedums, de tot. Adopta una cria; l'única regla és que li has de posar nom.",
-      personaLuluTitle: 'Lulu — El Connector.',
-      personaLuluBody:
-        "Ningú no sap gaire bé com s'assabenta de tot abans que ningú, però se n'assabenta. Ara guarda el taller compartit del barri: les eines són de tothom, qualsevol hi puja les seves i qualsevol les deixa. A tot barri en cal algú així.",
-      personaLeleLink1: 'El mercadet dels diumenges',
-      personaLiliLink1: 'La biblioteca de préstecs de la Lili',
-      personaLuluLink1: 'El taller compartit de la Lulu',
-      personaLoloLink1: "El saló verd d'en Lolo",
-      personaLalaLink2: 'La venda del sabàtic de la Lala',
-      faqLink: 'Preguntes freqüents',
-    },
     login: {
       operator:
         "Tot allò que toca les teves dades funciona en servidors europeus. Qui manté OIUEEI viu a Barcelona i hi dona la cara amb nom i cognoms a l'avís legal.",
@@ -261,7 +129,6 @@ export const deploymentI18n = {
     },
     titles: {
       popin: 'Passa — OIUEEI',
-      welcome: 'Benvingut — OIUEEI',
       faqPage: 'Preguntes freqüents — OIUEEI',
     },
   },

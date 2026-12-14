@@ -1,0 +1,159 @@
+import { readFileSync } from 'node:fs';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import i18n from 'i18next';
+import { vi, describe, test, expect, beforeEach } from 'vitest';
+
+import './testI18n';
+import App from '../App';
+import en from '../i18n/locales/en.json';
+import es from '../i18n/locales/es.json';
+import ca from '../i18n/locales/ca.json';
+import content from './content/demos.json';
+import { nestedTabStops } from '../test/nestedInteractive';
+
+expect.extend(toHaveNoViolations);
+window.scrollTo = vi.fn();
+
+const LOCALES = { en, es, ca };
+
+/** Where each of the ten cards leads, in the order of the page. */
+const TARGETS = [
+  '/stall/La1aC1',
+  '/stall/l0l0C1',
+  '/stall/L3L3C1',
+  '/library/l1l1C1',
+  '/library/1u1uC1',
+  '/library/N3t0C1',
+  '/shed/1u1uRe',
+  '/studio/La1aOb',
+  // The van and the swap are only for their members: the open door lets one in.
+  '/popin',
+  '/popin',
+];
+
+beforeEach(async () => {
+  localStorage.clear();
+  await i18n.changeLanguage('en');
+  globalThis.fetch = vi.fn(() =>
+    Promise.resolve({
+      ok: false,
+      status: 401,
+      headers: { get: () => null },
+      json: () => Promise.resolve({}),
+    })
+  );
+});
+
+const visit = async (path) => {
+  window.history.pushState({}, '', path);
+  const view = render(<App />);
+  await screen.findByRole('heading', { level: 1, name: 'Demos' });
+  return view;
+};
+
+const cards = () => [...document.querySelectorAll('.demos-card')];
+
+describe.each([
+  ['/demos', 'en'],
+  ['/es/demos', 'es'],
+  ['/ca/demos', 'ca'],
+])('%s', (path, lang) => {
+  const copy = content[lang];
+
+  test('has the three blocks and the ten groups, in its language', async () => {
+    await visit(path);
+
+    await waitFor(() => expect(document.title).toBe(copy.title));
+    expect(document.querySelector('.demos')).toHaveAttribute('lang', lang);
+    expect(screen.getByText(copy.intro)).toBeInTheDocument();
+
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      copy.blocks.give,
+      copy.blocks.lend,
+      copy.blocks.other,
+    ]);
+    // No landing exists yet for a block to lead to.
+    expect(document.querySelector('.demos h2 a')).toBeNull();
+
+    const codes = content.blocks.flatMap((b) => b.groups.map((g) => g.code));
+    expect(cards()).toHaveLength(10);
+    cards().forEach((card, i) => {
+      const words = copy.cards[codes[i]];
+      expect(within(card).getByRole('heading', { level: 3 })).toHaveTextContent(words.title);
+      expect(within(card).getByText(words.try)).toBeInTheDocument();
+      const link = within(card).getByRole('link');
+      expect(link).toHaveAccessibleName(words.verb);
+      // Two cards say "Lend": the group's title is what tells them apart.
+      expect(link).toHaveAccessibleDescription(words.title);
+    });
+  });
+
+  test('each card leads to its group, or to the open door', async () => {
+    await visit(path);
+
+    expect(cards().map((card) => within(card).getByRole('link').getAttribute('href'))).toEqual(
+      TARGETS
+    );
+  });
+
+  test('a stranger is offered the way to sign in, somebody inside the way home', async () => {
+    const stranger = await visit(path);
+    await waitFor(() =>
+      expect(
+        screen.getByRole('link', { name: new RegExp(LOCALES[lang].verify.goToLogin) })
+      ).toHaveAttribute('href', '/login')
+    );
+    stranger.unmount();
+
+    localStorage.setItem('userCode', 'ABC123');
+    await visit(path);
+    await waitFor(() =>
+      expect(document.querySelector('.demos .back-link')).toHaveAttribute('href', '/')
+    );
+  });
+});
+
+describe('the page', () => {
+  test('/demos follows the language already in use', async () => {
+    await i18n.changeLanguage('ca');
+    await visit('/demos');
+
+    expect(document.querySelector('.demos')).toHaveAttribute('lang', 'ca');
+    expect(i18n.language).toBe('ca');
+  });
+
+  test('has no accessibility violation that axe can see, and no tab stop inside another', async () => {
+    await visit('/demos');
+
+    expect(await axe(document.body)).toHaveNoViolations();
+    expect(nestedTabStops(document.body)).toEqual([]);
+  });
+
+  test('says the same things in the three languages', () => {
+    const shape = (value) => {
+      if (value && typeof value === 'object')
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]));
+      expect(value.trim()).not.toBe('');
+      return 'text';
+    };
+
+    expect(shape(content.es)).toEqual(shape(content.en));
+    expect(shape(content.ca)).toEqual(shape(content.en));
+    expect(Object.keys(content.en.cards)).toHaveLength(10);
+  });
+
+  test('its stylesheet hangs every rule from .landing: it stays loaded once the reader moves on', () => {
+    const sheet = readFileSync('src/deployment/pages/demos.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const selectors = [...sheet.matchAll(/([^{}]+)\{/g)]
+      .map((m) => m[1].trim())
+      .filter((list) => !list.startsWith('@'))
+      .flatMap((list) => list.split(',').map((s) => s.trim()));
+
+    expect(selectors.length).toBeGreaterThan(10);
+    expect(selectors.filter((s) => !/^\.landing(\s|$)/.test(s))).toEqual([]);
+  });
+});

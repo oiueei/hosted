@@ -1,0 +1,258 @@
+{
+  "blocks": [
+    {
+      "id": "give",
+      "groups": [
+        {
+          "code": "La1aC1",
+          "kind": "STALL",
+          "open": true
+        },
+        {
+          "code": "l0l0C1",
+          "kind": "STALL",
+          "open": true
+        },
+        {
+          "code": "L3L3C1",
+          "kind": "STALL",
+          "open": true
+        }
+      ]
+    },
+    {
+      "id": "lend",
+      "groups": [
+        {
+          "code": "l1l1C1",
+          "kind": "LIBRARY",
+          "open": true
+        },
+        {
+          "code": "1u1uC1",
+          "kind": "LIBRARY",
+          "open": true
+        },
+        {
+          "code": "N3t0C1",
+          "kind": "LIBRARY",
+          "open": true
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "groups": [
+        {
+          "code": "1u1uRe",
+          "kind": "SHED",
+          "open": true
+        },
+        {
+          "code": "La1aOb",
+          "kind": "STUDIO",
+          "open": true
+        },
+        {
+          "code": "l0l0Po",
+          "kind": "POOL",
+          "open": false
+        },
+        {
+          "code": "l1l1Sw",
+          "kind": "SWAP",
+          "open": false
+        }
+      ]
+    }
+  ],
+  "en": {
+    "title": "OIUEEI examples: try a library of things, a stall or bookings",
+    "description": "Ten example groups to look around and try: give away, sell, lend, rent out, book, order, share and swap. Their things and people are made up.",
+    "heading": "Demos",
+    "intro": "Want to look around before you create your group? These are example groups: their things and their people are made up, and anyone can look at them and try them out.",
+    "blocks": {
+      "give": "Give away or sell",
+      "lend": "Lend or rent out",
+      "other": "Book, order, share and swap"
+    },
+    "cards": {
+      "La1aC1": {
+        "title": "Lala's off on sabbatical, flogging it all for a tenner!",
+        "try": "Ask for something and see how the owner accepts it.",
+        "verb": "Sell"
+      },
+      "l0l0C1": {
+        "title": "Lolo's Leafy Lounge – Snag a free succulent baby!",
+        "try": "A gift that never runs out: everyone can ask for one.",
+        "verb": "Give away"
+      },
+      "L3L3C1": {
+        "title": "The Sunday swap-meet in the courtyard",
+        "try": "A community stall: every member puts their own things in.",
+        "verb": "Give away and sell"
+      },
+      "l1l1C1": {
+        "title": "Lili's library of things",
+        "try": "Borrow something for a few days and pick the dates.",
+        "verb": "Rent"
+      },
+      "1u1uC1": {
+        "title": "Tools for us!",
+        "try": "A library where every member lends their own tools.",
+        "verb": "Lend"
+      },
+      "N3t0C1": {
+        "title": "The Borrowing Network: each group lends its own",
+        "try": "Several groups lend from one shelf, each from its own pickup point.",
+        "verb": "Lend"
+      },
+      "1u1uRe": {
+        "title": "Lulu's space: rooms and machines by the hour",
+        "try": "Book a room or a machine by the hour.",
+        "verb": "Book"
+      },
+      "La1aOb": {
+        "title": "Lala bakes. You enjoy.",
+        "try": "Order a cake for the day you want it.",
+        "verb": "Order"
+      },
+      "l0l0Po": {
+        "title": "The co-op's van and drone",
+        "try": "Book the van, and ask whoever has it to give it up.",
+        "verb": "Share"
+      },
+      "l1l1Sw": {
+        "title": "Lili's swap",
+        "try": "Propose a swap and counter until you both agree.",
+        "verb": "Swap"
+      }
+    }
+  },
+  "es": {
+    "title": "Ejemplos de OIUEEI: prueba una biblioteca de cosas, un rastrillo o reservas",
+    "description": "Diez grupos de ejemplo para mirar y probar: regalar, vender, prestar, alquilar, reservar, encargar, compartir e intercambiar. Sus cosas y personas son inventadas.",
+    "heading": "Demos",
+    "intro": "¿Quieres echar un vistazo antes de crear tu grupo? Estos son grupos de ejemplo: sus cosas y sus personas son inventadas, y cualquiera puede mirarlos y probarlos.",
+    "blocks": {
+      "give": "Regalar o vender",
+      "lend": "Prestar o alquilar",
+      "other": "Reservar, encargar, compartir e intercambiar"
+    },
+    "cards": {
+      "La1aC1": {
+        "title": "Lala se va de sabático, ¡todo se vende por diez pavos!",
+        "try": "Pide algo y mira cómo lo acepta quien lo tiene.",
+        "verb": "Vender"
+      },
+      "l0l0C1": {
+        "title": "El salón verde de Lolo – ¡llévate una suculenta gratis!",
+        "try": "Un regalo que no se acaba: cada cual puede pedir uno.",
+        "verb": "Regalar"
+      },
+      "L3L3C1": {
+        "title": "El mercadillo de los domingos en el patio",
+        "try": "Un rastrillo comunitario: cada miembro sube sus cosas.",
+        "verb": "Regalar y vender"
+      },
+      "l1l1C1": {
+        "title": "La biblioteca de cosas de Lili",
+        "try": "Pide algo prestado unos días y elige las fechas.",
+        "verb": "Alquilar"
+      },
+      "1u1uC1": {
+        "title": "¡Herramientas para nosotros!",
+        "try": "Una biblioteca donde cada miembro presta sus herramientas.",
+        "verb": "Prestar"
+      },
+      "N3t0C1": {
+        "title": "La Red de Préstamo: cada entidad presta lo suyo",
+        "try": "Varios grupos prestan desde un mismo estante, cada uno desde su punto de recogida.",
+        "verb": "Prestar"
+      },
+      "1u1uRe": {
+        "title": "El espacio de Lulu: salas y máquinas por horas",
+        "try": "Reserva una sala o una máquina por horas.",
+        "verb": "Reservar"
+      },
+      "La1aOb": {
+        "title": "Lala hornea. Tú disfrutas.",
+        "try": "Encarga un pastel para el día que quieras.",
+        "verb": "Encargar"
+      },
+      "l0l0Po": {
+        "title": "La furgoneta y el dron de la coopi",
+        "try": "Reserva la furgoneta y pide a quien la tenga que te la ceda.",
+        "verb": "Compartir"
+      },
+      "l1l1Sw": {
+        "title": "El trueque de Lili",
+        "try": "Propón un cambio y contraoferta hasta que os pongáis de acuerdo.",
+        "verb": "Intercambiar"
+      }
+    }
+  },
+  "ca": {
+    "title": "Exemples d'OIUEEI: prova una biblioteca de coses, un mercadet o reserves",
+    "description": "Deu grups d'exemple per mirar i provar: regalar, vendre, prestar, llogar, reservar, encarregar, compartir i bescanviar. Les seves coses i persones són inventades.",
+    "heading": "Demos",
+    "intro": "Vols fer-hi un cop d'ull abans de crear el teu grup? Aquests són grups d'exemple: les seves coses i les seves persones són inventades, i qualsevol pot mirar-los i provar-los.",
+    "blocks": {
+      "give": "Regalar o vendre",
+      "lend": "Prestar o llogar",
+      "other": "Reservar, encarregar, compartir i bescanviar"
+    },
+    "cards": {
+      "La1aC1": {
+        "title": "La Lala se'n va de sabàtic: tot es ven per deu peles!",
+        "try": "Demana alguna cosa i mira com l'accepta qui la té.",
+        "verb": "Vendre"
+      },
+      "l0l0C1": {
+        "title": "El saló verd d'en Lolo – emporta't una suculenta gratis!",
+        "try": "Un regal que no s'acaba: cadascú en pot demanar un.",
+        "verb": "Regalar"
+      },
+      "L3L3C1": {
+        "title": "El mercadet dels diumenges al pati",
+        "try": "Una paradeta comunitària: cada membre hi puja les seves coses.",
+        "verb": "Regalar i vendre"
+      },
+      "l1l1C1": {
+        "title": "La biblioteca de coses de la Lili",
+        "try": "Demana alguna cosa en préstec uns dies i tria les dates.",
+        "verb": "Llogar"
+      },
+      "1u1uC1": {
+        "title": "Eines per a nosaltres!",
+        "try": "Una biblioteca on cada membre presta les seves eines.",
+        "verb": "Prestar"
+      },
+      "N3t0C1": {
+        "title": "La Xarxa de Préstec: cada entitat presta el que és seu",
+        "try": "Diversos grups presten des d'un mateix prestatge, cadascun des del seu punt de recollida.",
+        "verb": "Prestar"
+      },
+      "1u1uRe": {
+        "title": "L'espai de la Lulu: sales i màquines per hores",
+        "try": "Reserva una sala o una màquina per hores.",
+        "verb": "Reservar"
+      },
+      "La1aOb": {
+        "title": "La Lala forneja. Tu gaudeixes.",
+        "try": "Encarrega un pastís per al dia que vulguis.",
+        "verb": "Encarregar"
+      },
+      "l0l0Po": {
+        "title": "La furgoneta i el dron de la coopi",
+        "try": "Reserva la furgoneta i demana a qui la tingui que te la cedeixi.",
+        "verb": "Compartir"
+      },
+      "l1l1Sw": {
+        "title": "El bescanvi de la Lili",
+        "try": "Proposa un canvi i contraofereix fins que us poseu d'acord.",
+        "verb": "Bescanviar"
+      }
+    }
+  }
+}

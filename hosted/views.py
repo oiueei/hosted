@@ -147,6 +147,18 @@ class NewCollectionRedirect(RedirectView):
     query_string = False
 
 
+class DemosRedirect(RedirectView):
+    """`/welcome` was where the example groups were; they are at `/demos`.
+
+    The SPA makes the same move for a link followed inside the app. This one answers the
+    address opened as a page of its own, so a search engine carries what it knew across.
+    """
+
+    url = "/demos"
+    permanent = True
+    query_string = True
+
+
 @method_decorator(vary_on_headers("Accept-Language"), name="dispatch")
 class ContactRedirect(RedirectView):
     """`/contact` — a page of core's — goes to the Tally form of "Contact us".

@@ -11,7 +11,7 @@ import { deploymentRoutes, popInPath, aboutPath, faqPath } from './index';
  * `src/test/deployment.test.jsx` (upstream) pins the *mechanism* with the module
  * mocked: a route above the catch-all, a button that follows popInPath. This
  * pins the *contents* — that this deployment really does declare /popin,
- * /welcome and /faq, and that App.jsx renders them from the real module.
+ * /demos and /faq, and that App.jsx renders them from the real module.
  *
  * It matters because the failure is silent in both directions. Replace this
  * directory badly and the deployment simply stops answering two URLs that are
@@ -33,6 +33,9 @@ describe('this deployment declares its own pages', () => {
   test('every route, and the paths the shared components read', () => {
     expect(deploymentRoutes.map((route) => route.path)).toEqual([
       '/popin',
+      '/demos',
+      '/es/demos',
+      '/ca/demos',
       '/welcome',
       '/faq',
       '/es',
@@ -65,7 +68,7 @@ describe('the app serves them', () => {
     expect(await screen.findByRole('heading', { name: /come meet us/i })).toBeInTheDocument();
   });
 
-  test('/popin has no link to /login: "Already have an account?" is offered on /welcome', async () => {
+  test('/popin has no link to /login: the page is the form', async () => {
     // The whole page, not the mocked component: what the visitor sees is
     // MagicLinkJoinPage honouring the prop PopInPage passes it.
     window.history.pushState({}, '', '/popin');
@@ -76,47 +79,13 @@ describe('the app serves them', () => {
     expect(screen.queryByText(/already have an account/i)).toBeNull();
   });
 
-  test('/welcome renders the page that says what this is', async () => {
+  test('/welcome, which printed and saved links still name, goes to /demos', async () => {
     window.history.pushState({}, '', '/welcome');
     render(<App />);
 
-    await waitFor(() => expect(document.title).toMatch(/welcome/i));
-    expect(document.querySelector('a[href="/popin"]')).not.toBeNull();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Demos' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/demos');
   });
-
-  test('/welcome links /legal exactly once, from the site footer', async () => {
-    // The page used to repeat the footer's "Legal notice & privacy" link in the
-    // commitment section (the footer's is the only one now). Rendered whole — App, so
-    // the footer is there — because the page alone cannot say how many a
-    // visitor sees.
-    window.history.pushState({}, '', '/welcome');
-    render(<App />);
-    await screen.findByRole('heading', { level: 1, name: /Welcome to OIUEEI/i });
-
-    const links = document.querySelectorAll('a[href="/legal"]');
-    expect(links).toHaveLength(1);
-    expect(links[0].closest('footer')).not.toBeNull();
-  });
-
-  test.each([
-    ['signed out', null],
-    ['signed in', 'USER01'],
-  ])(
-    '/welcome, %s: the page and the footer each link /faq once, and no "Enter" button',
-    async (_who, userCode) => {
-      // The page has its button in the closing row and the site footer links the
-      // FAQ too (`faqPath`); rendered whole, so a stray third link anywhere in
-      // the App — the hero, a leftover — would be counted.
-      if (userCode) localStorage.setItem('userCode', userCode);
-      window.history.pushState({}, '', '/welcome');
-      render(<App />);
-      await screen.findByRole('heading', { level: 1, name: /Welcome to OIUEEI/i });
-
-      const links = [...document.querySelectorAll('a[href="/faq"]')];
-      expect(links.map((link) => Boolean(link.closest('footer')))).toEqual([false, true]);
-      expect(screen.queryByText(/enter and see how it works/i)).toBeNull();
-    }
-  );
 
   test('/login\'s "new here?" button leads to /about, not straight to /popin', async () => {
     // Someone new reads what this is before being asked for an

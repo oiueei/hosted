@@ -46,7 +46,7 @@ a magic link. Everything they create afterwards is real product, untouched by a
   land on empty pages or a 404 — so any design that assumes content must degrade to an
   honest empty state, not a broken one.
 
-## 2. `/welcome` — the operator's "what is this"
+## 2. The front page and `/demos` — the operator's "what is this"
 
 **It is one operator's speech, not the product's definition.** That is precisely why it
 is not in the public repo: what OIUEEI *is* gets told in the `README`; what *this
@@ -56,7 +56,9 @@ service* is gets told here.
   service — who runs it, where the data lives, what is promised — belong to the
   operator and must not contradict `/legal`, which is the page the privacy claims tell
   people to go and check.
-- The front page leads to it ("See the examples").
+- The front page leads to `/demos` ("See the examples"), the example groups: a public one
+  is linked to itself, one that is only for its members through the open door. It says
+  that the examples are made up.
 
 **The front page** (`/about`, and `/` for a visitor) is what the footer's about link and
 Home's empty state point at (`aboutPath`, supplied through `frontend/src/deployment/`).
@@ -106,7 +108,7 @@ Run this **after** the twelve checks in `DESIGN.md`, not instead of them:
 1. Does anything showing seed data say, visibly, that it is a demo?
 2. Does any copy imply `/popin` is a throwaway session rather than a real account?
 3. Does any demo surface imply privacy or permanence for what is left there?
-4. Does `/welcome` claim anything about the software the public repo cannot back, or
+4. Does the front page or `/demos` claim anything about the software the public repo cannot back, or
    anything about the service that `/legal` does not?
 5. Does any shared component assume a deployment page (`aboutPath`, the open door)
    exists?

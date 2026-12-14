@@ -224,19 +224,11 @@ describe('the question about getting in touch', () => {
 });
 
 describe('the ways in', () => {
-  // Three of the FAQ's doors are pinned here. The fourth — the entry under the form
+  // Two of the FAQ's doors are pinned here. The third — the entry under the form
   // on /popin — is handed to `MagicLinkJoinPage`'s `children` slot, and
   // `pages/PopInPage.test.jsx` pins that wiring.
   test('/login offers it, which is what faqPath is for', async () => {
     window.history.pushState({}, '', '/login');
-    render(<App />);
-
-    await waitFor(() => expect(document.querySelector('a[href="/faq"]')).not.toBeNull());
-    await settle(globalThis.fetch);
-  });
-
-  test('/welcome offers it, where somebody already inside asks', async () => {
-    window.history.pushState({}, '', '/welcome');
     render(<App />);
 
     await waitFor(() => expect(document.querySelector('a[href="/faq"]')).not.toBeNull());

@@ -1,0 +1,86 @@
+/*
+ * What /demos adds to the front page's stylesheet (`landing.css`), which it wears too.
+ * Loaded once, it stays in the document, so every rule hangs from `.landing`.
+ */
+.landing .demos-hero {
+  background: var(--landing-tan);
+}
+
+.landing .demos-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 80px;
+}
+
+.landing .demos-top .back-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: 0;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* The account menu's panel hangs from here, as it does from a hero's corner. */
+.landing .demos-top .account-menu {
+  position: relative;
+}
+
+.landing .demos-top .account-menu a {
+  text-decoration: none;
+}
+
+.landing .demos-hero h1 {
+  padding-bottom: 32px;
+}
+
+.landing .demos-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  /* The wave's own height is the space above the first line. */
+  padding-top: 0;
+  padding-bottom: 64px;
+}
+
+.landing .demos-block h2 {
+  margin-bottom: 32px;
+  text-align: left;
+}
+
+.landing .demos-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .landing .demos-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .landing .demos-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.landing .demos-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--landing-card);
+}
+
+.landing .demos-card .landing-btn {
+  justify-content: center;
+}
