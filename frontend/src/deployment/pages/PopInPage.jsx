@@ -19,7 +19,7 @@ export default function PopInPage() {
   const { t } = useTranslation();
   const { btnSecondaryStyle } = useTheeeme();
   // `/es/popin` and `/ca/popin` say the language themselves.
-  usePageLang();
+  const { prefix } = usePageLang();
   return (
     <MagicLinkJoinPage
       ns="popin"
@@ -41,7 +41,7 @@ export default function PopInPage() {
           `children` slot renders it under the form, in the form's own column, so a
           full-width secondary button is as wide as the one above it. */}
       {faqPath && (
-        <ButtonLink to={faqPath} fullWidth style={btnSecondaryStyle}>
+        <ButtonLink to={`${prefix}${faqPath}`} fullWidth style={btnSecondaryStyle}>
           {t('popin.faqLink')}
         </ButtonLink>
       )}

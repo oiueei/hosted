@@ -2,7 +2,7 @@
   {
     "id": "que-es",
     "q": "¿Qué es OIUEEI?",
-    "a": "Una aplicación para compartir cosas entre personas que se conocen: una familia, una escuela, un ateneo, un grupo de vecinas. Quien gestiona el grupo crea una colección, apunta lo que hay y decide a quién invita; el resto mira, pide y reserva. No es un mercado abierto ni una red social: quién entra lo decide siempre una persona concreta."
+    "a": "Una aplicación para compartir cosas entre personas que se conocen: una familia, una escuela, un ateneo, un grupo de vecinas. Quien gestiona el grupo crea una colección, apunta lo que hay y decide a quién invita; el resto mira, pide y reserva. No es un mercado abierto ni una red social: en un grupo privado, quién entra lo decide siempre una persona concreta."
   },
   {
     "id": "biblioteca-de-cosas",
@@ -17,12 +17,12 @@
   {
     "id": "segunda-mano",
     "q": "¿Sirve para dar una segunda vida a lo que ya no uso?",
-    "a": "Sí: abre un rastrillo y ofrece lo que ya no usas a tus amigos, tu familia o tus vecinos, gratis o con precio. Solo lo ve la gente que invitas, así que sabes a quién se lo das, y se entrega en mano, sin envíos."
+    "a": "Sí: abre un rastrillo y ofrece lo que ya no usas a tus amigos, tu familia o tus vecinos, gratis o con precio. Si lo haces privado, solo lo ve la gente que invitas; y se entrega en mano, sin envíos."
   },
   {
     "id": "diferencia",
     "q": "¿En qué se diferencia de una app de segunda mano?",
-    "a": "En que no es un mercado abierto: cada grupo es de gente que se conoce, y quién entra lo decide una persona. No hay anuncios, ni comisiones, ni desconocidos: primero miras qué tiene tu gente."
+    "a": "En que no es un mercado abierto: cada grupo lo lleva una persona o un equipo, que decide si es privado, solo para quien invita, o público, para quien tenga el enlace. No hay anuncios ni comisiones: primero miras qué tiene tu gente."
   },
   {
     "id": "amigos-primero",
@@ -53,6 +53,31 @@
     "id": "distinto",
     "q": "¿Qué hace distinto a OIUEEI?",
     "a": "Seis maneras de compartir en un solo sitio: regalar o vender, prestar o alquilar, reservar salas y máquinas, aceptar encargos, compartir cosas en grupo e intercambiar. Está pensado para grupos que se conocen, no para un mercado abierto. Las reservas se pueden ceder entre personas, los trueques van por turnos y varias entidades pueden prestar desde una misma estantería. Cada cosa se puede escribir en tres idiomas a la vez. Y no hay contraseñas, ni anuncios, ni rastreo."
+  },
+  {
+    "id": "vender-o-regalar",
+    "q": "¿Puedo vender cosas o solo regalarlas?",
+    "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada."
+  },
+  {
+    "id": "varias-entidades",
+    "q": "¿Pueden varias entidades compartir una biblioteca?",
+    "a": "Sí, como red de préstamo: cada entidad presta sus cosas desde un mismo catálogo, con su punto de recogida, su horario y su página. Quien pide prestado lo ve todo en un solo sitio y sabe dónde recoger cada cosa."
+  },
+  {
+    "id": "reservas-por-horas",
+    "q": "¿Cómo funcionan las reservas por horas?",
+    "a": "Quien lleva el espacio pone su horario, y cada máquina puede tener el suyo. Los miembros eligen un día y una hora dentro de él, desde la reserva más corta hasta la más larga que permitas. Si el hueco está libre, se confirma al momento, y puede aparecer en el Google Calendar de quien dinamiza."
+  },
+  {
+    "id": "red-social",
+    "q": "¿Es una red social?",
+    "a": "No. No hay muro, ni «me gusta», ni anuncios, ni un algoritmo que decida lo que ves. Un grupo es una lista de cosas y de las personas que las comparten, y en un grupo privado quién entra lo decide siempre una persona."
+  },
+  {
+    "id": "compras",
+    "q": "¿Hay compras dentro de la app?",
+    "a": "No. Dentro de la app no se vende nada: ni extras, ni funciones premium, ni pagos por destacar."
   },
   {
     "id": "precio",

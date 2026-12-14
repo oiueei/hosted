@@ -83,6 +83,11 @@ HEADS = {
 }
 
 
+# The open door and the help page, in each language: a page links to those of its own.
+DOOR = dict(map(reversed, POPIN_ADDRESSES))
+HELP = dict(map(reversed, FAQ_ADDRESSES))
+
+
 def _faq(lang):
     return json.loads((hosted_pages.FAQ_DIR / f"{lang}.json").read_text(encoding="utf-8"))
 
@@ -161,7 +166,7 @@ class TestEachAddress:
         for paragraph in (copy["commitment"], copy["how"], *copy["founder"]["paragraphs"]):
             assert escape(paragraph) in text
         demos = hosted_pages.DEMOS_PATHS[lang]
-        for href in ("/login", demos, "/popin", "/faq", "/legal"):
+        for href in ("/login", demos, DOOR[lang], HELP[lang], "/legal"):
             assert f'<a href="{href}">' in text
 
     def test_leads_to_the_page_of_each_kind_in_its_language(self, built, path, lang):
@@ -280,7 +285,7 @@ class TestEachKindAddress:
         for question in copy["questions"]:
             question = asked[question["front"]] if "front" in question else question
             assert f"<h3>{escape(question['q'])}</h3><p>{escape(question['a'])}" in text
-        for href in ("/login", hosted_pages.DEMOS_PATHS[lang], "/popin", "/faq"):
+        for href in ("/login", hosted_pages.DEMOS_PATHS[lang], DOOR[lang], HELP[lang]):
             assert f'<a href="{href}">' in text
 
     def test_describes_a_page_and_offers_no_code(self, built, path, lang, kind):
@@ -419,7 +424,8 @@ class TestTheHelpPage:
             shown = re.sub(r"<[^>]+>", "", text)
             assert re.sub(r"\s+", "", escape(plain)) in re.sub(r"\s+", "", shown), entry["id"]
             if link := entry.get("link"):
-                assert f'<a href="{link["to"]}">{escape(link["label"])}</a>' in text
+                target = DOOR[lang] if link["to"] == "/popin" else link["to"]
+                assert f'<a href="{target}">{escape(link["label"])}</a>' in text
 
     def test_writes_no_markdown_out_as_it_is(self, built, path, lang):
         text = _root(_get(path))
@@ -456,7 +462,7 @@ class TestTheOpenDoor:
         text = _root(body)
         assert f"<h1>{escape(form['title'])}</h1>" in text
         assert f"<p>{escape(form['description'])}</p>" in text
-        assert f'<a href="/faq">{escape(form["faqLink"])}</a>' in text
+        assert f'<a href="{HELP[lang]}">{escape(form["faqLink"])}</a>' in text
 
     def test_offers_the_service_and_not_the_code(self, built, path, lang):
         script = re.search(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
@@ -475,13 +481,30 @@ def test_an_answer_cannot_write_its_own_markup():
         "link": {"to": '/x"y', "label": "<u>"},
     }
 
-    body = hosted_pages._faq_body({"heading": "<h>"}, [entry])
+    body = hosted_pages._faq_body({"heading": "<h>"}, [entry], "en")
 
     for tag in ("<script", "<img", "<i>", "<u>", "<b>", "<h>"):
         assert tag not in body
     assert 'id="a&quot;b"' in body
     assert 'href="/x&quot;y"' in body
     assert "<strong>&lt;i&gt;</strong>" in body
+
+
+@pytest.mark.parametrize("lang", ["en", "es", "ca"])
+def test_a_group_closed_to_visitors_leads_to_the_door_of_the_language(lang):
+    assert hosted_pages._target({"open": False}, lang) == DOOR[lang]
+
+
+@pytest.mark.parametrize(
+    ("path", "lang"),
+    ADDRESSES + DEMOS_ADDRESSES + FAQ_ADDRESSES[1:] + [(p, lang) for p, lang, _ in KIND_ADDRESSES],
+)
+def test_no_page_in_spanish_or_catalan_links_to_the_plain_help_page_or_door(built, path, lang):
+    text = _root(_get(path))
+
+    if lang != "en":
+        assert 'href="/faq"' not in text
+        assert 'href="/popin"' not in text
 
 
 def test_the_sitemap_lists_each_with_its_versions(built):

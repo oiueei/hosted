@@ -23,7 +23,7 @@ import './faq.css';
  */
 export default function FaqPage() {
   const { t } = useTranslation();
-  const { lang } = usePageLang();
+  const { lang, prefix } = usePageLang();
   const { hash } = useLocation();
   const [entries, setEntries] = useState([]);
 
@@ -76,7 +76,10 @@ export default function FaqPage() {
                   shared with upstream, so this deployment does not get to change it. */}
               {link && (
                 <p>
-                  <Link to={link.to}>{link.label} →</Link>
+                  {/* The open door has an address per language; /legal has one only. */}
+                  <Link to={link.to === '/popin' ? `${prefix}${link.to}` : link.to}>
+                    {link.label} →
+                  </Link>
                 </p>
               )}
             </div>

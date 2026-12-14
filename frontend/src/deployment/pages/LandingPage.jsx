@@ -156,7 +156,7 @@ export default function LandingPage() {
           </ul>
         </section>
 
-        <LandingQuestions front={copy} questions={copy.questions} lang={lang} />
+        <LandingQuestions front={copy} questions={copy.questions} lang={lang} prefix={prefix} />
 
         <section className="landing-founder">
           <div className="landing-founder-text">

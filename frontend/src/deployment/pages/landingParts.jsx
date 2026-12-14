@@ -6,7 +6,8 @@ import { externalFormUrl } from '../../utils/externalForms';
 /**
  * What the front page and the landing of each kind of group share: the beta notice and
  * the three doors at the top, and the questions that close them. `front` is the front
- * page's copy in the language on screen (`content/landing.json`).
+ * page's copy in the language on screen (`content/landing.json`), and `prefix` what keeps a
+ * link in the language of the address (see `usePageLang`).
  */
 export function LandingTop({ front, prefix }) {
   return (
@@ -19,7 +20,7 @@ export function LandingTop({ front, prefix }) {
         <ButtonLink to={`${prefix}/demos`} className="landing-btn landing-btn--secondary">
           {front.buttons.examples}
         </ButtonLink>
-        <ButtonLink to="/popin" className="landing-btn landing-btn--primary">
+        <ButtonLink to={`${prefix}/popin`} className="landing-btn landing-btn--primary">
           {front.buttons.try}
         </ButtonLink>
       </div>
@@ -28,7 +29,7 @@ export function LandingTop({ front, prefix }) {
 }
 
 /** Three questions with the first one open, and where the rest are. */
-export function LandingQuestions({ front, questions, lang }) {
+export function LandingQuestions({ front, questions, lang, prefix }) {
   const { t } = useTranslation();
   const contact = externalFormUrl('contact', lang);
   const { more } = front;
@@ -58,7 +59,7 @@ export function LandingQuestions({ front, questions, lang }) {
       </div>
       <p className="landing-prose">
         {more.before}
-        <Link to="/faq">{more.faq}</Link>
+        <Link to={`${prefix}/faq`}>{more.faq}</Link>
         {more.between}
         {contact ? (
           <a

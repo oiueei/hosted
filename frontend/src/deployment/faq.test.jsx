@@ -14,6 +14,7 @@ import faqCa from './content/faq/ca.json';
 import faqEn from './content/faq/en.json';
 import landings from './content/landings.json';
 import doors from './content/doors.json';
+import front from './content/landing.json';
 import { deploymentRoutes } from './index';
 
 /**
@@ -503,9 +504,18 @@ describe('the questions a search would bring somebody with', () => {
     },
   };
 
-  test.each(LANGUAGES)('%s: the ten come after "que-es", in order', (lang, entries) => {
+  test.each(LANGUAGES)('%s: the ten come after "que-es", then the other five', (lang, entries) => {
     const ids = Object.keys(NEW);
-    expect(entries.slice(0, 12).map((entry) => entry.id)).toEqual(['que-es', ...ids, 'precio']);
+    expect(entries.slice(0, 17).map((entry) => entry.id)).toEqual([
+      'que-es',
+      ...ids,
+      'vender-o-regalar',
+      'varias-entidades',
+      'reservas-por-horas',
+      'red-social',
+      'compras',
+      'precio',
+    ]);
     for (const id of ids) {
       const { q } = entries.find((entry) => entry.id === id);
       expect(q.replaceAll("'", '’'), id).toBe(NEW[id][lang]);
@@ -519,8 +529,11 @@ describe('the questions a search would bring somebody with', () => {
 
     expect(asked.map((question) => question.id)).toEqual([
       'diferencia',
+      'vender-o-regalar',
       'biblioteca-de-cosas',
       'prestar-vecinos',
+      'varias-entidades',
+      'reservas-por-horas',
       'compartir-coche',
       'trueque',
     ]);
@@ -581,5 +594,73 @@ describe('one address per language', () => {
         expect(deploymentRoutes.map((route) => route.path)).toContain(path);
       }
     }
+  });
+});
+
+// Every question a landing or the front page asks is in /faq: each says that the rest are
+// there, and a reader who goes looking for one of them finds it.
+describe('the help page holds every question the marketing pages ask', () => {
+  test.each(LANGUAGES)('%s', (lang, entries) => {
+    const asked = [
+      ...front[lang].questions,
+      ...Object.values(landings.pages).flatMap((page) => page[lang].questions),
+    ].filter((question) => !question.front);
+
+    expect(asked).toHaveLength(11);
+    for (const { id, q, a } of asked) {
+      const entry = entries.find((candidate) => candidate.id === id);
+      expect(entry?.q, id).toBe(q);
+      // The price has been its own answer in /faq since before the front page had one.
+      if (id !== 'precio') expect(entry.a, id).toBe(a);
+    }
+  });
+});
+
+// A public group is opened by anybody with the link, who may join it: a stall is born public.
+describe('who gets to see a group is said of the private ones', () => {
+  const PRIVATE = { es: /privad/i, ca: /privad|privat/i, en: /private/i };
+  const CLAIMS = {
+    es: /solo (lo|la) ve la gente que invitas|quién entra lo decide/i,
+    ca: /només (ho|la) veu la gent que convides|qui hi entra ho decideix/i,
+    en: /only the people you invite|who (comes|gets) in is/i,
+  };
+  const texts = (value) =>
+    typeof value === 'string' ? [value] : Object.values(value ?? {}).flatMap(texts);
+
+  test.each(LANGUAGES)('%s', (lang, entries) => {
+    const said = [
+      ...texts(entries),
+      ...texts(front[lang]),
+      ...Object.values(landings.pages).flatMap((page) => texts(page[lang])),
+    ];
+    const claiming = said.filter((text) => CLAIMS[lang].test(text));
+
+    expect(claiming.length).toBeGreaterThan(0);
+    for (const text of claiming) expect(text).toMatch(PRIVATE[lang]);
+  });
+
+  const answer = (entries, id) => entries.find((entry) => entry.id === id).a;
+  const DIFFERENCE = {
+    es: 'que decide si es privado, solo para quien invita, o público, para quien tenga el enlace.',
+    ca: "que decideix si és privat, només per a qui convida, o públic, per a qui tingui l'enllaç.",
+    en: "who decides whether it's private, just for the people they invite, or public, for anyone with the link.",
+  };
+
+  test.each(LANGUAGES)('%s says both kinds of group apart', (lang, entries) => {
+    expect(answer(entries, 'diferencia')).toContain(DIFFERENCE[lang]);
+  });
+
+  test.each(LANGUAGES)('%s: a link of /faq to the door stays in the language', async (lang) => {
+    await switchLanguage(i18n, lang);
+    window.history.pushState({}, '', lang === 'en' ? '/faq' : `/${lang}/faq`);
+    render(<App />);
+    await screen.findByRole('heading', { level: 1, name: doors.faq[lang].heading });
+    await waitFor(() => expect(document.querySelector('#probar a')).not.toBeNull());
+    await settle(globalThis.fetch);
+
+    expect(document.querySelector('#probar a')).toHaveAttribute(
+      'href',
+      lang === 'en' ? '/popin' : `/${lang}/popin`
+    );
   });
 });

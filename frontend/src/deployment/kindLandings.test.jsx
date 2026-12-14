@@ -80,7 +80,7 @@ describe('the landing of each kind of group', () => {
         expect(question.querySelector('p').textContent).not.toBe('');
       expect(within(page).getByRole('link', { name: front[lang].more.faq })).toHaveAttribute(
         'href',
-        '/faq'
+        lang === 'en' ? '/faq' : `/${lang}/faq`
       );
     }
   );
@@ -92,7 +92,7 @@ describe('the landing of each kind of group', () => {
     for (const [name, href] of [
       [buttons.login, '/login'],
       [buttons.examples, lang === 'en' ? '/demos' : `/${lang}/demos`],
-      [buttons.try, '/popin'],
+      [buttons.try, lang === 'en' ? '/popin' : `/${lang}/popin`],
     ]) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
     }

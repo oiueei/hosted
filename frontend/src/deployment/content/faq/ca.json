@@ -2,7 +2,7 @@
   {
     "id": "que-es",
     "q": "Què és OIUEEI?",
-    "a": "Una aplicació per compartir coses entre persones que es coneixen: una família, una escola, un ateneu, un grup de veïnes. Qui gestiona el grup crea una col·lecció, hi apunta el que hi ha i decideix a qui convida; la resta mira, demana i reserva. No és un mercat obert ni una xarxa social: qui hi entra ho decideix sempre una persona concreta."
+    "a": "Una aplicació per compartir coses entre persones que es coneixen: una família, una escola, un ateneu, un grup de veïnes. Qui gestiona el grup crea una col·lecció, hi apunta el que hi ha i decideix a qui convida; la resta mira, demana i reserva. No és un mercat obert ni una xarxa social: en un grup privat, qui hi entra ho decideix sempre una persona concreta."
   },
   {
     "id": "biblioteca-de-cosas",
@@ -17,12 +17,12 @@
   {
     "id": "segunda-mano",
     "q": "Serveix per donar una segona vida al que ja no faig servir?",
-    "a": "Sí: obre una paradeta i ofereix el que ja no fas servir als teus amics, la família o els veïns, gratis o amb preu. Només ho veu la gent que convides, així que saps a qui ho dones, i es lliura en mà, sense enviaments."
+    "a": "Sí: obre una paradeta i ofereix el que ja no fas servir als teus amics, la família o els veïns, gratis o amb preu. Si la fas privada, només la veu la gent que convides; i es lliura en mà, sense enviaments."
   },
   {
     "id": "diferencia",
     "q": "En què es diferencia d'una app de segona mà?",
-    "a": "En que no és un mercat obert: cada grup és de gent que es coneix, i qui hi entra ho decideix una persona. No hi ha anuncis, ni comissions, ni desconeguts: primer mires què té la teva gent."
+    "a": "En què no és un mercat obert: cada grup el porta una persona o un equip, que decideix si és privat, només per a qui convida, o públic, per a qui tingui l'enllaç. No hi ha anuncis ni comissions: primer mires què té la teva gent."
   },
   {
     "id": "amigos-primero",
@@ -53,6 +53,31 @@
     "id": "distinto",
     "q": "Què fa diferent OIUEEI?",
     "a": "Sis maneres de compartir en un sol lloc: regalar o vendre, prestar o llogar, reservar sales i màquines, acceptar encàrrecs, compartir coses en grup i bescanviar. Està pensat per a grups que es coneixen, no per a un mercat obert. Les reserves es poden cedir entre persones, els bescanvis van per torns i diverses entitats poden prestar des d'un mateix prestatge. Cada cosa es pot escriure en tres idiomes alhora. I no hi ha contrasenyes, ni anuncis, ni rastreig."
+  },
+  {
+    "id": "vender-o-regalar",
+    "q": "Puc vendre coses o només regalar-les?",
+    "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res."
+  },
+  {
+    "id": "varias-entidades",
+    "q": "Poden diverses entitats compartir una biblioteca?",
+    "a": "Sí, com a xarxa de préstec: cada entitat presta les seves coses des d'un mateix catàleg, amb el seu punt de recollida, horari i pàgina. Qui demana en préstec ho veu tot en un sol lloc i sap on recollir cada cosa."
+  },
+  {
+    "id": "reservas-por-horas",
+    "q": "Com funcionen les reserves per hores?",
+    "a": "Qui porta l'espai posa el seu horari, i cada màquina pot tenir el seu. Els membres trien un dia i una hora dins d'aquest horari, des de la reserva més curta fins a la més llarga que permetis. Si el forat és lliure, es confirma al moment, i pot aparèixer al Google Calendar de qui dinamitza."
+  },
+  {
+    "id": "red-social",
+    "q": "És una xarxa social?",
+    "a": "No. No hi ha mur, ni «m'agrada», ni anuncis, ni cap algorisme que decideixi què veus. Un grup és una llista de coses i de les persones que les comparteixen, i en un grup privat qui hi entra ho decideix sempre una persona."
+  },
+  {
+    "id": "compras",
+    "q": "Hi ha compres dins l'app?",
+    "a": "No. Dins l'app no es ven res: ni extres, ni funcions prèmium, ni pagaments per destacar."
   },
   {
     "id": "precio",

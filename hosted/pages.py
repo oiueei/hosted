@@ -43,16 +43,25 @@ def _link(path, text):
     return f'<a href="{escape(path)}">{escape(text)}</a>'
 
 
-def _doors(front, demos_path):
+def _door(page, lang):
+    """The address of the help page or of the open door in this language."""
+    return _read(DOORS_FILE)[page]["paths"][lang]
+
+
+def _doors(front, demos_path, lang):
     """The three buttons at the top of a marketing page, as links."""
     links = " · ".join(
         _link(path, front["buttons"][key])
-        for key, path in (("login", "/login"), ("examples", demos_path), ("try", "/popin"))
+        for key, path in (
+            ("login", "/login"),
+            ("examples", demos_path),
+            ("try", _door("popin", lang)),
+        )
     )
     return f"<p>{links}</p>"
 
 
-def _questions(front, questions):
+def _questions(front, questions, lang):
     """The questions that close a marketing page, and the way to the rest of them."""
     parts = [f"<h2>{escape(front['questionsHeading'])}</h2>"]
     for question in questions:
@@ -60,7 +69,7 @@ def _questions(front, questions):
         if link := question.get("link"):
             answer += f" {_link(link['to'], link['label'])}"
         parts.append(f"<h3>{escape(question['q'])}</h3><p>{answer}</p>")
-    parts.append(f"<p>{_link('/faq', front['more']['faq'])}</p>")
+    parts.append(f"<p>{_link(_door('faq', lang), front['more']['faq'])}</p>")
     return "".join(parts)
 
 
@@ -74,7 +83,7 @@ def _details(copy, landings, lang):
     return f"<h2>{escape(copy['detailHeading'])}</h2>{cards}"
 
 
-def _body(copy, demos_path, details):
+def _body(copy, demos_path, details, lang):
     """The front page's text, in the order the SPA paints it."""
     title = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
     ways = "".join(
@@ -86,7 +95,7 @@ def _body(copy, demos_path, details):
             "<main>",
             _paragraph(copy["beta"]),
             f"<h1>{escape(title)}</h1>",
-            _doors(copy, demos_path),
+            _doors(copy, demos_path, lang),
             f"<h2>{escape(copy['waysHeading'])}</h2>",
             ways,
             f"<h2>{escape(copy['commitmentHeading'])}</h2>",
@@ -94,7 +103,7 @@ def _body(copy, demos_path, details):
             f"<h2>{escape(copy['howHeading'])}</h2>",
             _paragraph(copy["how"]),
             details,
-            _questions(copy, copy["questions"]),
+            _questions(copy, copy["questions"], lang),
             f"<h2>{escape(founder['heading'])}</h2>",
             *(_paragraph(text) for text in founder["paragraphs"]),
             _paragraph(founder["closing"]),
@@ -108,7 +117,7 @@ def _list(items):
     return f"<ul>{''.join(f'<li>{escape(item)}</li>' for item in items)}</ul>"
 
 
-def _kind_body(copy, common, front, demos_path):
+def _kind_body(copy, common, front, demos_path, lang):
     """The text of the landing of a kind of group, in the order the SPA paints it. A question
     marked ``front`` is the front page's own."""
     asked = {question["id"]: question for question in front["questions"]}
@@ -118,20 +127,20 @@ def _kind_body(copy, common, front, demos_path):
             "<main>",
             _paragraph(front["beta"]),
             f"<h1>{escape(copy['h1'])}</h1>",
-            _doors(front, demos_path),
+            _doors(front, demos_path, lang),
             f"<h2>{escape(copy['h2'])}</h2>",
             _list(copy["cards"]),
             f"<h2>{escape(common['heading'])}</h2>",
             _list(common["items"]),
-            _questions(front, questions),
+            _questions(front, questions, lang),
             "</main>",
         ]
     )
 
 
-def _target(group):
+def _target(group, lang):
     """Where a card leads: to its group, or to the open door for one not open to visitors."""
-    return f"/{group['kind'].lower()}/{group['code']}" if group["open"] else "/popin"
+    return f"/{group['kind'].lower()}/{group['code']}" if group["open"] else _door("popin", lang)
 
 
 def _demos_body(blocks, copy, landings, lang):
@@ -145,7 +154,7 @@ def _demos_body(blocks, copy, landings, lang):
             card = copy["cards"][group["code"]]
             parts.append(
                 f"<h3>{escape(card['title'])}</h3>{_paragraph(card['try'])}"
-                f"<p>{_link(_target(group), card['verb'])}</p>"
+                f"<p>{_link(_target(group, lang), card['verb'])}</p>"
             )
     return "".join([*parts, "</main>"])
 
@@ -161,7 +170,7 @@ def _demos_list(blocks, copy, root, lang):
             "name": copy["cards"][group["code"]]["title"],
         }
         if group["open"]:
-            item["url"] = f"{root}{_target(group)}"
+            item["url"] = f"{root}{_target(group, lang)}"
         items.append(item)
     return {
         "@context": "https://schema.org",
@@ -195,14 +204,16 @@ def _plain(markdown):
     return re.sub(r"(?m)^- ", "", markdown.replace("**", ""))
 
 
-def _faq_body(copy, entries):
+def _faq_body(copy, entries, lang):
     """The text of ``/faq``: each question under its own anchor, as on the page."""
     parts = ["<main>", f"<h1>{escape(copy['heading'])}</h1>"]
     for entry in entries:
         parts.append(f'<h2 id="{escape(entry["id"])}">{escape(entry["q"])}</h2>')
         parts.append(_answer(entry["a"]))
         if link := entry.get("link"):
-            parts.append(f"<p>{_link(link['to'], link['label'])}</p>")
+            # The open door has an address per language; /legal has one only.
+            target = _door("popin", lang) if link["to"] == "/popin" else link["to"]
+            parts.append(f"<p>{_link(target, link['label'])}</p>")
     return "".join([*parts, "</main>"])
 
 
@@ -222,14 +233,14 @@ def _faq_data(entries, lang):
     }
 
 
-def _popin_body(form):
+def _popin_body(form, lang):
     """What the open door says above its form, and the way to the questions."""
     return "".join(
         [
             "<main>",
             f"<h1>{escape(form['title'])}</h1>",
             _paragraph(form["description"]),
-            f"<p>{_link('/faq', form['faqLink'])}</p>",
+            f"<p>{_link(_door('faq', lang), form['faqLink'])}</p>",
             "</main>",
         ]
     )
@@ -285,7 +296,7 @@ def pages(_instance_lang):
             copy,
             lang,
             PATHS,
-            _body(copy, DEMOS_PATHS[lang], _details(copy, landings, lang)),
+            _body(copy, DEMOS_PATHS[lang], _details(copy, landings, lang), lang),
             _app(f"{root}{path}", copy, lang),
         )
 
@@ -304,7 +315,7 @@ def pages(_instance_lang):
         for lang, path in landing["paths"].items():
             copy = landing[lang]
             body = _kind_body(
-                copy, landings["common"][lang], _read(COPY_FILE)[lang], DEMOS_PATHS[lang]
+                copy, landings["common"][lang], _read(COPY_FILE)[lang], DEMOS_PATHS[lang], lang
             )
             data = _web_page(f"{root}{path}", copy, lang)
             result[path] = _page(copy, lang, landing["paths"], body, data)
@@ -313,13 +324,13 @@ def pages(_instance_lang):
     for lang, path in doors["faq"]["paths"].items():
         copy = doors["faq"][lang]
         entries = _read(FAQ_DIR / f"{lang}.json")
-        body = _faq_body(copy, entries)
+        body = _faq_body(copy, entries, lang)
         data = _faq_data(entries, lang)
         result[path] = _page(copy, lang, doors["faq"]["paths"], body, data)
 
     for lang, path in doors["popin"]["paths"].items():
         copy = doors["popin"][lang]
         data = _web_page(f"{root}{path}", copy, lang)
-        body = _popin_body(copy["form"])
+        body = _popin_body(copy["form"], lang)
         result[path] = _page(copy, lang, doors["popin"]["paths"], body, data)
     return result

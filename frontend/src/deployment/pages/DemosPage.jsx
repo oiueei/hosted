@@ -22,7 +22,7 @@ import './demos.css';
  */
 export default function DemosPage() {
   const { t } = useTranslation();
-  const { lang } = usePageLang();
+  const { lang, prefix } = usePageLang();
   const copy = content[lang];
   const signedIn = !!localStorage.getItem('userCode');
 
@@ -64,7 +64,7 @@ export default function DemosPage() {
                     <h3 id={titleId}>{card.title}</h3>
                     <p>{card.try}</p>
                     <ButtonLink
-                      to={open ? collectionPath(code, kind) : '/popin'}
+                      to={open ? collectionPath(code, kind) : `${prefix}/popin`}
                       fullWidth
                       className="landing-btn landing-btn--primary"
                       aria-describedby={titleId}

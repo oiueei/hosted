@@ -40,6 +40,16 @@ describe('PopInPage', () => {
     expect(link.style.getPropertyValue('--background-color')).toBe('var(--color-white)');
   });
 
+  test.each(['es', 'ca'])('/%s/popin leads to the help page of its language', (lang) => {
+    render(
+      <MemoryRouter initialEntries={[`/${lang}/popin`]}>
+        <PopInPage />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('link')).toHaveAttribute('href', `/${lang}${faqPath}`);
+  });
+
   test('asks the shared join page not to offer "Already have an account?"', () => {
     // /welcome offers it; /popin does not repeat it. The shared
     // component is core's, so what turns the button off is this prop — and the

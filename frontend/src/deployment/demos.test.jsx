@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import i18n from 'i18next';
-import { vi, describe, test, expect, beforeEach } from 'vitest';
+import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
 
 import './testI18n';
 import App from '../App';
@@ -116,6 +116,26 @@ describe.each([
     await waitFor(() =>
       expect(document.querySelector('.demos .back-link')).toHaveAttribute('href', '/')
     );
+  });
+});
+
+describe('a group closed to visitors', () => {
+  const group = content.blocks[0].groups[0];
+  beforeEach(() => {
+    group.open = false;
+  });
+  afterEach(() => {
+    group.open = true;
+  });
+
+  test.each([
+    ['/demos', '/popin'],
+    ['/es/demos', '/es/popin'],
+    ['/ca/demos', '/ca/popin'],
+  ])('%s leads to the door of its language', async (path, door) => {
+    await visit(path);
+
+    expect(within(cards()[0]).getByRole('link')).toHaveAttribute('href', door);
   });
 });
 

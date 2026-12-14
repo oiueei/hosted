@@ -2,7 +2,7 @@
   {
     "id": "que-es",
     "q": "What is OIUEEI?",
-    "a": "An app for sharing things among people who know each other: a family, a school, a community centre, a group of neighbours. Whoever runs the group creates a collection, lists what there is and decides who gets invited; everyone else browses, asks and books. It is not an open marketplace and it is not a social network: who comes in is always one person's decision."
+    "a": "An app for sharing things among people who know each other: a family, a school, a community centre, a group of neighbours. Whoever runs the group creates a collection, lists what there is and decides who gets invited; everyone else browses, asks and books. It is not an open marketplace and it is not a social network: in a private group, who comes in is always one person's decision."
   },
   {
     "id": "biblioteca-de-cosas",
@@ -17,12 +17,12 @@
   {
     "id": "segunda-mano",
     "q": "Can I give a second life to things I no longer use?",
-    "a": "Yes: open a stall and offer what you no longer use to your friends, family or neighbours, for free or for a price. Only the people you invite can see it, so you know who it's going to, and it's handed over in person, no posting."
+    "a": "Yes: open a stall and offer what you no longer use to your friends, family or neighbours, for free or for a price. Make it private and only the people you invite can see it; things are handed over in person, no posting."
   },
   {
     "id": "diferencia",
     "q": "How is it different from a second-hand app?",
-    "a": "It isn't an open marketplace: every group is made of people who know each other, and a real person decides who gets in. No ads, no fees, no strangers: you look at what your own people have first."
+    "a": "It isn't an open marketplace: each group is run by a person or a team who decides whether it's private, just for the people they invite, or public, for anyone with the link. No ads and no fees: you look at what your own people have first."
   },
   {
     "id": "amigos-primero",
@@ -53,6 +53,31 @@
     "id": "distinto",
     "q": "What makes OIUEEI different?",
     "a": "Six ways to share in one place: give away or sell, lend or rent out, book rooms and machines, take orders, share things as a group and swap. It's built for groups that know each other, not for an open market. Bookings can be handed over between people, swaps go back and forth in turns, and several organisations can lend from one shelf. Every item can be written in three languages at once. And there are no passwords, no ads and no tracking."
+  },
+  {
+    "id": "vender-o-regalar",
+    "q": "Can I sell things, or only give them away?",
+    "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut."
+  },
+  {
+    "id": "varias-entidades",
+    "q": "Can several organisations share one library?",
+    "a": "Yes, as a lending network: each organisation lends its own things from one shared catalogue, with its own pick-up point, opening hours and page. Borrowers see everything in one place and know where to collect each thing."
+  },
+  {
+    "id": "reservas-por-horas",
+    "q": "How do bookings by the hour work?",
+    "a": "Whoever runs the space sets its opening hours, and each machine can have its own. Members pick a day and a time within them, from the shortest to the longest booking you allow. If the slot's free, it's confirmed straight away, and it can show up in the organisers' Google Calendar."
+  },
+  {
+    "id": "red-social",
+    "q": "Is it a social network?",
+    "a": "No. There are no feeds, no likes, no ads and no algorithm deciding what you see. A group is a list of things and the people who share them, and in a private group who gets in is always decided by a real person."
+  },
+  {
+    "id": "compras",
+    "q": "Are there in-app purchases?",
+    "a": "No. Nothing is sold inside the app: no extras, no premium features, no paid boosts."
   },
   {
     "id": "precio",

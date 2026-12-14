@@ -70,7 +70,7 @@ describe('the front page is at /, /es and /ca, and at /about', () => {
     for (const [name, href] of [
       [buttons.login, '/login'],
       [buttons.examples, `${path === '/es' || path === '/ca' ? path : ''}/demos`],
-      [buttons.try, '/popin'],
+      [buttons.try, `${path === '/es' || path === '/ca' ? path : ''}/popin`],
     ]) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
     }
@@ -355,5 +355,24 @@ describe("the page's stylesheet", () => {
 
     expect(selectors.length).toBeGreaterThan(40);
     expect(selectors.filter((s) => !/^\.landing(\s|$)/.test(s))).toEqual([]);
+  });
+});
+
+// The help page and the open door have an address per language: a page in one links to that one.
+describe('the links of a page in one language stay in it', () => {
+  test.each(['es', 'ca'])('/%s leads to its own help page and door', async (lang) => {
+    visit(`/${lang}`);
+    await title();
+
+    const page = document.querySelector('.landing');
+    expect(within(page).getByRole('link', { name: content[lang].more.faq })).toHaveAttribute(
+      'href',
+      `/${lang}/faq`
+    );
+    expect(within(page).getByRole('link', { name: content[lang].buttons.try })).toHaveAttribute(
+      'href',
+      `/${lang}/popin`
+    );
+    expect(page.querySelector('a[href="/faq"], a[href="/popin"]')).toBeNull();
   });
 });
