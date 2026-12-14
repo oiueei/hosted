@@ -65,6 +65,11 @@
     "a": "Sí, como red de préstamo: cada entidad presta sus cosas desde un mismo catálogo, con su punto de recogida, su horario y su página. Quien pide prestado lo ve todo en un solo sitio y sabe dónde recoger cada cosa."
   },
   {
+    "id": "montar",
+    "q": "¿Cómo monto una biblioteca de cosas?",
+    "a": "Junta cosas (puedes activar la página «Donar cosas» para que te las hagan llegar), decide cuánto tiempo se prestan, qué días se recogen y si pides fianza, invita a la gente con un enlace o un código QR, y presta: cada préstamo queda apuntado hasta que la cosa vuelve."
+  },
+  {
     "id": "reservas-por-horas",
     "q": "¿Cómo funcionan las reservas por horas?",
     "a": "Quien lleva el espacio pone su horario, y cada máquina puede tener el suyo. Los miembros eligen un día y una hora dentro de él, desde la reserva más corta hasta la más larga que permitas. Si el hueco está libre, se confirma al momento, y puede aparecer en el Google Calendar de quien dinamiza."

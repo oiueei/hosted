@@ -19,12 +19,12 @@ const LOCALES = { en, es, ca };
 
 /** Where each of the ten cards leads, in the order of the page. */
 const TARGETS = [
+  '/library/1u1uC1',
+  '/library/l1l1C1',
+  '/library/N3t0C1',
   '/stall/La1aC1',
   '/stall/l0l0C1',
   '/stall/L3L3C1',
-  '/library/l1l1C1',
-  '/library/1u1uC1',
-  '/library/N3t0C1',
   '/shed/1u1uRe',
   '/studio/La1aOb',
   '/pool/l0l0Po',
@@ -55,9 +55,9 @@ const visit = async (path) => {
 const cards = () => [...document.querySelectorAll('.demos-card')];
 
 const LANDINGS = {
-  en: ['/give-away-or-sell', '/library-of-things', '/book-order-share-swap'],
-  es: ['/es/regalar-o-vender', '/es/biblioteca-de-cosas', '/es/reservar-encargar-compartir'],
-  ca: ['/ca/regalar-o-vendre', '/ca/biblioteca-de-coses', '/ca/reservar-encarregar-compartir'],
+  en: ['/library-of-things', '/give-away-or-sell', '/book-order-share-swap'],
+  es: ['/es/biblioteca-de-cosas', '/es/regalar-o-vender', '/es/reservar-encargar-compartir'],
+  ca: ['/ca/biblioteca-de-coses', '/ca/regalar-o-vendre', '/ca/reservar-encarregar-compartir'],
 };
 
 describe.each([
@@ -78,7 +78,7 @@ describe.each([
     const headings = screen.getAllByRole('heading', { level: 2 });
     const links = headings.map((h) => within(h).getByRole('link'));
     links.forEach((link, i) =>
-      expect(link).toHaveAccessibleName([copy.blocks.give, copy.blocks.lend, copy.blocks.other][i])
+      expect(link).toHaveAccessibleName([copy.blocks.lend, copy.blocks.give, copy.blocks.other][i])
     );
     expect(links.map((link) => link.getAttribute('href'))).toEqual(LANDINGS[lang]);
 

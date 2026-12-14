@@ -28,15 +28,24 @@ export function LandingTop({ front, prefix }) {
   );
 }
 
-/** Three questions with the first one open, and where the rest are. */
-export function LandingQuestions({ front, questions, lang, prefix }) {
+/**
+ * The questions that close a page, with the first one open, and where the rest are. A page
+ * that does not ask three of them names its own `heading`.
+ */
+export function LandingQuestions({
+  front,
+  heading = front.questionsHeading,
+  questions,
+  lang,
+  prefix,
+}) {
   const { t } = useTranslation();
   const contact = externalFormUrl('contact', lang);
   const { more } = front;
 
   return (
     <section>
-      <h2>{front.questionsHeading}</h2>
+      <h2>{heading}</h2>
       {/* Native details: the answers are always in the page, so Ctrl+F finds
           them, and the browser keeps what is open. */}
       <div className="landing-faq">

@@ -182,8 +182,10 @@
           "A welcome PDF that people accept when they ask. If you also ask for name, address, phone and ID, they are stored encrypted and deleted after the return.",
           "An instructions PDF on every item, sent as soon as the loan is confirmed.",
           "A community library, where every member lends their own things, and a ‘Donate things’ page so the neighbourhood can give to it.",
-          "A lending network: several organisations lend from one shelf, each with its own pick-up point, hours and page."
+          "A lending network: several organisations lend from one shelf, each with its own pick-up point, hours and page.",
+          "A CSV summary of things, members and loans over the last 90 days, to show what you do."
         ],
+        "questionsHeading": "Frequently asked questions",
         "questions": [
           {
             "id": "biblioteca-de-cosas",
@@ -199,6 +201,11 @@
             "id": "varias-entidades",
             "q": "Can several organisations share one library?",
             "a": "Yes, as a lending network: each organisation lends its own things from one shared catalogue, with its own pick-up point, opening hours and page. Borrowers see everything in one place and know where to collect each thing."
+          },
+          {
+            "id": "montar",
+            "q": "How do I set up a library of things?",
+            "a": "Gather things (you can switch on the \"Donate things\" page so people can bring you theirs), decide how long they are lent for, which days they are picked up and whether you ask for a deposit, invite people with a link or a QR code, and lend: each loan is noted down until the thing comes back."
           }
         ]
       },
@@ -216,8 +223,10 @@
           "Un PDF de bienvenida que se acepta al pedir. Si además pides nombre, dirección, teléfono y documento, se guardan cifrados y se borran tras la devolución.",
           "Un PDF de instrucciones en cada cosa, que se envía en cuanto se confirma el préstamo.",
           "Una biblioteca comunitaria, donde cada miembro presta sus cosas, y una página «Donar cosas» para que el barrio le done.",
-          "Una red de préstamo: varias entidades prestan desde un mismo estante, cada una con su punto de recogida, su horario y su página."
+          "Una red de préstamo: varias entidades prestan desde un mismo estante, cada una con su punto de recogida, su horario y su página.",
+          "Un resumen en CSV de cosas, miembros y préstamos de los últimos 90 días, para contar lo que hacéis."
         ],
+        "questionsHeading": "Preguntas frecuentes",
         "questions": [
           {
             "id": "biblioteca-de-cosas",
@@ -233,6 +242,11 @@
             "id": "varias-entidades",
             "q": "¿Pueden varias entidades compartir una biblioteca?",
             "a": "Sí, como red de préstamo: cada entidad presta sus cosas desde un mismo catálogo, con su punto de recogida, su horario y su página. Quien pide prestado lo ve todo en un solo sitio y sabe dónde recoger cada cosa."
+          },
+          {
+            "id": "montar",
+            "q": "¿Cómo monto una biblioteca de cosas?",
+            "a": "Junta cosas (puedes activar la página «Donar cosas» para que te las hagan llegar), decide cuánto tiempo se prestan, qué días se recogen y si pides fianza, invita a la gente con un enlace o un código QR, y presta: cada préstamo queda apuntado hasta que la cosa vuelve."
           }
         ]
       },
@@ -250,8 +264,10 @@
           "Un PDF de benvinguda que s'accepta en demanar. Si a més demanes nom, adreça, telèfon i document, es desen xifrats i s'esborren després de la devolució.",
           "Un PDF d'instruccions a cada cosa, que s'envia tan bon punt es confirma el préstec.",
           "Una biblioteca comunitària, on cada membre presta les seves coses, i una pàgina «Donar coses» perquè el barri li faci donacions.",
-          "Una xarxa de préstec: diverses entitats presten des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina."
+          "Una xarxa de préstec: diverses entitats presten des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina.",
+          "Un resum en CSV de coses, membres i préstecs dels últims 90 dies, per explicar el que feu."
         ],
+        "questionsHeading": "Preguntes freqüents",
         "questions": [
           {
             "id": "biblioteca-de-cosas",
@@ -267,6 +283,11 @@
             "id": "varias-entidades",
             "q": "Poden diverses entitats compartir una biblioteca?",
             "a": "Sí, com a xarxa de préstec: cada entitat presta les seves coses des d'un mateix catàleg, amb el seu punt de recollida, horari i pàgina. Qui demana en préstec ho veu tot en un sol lloc i sap on recollir cada cosa."
+          },
+          {
+            "id": "montar",
+            "q": "Com munto una biblioteca de coses?",
+            "a": "Aplega coses (pots activar la pàgina «Donar coses» perquè te les facin arribar), decideix quant de temps es presten, quins dies es recullen i si demanes fiança, convida la gent amb un enllaç o un codi QR, i presta: cada préstec queda anotat fins que la cosa torna."
           }
         ]
       }
@@ -293,6 +314,7 @@
           "A page for your organisation and a profile for each person. Run it as a team, or let every member add things.",
           "Export your stats and all your data whenever you like."
         ],
+        "questionsHeading": "Frequently asked questions",
         "questions": [
           {
             "id": "reservas-por-horas",
@@ -327,6 +349,7 @@
           "Una página para tu entidad y un perfil para cada persona. Llevadlo en equipo, o dejad que cada miembro añada cosas.",
           "Exporta tus estadísticas y todos tus datos cuando quieras."
         ],
+        "questionsHeading": "Preguntas frecuentes",
         "questions": [
           {
             "id": "reservas-por-horas",
@@ -361,6 +384,7 @@
           "Una pàgina per a la teva entitat i un perfil per a cada persona. Porteu-ho en equip, o deixeu que cada membre hi afegeixi coses.",
           "Exporta les teves estadístiques i totes les teves dades quan vulguis."
         ],
+        "questionsHeading": "Preguntes freqüents",
         "questions": [
           {
             "id": "reservas-por-horas",

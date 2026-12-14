@@ -67,7 +67,13 @@ export default function KindLandingPage() {
           </ul>
         </section>
 
-        <LandingQuestions front={front[lang]} questions={questions} lang={lang} prefix={prefix} />
+        <LandingQuestions
+          front={front[lang]}
+          heading={copy.questionsHeading}
+          questions={questions}
+          lang={lang}
+          prefix={prefix}
+        />
       </div>
     </div>
   );

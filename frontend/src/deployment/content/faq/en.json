@@ -65,6 +65,11 @@
     "a": "Yes, as a lending network: each organisation lends its own things from one shared catalogue, with its own pick-up point, opening hours and page. Borrowers see everything in one place and know where to collect each thing."
   },
   {
+    "id": "montar",
+    "q": "How do I set up a library of things?",
+    "a": "Gather things (you can switch on the \"Donate things\" page so people can bring you theirs), decide how long they are lent for, which days they are picked up and whether you ask for a deposit, invite people with a link or a QR code, and lend: each loan is noted down until the thing comes back."
+  },
+  {
     "id": "reservas-por-horas",
     "q": "How do bookings by the hour work?",
     "a": "Whoever runs the space sets its opening hours, and each machine can have its own. Members pick a day and a time within them, from the shortest to the longest booking you allow. If the slot's free, it's confirmed straight away, and it can show up in the organisers' Google Calendar."

@@ -203,6 +203,16 @@ describe('the rotating line of the title', () => {
 });
 
 describe('what the page says', () => {
+  test.each([
+    ['es', 'una biblioteca de cosas para prestar o alquilar,'],
+    ['ca', 'una biblioteca de coses per prestar o llogar,'],
+    ['en', 'a library of things to lend or rent out,'],
+  ])('the library of things comes first in %s', (lang, phrase) => {
+    // The first phrase is the whole title for whoever cannot see it turn.
+    expect(content[lang].phrases[0]).toBe(phrase);
+    expect(content[lang].ways.map((way) => way.kind).slice(0, 2)).toEqual(['LIBRARY', 'STALL']);
+  });
+
   test('six ways, three questions with the first open, and who to write to', async () => {
     visit('/about');
     await title();
@@ -235,19 +245,19 @@ describe('what the page says', () => {
 
   // The addresses are written out, as in the test of those pages.
   test.each([
-    ['/about', 'en', '/give-away-or-sell', '/library-of-things', '/book-order-share-swap'],
+    ['/about', 'en', '/library-of-things', '/give-away-or-sell', '/book-order-share-swap'],
     [
       '/es',
       'es',
-      '/es/regalar-o-vender',
       '/es/biblioteca-de-cosas',
+      '/es/regalar-o-vender',
       '/es/reservar-encargar-compartir',
     ],
     [
       '/ca',
       'ca',
-      '/ca/regalar-o-vendre',
       '/ca/biblioteca-de-coses',
+      '/ca/regalar-o-vendre',
       '/ca/reservar-encarregar-compartir',
     ],
   ])('%s leads to the page of each kind of group in %s', async (path, lang, ...targets) => {

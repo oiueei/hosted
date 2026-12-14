@@ -27,8 +27,8 @@ COPY = json.loads(hosted_pages.COPY_FILE.read_text(encoding="utf-8"))
 LANDINGS = json.loads(hosted_pages.LANDINGS_FILE.read_text(encoding="utf-8"))
 # The addresses are written out: they are the decision, and the search results hold them.
 KINDS = [
-    ("give", "/give-away-or-sell", "/es/regalar-o-vender", "/ca/regalar-o-vendre"),
     ("lend", "/library-of-things", "/es/biblioteca-de-cosas", "/ca/biblioteca-de-coses"),
+    ("give", "/give-away-or-sell", "/es/regalar-o-vender", "/ca/regalar-o-vendre"),
     (
         "other",
         "/book-order-share-swap",
@@ -36,6 +36,11 @@ KINDS = [
         "/ca/reservar-encarregar-compartir",
     ),
 ]
+QUESTION_TITLES = {
+    "en": "Frequently asked questions",
+    "es": "Preguntas frecuentes",
+    "ca": "Preguntes freqüents",
+}
 KIND_ADDRESSES = [
     (path, lang, kind)
     for kind, *paths in KINDS
@@ -223,8 +228,8 @@ class TestEachDemosAddress:
             assert f'<h2><a href="{landing}">{escape(label)}</a></h2>' in text
         cards = re.findall(r'<h3>(.*?)</h3><p>(.*?)</p><p><a href="([^"]+)">(.*?)</a></p>', text)
         targets = [
-            *("/stall/La1aC1", "/stall/l0l0C1", "/stall/L3L3C1", "/library/l1l1C1"),
-            *("/library/1u1uC1", "/library/N3t0C1", "/shed/1u1uRe", "/studio/La1aOb"),
+            *("/library/1u1uC1", "/library/l1l1C1", "/library/N3t0C1", "/stall/La1aC1"),
+            *("/stall/l0l0C1", "/stall/L3L3C1", "/shed/1u1uRe", "/studio/La1aOb"),
             *("/pool/l0l0Po", "/swap/l1l1Sw"),
         ]
         codes = [group["code"] for block in DEMOS["blocks"] for group in block["groups"]]
@@ -245,8 +250,8 @@ class TestEachDemosAddress:
         assert (data["@type"], data["inLanguage"]) == ("ItemList", lang)
         items = data["itemListElement"]
         assert [item["position"] for item in items] == list(range(1, 11))
-        assert items[0]["name"] == DEMOS[lang]["cards"]["La1aC1"]["title"]
-        assert items[0]["url"] == "https://your-domain.test/stall/La1aC1"
+        assert items[0]["name"] == DEMOS[lang]["cards"]["1u1uC1"]["title"]
+        assert items[0]["url"] == "https://your-domain.test/library/1u1uC1"
         assert all("url" in item for item in items)
         assert items[-1]["url"] == "https://your-domain.test/swap/l1l1Sw"
 
@@ -281,7 +286,9 @@ class TestEachKindAddress:
         for item in (*copy["cards"], *common["items"]):
             assert f"<li>{escape(item)}</li>" in text
         asked = {question["id"]: question for question in COPY[lang]["questions"]}
-        assert len(copy["questions"]) == 3
+        assert len(copy["questions"]) == (4 if kind == "lend" else 3)
+        title = QUESTION_TITLES[lang] if kind != "give" else COPY[lang]["questionsHeading"]
+        assert f"<h2>{escape(title)}</h2>" in text
         for question in copy["questions"]:
             question = asked[question["front"]] if "front" in question else question
             assert f"<h3>{escape(question['q'])}</h3><p>{escape(question['a'])}" in text
@@ -366,21 +373,21 @@ def test_each_address_is_listed_under_what_the_service_does(built, path, title, 
         (
             "/",
             "Six ways to share: from a library of things to second-hand",
-            "Give away or sell second-hand",
+            "Lend or rent out",
         ),
         (
             "/es",
             "Seis maneras de compartir: de la biblioteca de cosas a la segunda mano",
-            "Regalar o vender de segunda mano",
+            "Prestar o alquilar",
         ),
         (
             "/ca",
             "Sis maneres de compartir: de la biblioteca de coses a la segona mà",
-            "Regalar o vendre de segona mà",
+            "Prestar o llogar",
         ),
     ],
 )
-def test_the_six_ways_lead_with_the_library_and_second_hand(built, path, heading, first_card):
+def test_the_six_ways_lead_with_the_library(built, path, heading, first_card):
     text = _root(_get(path))
 
     assert f"<h2>{escape(heading)}</h2><h3>{escape(first_card)}</h3>" in text

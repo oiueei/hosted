@@ -1,6 +1,26 @@
 {
   "blocks": [
     {
+      "id": "lend",
+      "groups": [
+        {
+          "code": "1u1uC1",
+          "kind": "LIBRARY",
+          "open": true
+        },
+        {
+          "code": "l1l1C1",
+          "kind": "LIBRARY",
+          "open": true
+        },
+        {
+          "code": "N3t0C1",
+          "kind": "LIBRARY",
+          "open": true
+        }
+      ]
+    },
+    {
       "id": "give",
       "groups": [
         {
@@ -16,26 +36,6 @@
         {
           "code": "L3L3C1",
           "kind": "STALL",
-          "open": true
-        }
-      ]
-    },
-    {
-      "id": "lend",
-      "groups": [
-        {
-          "code": "l1l1C1",
-          "kind": "LIBRARY",
-          "open": true
-        },
-        {
-          "code": "1u1uC1",
-          "kind": "LIBRARY",
-          "open": true
-        },
-        {
-          "code": "N3t0C1",
-          "kind": "LIBRARY",
           "open": true
         }
       ]

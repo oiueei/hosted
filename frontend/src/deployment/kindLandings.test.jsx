@@ -15,7 +15,7 @@ window.scrollTo = vi.fn();
 // The addresses are written out: they are the decision, and the search results hold them.
 const LANDINGS = [
   ['give', 6, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
-  ['lend', 9, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
+  ['lend', 10, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
   [
     'other',
     9,
@@ -24,6 +24,24 @@ const LANDINGS = [
     '/ca/reservar-encarregar-compartir',
   ],
 ];
+
+// How many questions each page asks, and the title over them: a page that does not ask three
+// names its own.
+const QUESTIONS = {
+  give: { count: 3 },
+  lend: {
+    count: 4,
+    en: 'Frequently asked questions',
+    es: 'Preguntas frecuentes',
+    ca: 'Preguntes freqüents',
+  },
+  other: {
+    count: 3,
+    en: 'Frequently asked questions',
+    es: 'Preguntas frecuentes',
+    ca: 'Preguntes freqüents',
+  },
+};
 
 const ADDRESSES = LANDINGS.flatMap(([id, cards, en, es, ca]) => [
   [en, 'en', id, cards],
@@ -75,7 +93,15 @@ describe('the landing of each kind of group', () => {
       expect(common).toHaveLength(17);
 
       const questions = [...page.querySelectorAll('details')];
-      expect(questions.map((d) => d.open)).toEqual([true, false, false]);
+      expect(questions.map((d) => d.open)).toEqual(
+        Array.from({ length: QUESTIONS[id].count }, (_, i) => i === 0)
+      );
+      expect(
+        screen.getByRole('heading', {
+          level: 2,
+          name: QUESTIONS[id][lang] ?? front[lang].questionsHeading,
+        })
+      ).toBeInTheDocument();
       for (const question of questions)
         expect(question.querySelector('p').textContent).not.toBe('');
       expect(within(page).getByRole('link', { name: front[lang].more.faq })).toHaveAttribute(

@@ -65,6 +65,11 @@
     "a": "Sí, com a xarxa de préstec: cada entitat presta les seves coses des d'un mateix catàleg, amb el seu punt de recollida, horari i pàgina. Qui demana en préstec ho veu tot en un sol lloc i sap on recollir cada cosa."
   },
   {
+    "id": "montar",
+    "q": "Com munto una biblioteca de coses?",
+    "a": "Aplega coses (pots activar la pàgina «Donar coses» perquè te les facin arribar), decideix quant de temps es presten, quins dies es recullen i si demanes fiança, convida la gent amb un enllaç o un codi QR, i presta: cada préstec queda anotat fins que la cosa torna."
+  },
+  {
     "id": "reservas-por-horas",
     "q": "Com funcionen les reserves per hores?",
     "a": "Qui porta l'espai posa el seu horari, i cada màquina pot tenir el seu. Els membres trien un dia i una hora dins d'aquest horari, des de la reserva més curta fins a la més llarga que permetis. Si el forat és lliure, es confirma al moment, i pot aparèixer al Google Calendar de qui dinamitza."

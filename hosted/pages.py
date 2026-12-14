@@ -61,9 +61,10 @@ def _doors(front, demos_path, lang):
     return f"<p>{links}</p>"
 
 
-def _questions(front, questions, lang):
-    """The questions that close a marketing page, and the way to the rest of them."""
-    parts = [f"<h2>{escape(front['questionsHeading'])}</h2>"]
+def _questions(front, questions, lang, heading=None):
+    """The questions that close a marketing page, and the way to the rest of them. A page that
+    does not ask three of them names its own ``heading``."""
+    parts = [f"<h2>{escape(heading or front['questionsHeading'])}</h2>"]
     for question in questions:
         answer = escape(question["a"])
         if link := question.get("link"):
@@ -74,7 +75,7 @@ def _questions(front, questions, lang):
 
 
 def _details(copy, landings, lang):
-    """The three cards that lead to the page of each kind of group, in this language."""
+    """The cards that lead to the pages of the kinds of group, in this language."""
     cards = "".join(
         f"{_paragraph(detail['text'])}"
         f"<p>{_link(landings['pages'][detail['id']]['paths'][lang], detail['button'])}</p>"
@@ -132,7 +133,7 @@ def _kind_body(copy, common, front, demos_path, lang):
             _list(copy["cards"]),
             f"<h2>{escape(common['heading'])}</h2>",
             _list(common["items"]),
-            _questions(front, questions, lang),
+            _questions(front, questions, lang, copy.get("questionsHeading")),
             "</main>",
         ]
     )

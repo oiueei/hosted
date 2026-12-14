@@ -508,11 +508,12 @@ describe('the questions a search would bring somebody with', () => {
 
   test.each(LANGUAGES)('%s: the ten come after "que-es", then the other five', (lang, entries) => {
     const ids = Object.keys(NEW);
-    expect(entries.slice(0, 17).map((entry) => entry.id)).toEqual([
+    expect(entries.slice(0, 18).map((entry) => entry.id)).toEqual([
       'que-es',
       ...ids,
       'vender-o-regalar',
       'varias-entidades',
+      'montar',
       'reservas-por-horas',
       'red-social',
       'compras',
@@ -535,6 +536,7 @@ describe('the questions a search would bring somebody with', () => {
       'biblioteca-de-cosas',
       'prestar-vecinos',
       'varias-entidades',
+      'montar',
       'reservas-por-horas',
       'compartir-coche',
       'trueque',
@@ -608,7 +610,7 @@ describe('the help page holds every question the marketing pages ask', () => {
       ...Object.values(landings.pages).flatMap((page) => page[lang].questions),
     ].filter((question) => !question.front);
 
-    expect(asked).toHaveLength(11);
+    expect(asked).toHaveLength(12);
     for (const { id, q, a } of asked) {
       const entry = entries.find((candidate) => candidate.id === id);
       expect(entry?.q, id).toBe(q);
