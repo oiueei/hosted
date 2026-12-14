@@ -41,6 +41,9 @@ describe('this deployment declares its own pages', () => {
       '/es',
       '/ca',
       '/about',
+      '/give-away-or-sell',
+      '/es/regalar-o-vender',
+      '/ca/regalar-o-vendre',
     ]);
     // The three values that make LoginPage, SiteFooter, CollectionPage and
     // VerifyPage behave as a hosted service rather than as an invite-only

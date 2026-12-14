@@ -22,6 +22,7 @@ const DemosPage = lazy(() => import('./pages/DemosPage'));
 const WelcomeRedirect = lazy(() => import('./pages/WelcomeRedirect'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
+const KindLandingPage = lazy(() => import('./pages/KindLandingPage'));
 
 export const deploymentRoutes = [
   // The open door: enter an email, get a magic link, land in the demo
@@ -43,6 +44,11 @@ export const deploymentRoutes = [
   { path: '/ca', Component: LandingPage },
   // The same page for someone with a session too, to whom `/` is their own home.
   { path: '/about', Component: LandingPage },
+  // The page of each kind of group, in one address per language: what a search for it
+  // lands on. Their words are in `content/landings.json`, which the server reads too.
+  { path: '/give-away-or-sell', Component: KindLandingPage },
+  { path: '/es/regalar-o-vender', Component: KindLandingPage },
+  { path: '/ca/regalar-o-vendre', Component: KindLandingPage },
 ];
 
 // The front page: what somebody with no session finds at `/` (with one, it is the app's

@@ -1,0 +1,135 @@
+import { render, screen, waitFor, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import i18n from 'i18next';
+import { vi, describe, test, expect, beforeEach } from 'vitest';
+
+import './testI18n';
+import App from '../App';
+import front from './content/landing.json';
+import content from './content/landings.json';
+import { deploymentRoutes } from './index';
+
+expect.extend(toHaveNoViolations);
+window.scrollTo = vi.fn();
+
+// The addresses are written out: they are the decision, and the search results hold them.
+const LANDINGS = [
+  ['give', 6, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
+];
+
+const ADDRESSES = LANDINGS.flatMap(([id, cards, en, es, ca]) => [
+  [en, 'en', id, cards],
+  [es, 'es', id, cards],
+  [ca, 'ca', id, cards],
+]);
+
+beforeEach(async () => {
+  localStorage.clear();
+  await i18n.changeLanguage('en');
+  globalThis.fetch = vi.fn(() =>
+    Promise.resolve({ ok: false, status: 401, json: () => Promise.resolve({}) })
+  );
+});
+
+const visit = async (path) => {
+  window.history.pushState({}, '', path);
+  render(<App />);
+  await screen.findByRole('heading', { level: 1 });
+  return document.querySelector('.landing');
+};
+
+describe('the landing of each kind of group', () => {
+  test('every address in the content has its route, and no other landing is written', () => {
+    const written = Object.values(content.pages).flatMap((page) => Object.values(page.paths));
+    expect(written).toEqual(ADDRESSES.map(([path]) => path));
+    const routes = deploymentRoutes.map((route) => route.path);
+    for (const path of written) expect(routes).toContain(path);
+  });
+
+  test.each(ADDRESSES)(
+    '%s is in %s, with its title, cards and questions',
+    async (path, lang, id, cards) => {
+      const page = await visit(path);
+      const copy = content.pages[id][lang];
+
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(copy.h1);
+      await waitFor(() => expect(document.title).toBe(copy.title));
+      await waitFor(() => expect(i18n.language).toBe(lang));
+      expect(page).toHaveAttribute('lang', lang);
+      expect(screen.getByText(front[lang].beta)).toBeInTheDocument();
+
+      const tiles = page.querySelectorAll('.kind-cards li');
+      expect([...tiles].map((tile) => tile.textContent)).toEqual(copy.cards);
+      expect(tiles).toHaveLength(cards);
+
+      const common = page.querySelectorAll('.kind-common li');
+      expect([...common].map((item) => item.textContent)).toEqual(content.common[lang].items);
+      expect(common).toHaveLength(17);
+
+      const questions = [...page.querySelectorAll('details')];
+      expect(questions.map((d) => d.open)).toEqual([true, false, false]);
+      for (const question of questions)
+        expect(question.querySelector('p').textContent).not.toBe('');
+      expect(within(page).getByRole('link', { name: front[lang].more.faq })).toHaveAttribute(
+        'href',
+        '/faq'
+      );
+    }
+  );
+
+  test.each(ADDRESSES)('%s opens the three doors in %s', async (path, lang) => {
+    await visit(path);
+    const { buttons } = front[lang];
+
+    for (const [name, href] of [
+      [buttons.login, '/login'],
+      [buttons.examples, lang === 'en' ? '/demos' : `/${lang}/demos`],
+      [buttons.try, '/popin'],
+    ]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
+  });
+
+  // As on the front page at `/`: the address with no language in it follows the reader's.
+  test('the English address follows the language already in use', async () => {
+    await i18n.changeLanguage('ca');
+    const page = await visit('/give-away-or-sell');
+
+    expect(page).toHaveAttribute('lang', 'ca');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(content.pages.give.ca.h1);
+  });
+
+  test('what it costs is said with the words of the front page', async () => {
+    const page = await visit('/es/regalar-o-vender');
+    const [first] = page.querySelectorAll('details');
+
+    expect(first.querySelector('h3').textContent).toBe(front.es.questions[0].q);
+    expect(first).toHaveTextContent(front.es.questions[0].a);
+    expect(within(first).getByRole('link', { name: /Leer las condiciones/ })).toHaveAttribute(
+      'href',
+      '/legal'
+    );
+  });
+
+  test.each(LANDINGS)('%s has no accessibility violation that axe can see', async (...row) => {
+    await visit(row[2]);
+    expect(await axe(document.body)).toHaveNoViolations();
+  });
+
+  test('says the same things in the three languages', () => {
+    const shape = (value) => {
+      if (Array.isArray(value)) return value.map(shape);
+      if (value && typeof value === 'object')
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, shape(v)]));
+      expect(value.trim()).not.toBe('');
+      return 'text';
+    };
+
+    expect(shape(content.common.es)).toEqual(shape(content.common.en));
+    expect(shape(content.common.ca)).toEqual(shape(content.common.en));
+    for (const page of Object.values(content.pages)) {
+      expect(shape(page.es)).toEqual(shape(page.en));
+      expect(shape(page.ca)).toEqual(shape(page.en));
+    }
+  });
+});

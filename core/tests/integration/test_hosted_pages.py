@@ -24,6 +24,14 @@ ADDRESSES = [("/", "en"), ("/es", "es"), ("/ca", "ca")]
 DEMOS_ADDRESSES = [("/demos", "en"), ("/es/demos", "es"), ("/ca/demos", "ca")]
 DEMOS = json.loads(hosted_pages.DEMOS_FILE.read_text(encoding="utf-8"))
 COPY = json.loads(hosted_pages.COPY_FILE.read_text(encoding="utf-8"))
+LANDINGS = json.loads(hosted_pages.LANDINGS_FILE.read_text(encoding="utf-8"))
+# The addresses are written out: they are the decision, and the search results hold them.
+KINDS = [("give", "/give-away-or-sell", "/es/regalar-o-vender", "/ca/regalar-o-vendre")]
+KIND_ADDRESSES = [
+    (path, lang, kind)
+    for kind, *paths in KINDS
+    for lang, path in zip(("en", "es", "ca"), paths, strict=True)
+]
 
 
 @pytest.fixture
@@ -160,6 +168,53 @@ class TestEachDemosAddress:
         assert items[0]["url"] == "https://your-domain.test/stall/La1aC1"
         assert all("url" in item for item in items)
         assert items[-1]["url"] == "https://your-domain.test/swap/l1l1Sw"
+
+
+@pytest.mark.parametrize(("path", "lang", "kind"), KIND_ADDRESSES)
+class TestEachKindAddress:
+    def test_has_the_head_of_its_language(self, built, path, lang, kind):
+        body = _get(path)
+        copy = LANDINGS["pages"][kind][lang]
+
+        assert body.startswith(f'<!doctype html><html lang="{lang}"><head>')
+        assert f"<title>{escape(copy['title'])}</title>" in body
+        assert f'<meta name="description" content="{escape(copy["description"])}">' in body
+        assert f'<link rel="canonical" href="http://testserver{path}">' in body
+
+    def test_names_the_three_languages_and_the_default(self, built, path, lang, kind):
+        links = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', _get(path))
+        paths = LANDINGS["pages"][kind]["paths"]
+
+        assert links == [
+            (key, f"http://testserver{paths[target]}")
+            for key, target in (("en", "en"), ("es", "es"), ("ca", "ca"), ("x-default", "en"))
+        ]
+
+    def test_carries_the_text_of_the_page(self, built, path, lang, kind):
+        text = _root(_get(path))
+        copy = LANDINGS["pages"][kind][lang]
+        common = LANDINGS["common"][lang]
+
+        for level, heading in (("h1", copy["h1"]), ("h2", copy["h2"]), ("h2", common["heading"])):
+            assert f"<{level}>{escape(heading)}</{level}>" in text
+        for item in (*copy["cards"], *common["items"]):
+            assert f"<li>{escape(item)}</li>" in text
+        asked = {question["id"]: question for question in COPY[lang]["questions"]}
+        assert len(copy["questions"]) == 3
+        for question in copy["questions"]:
+            question = asked[question["front"]] if "front" in question else question
+            assert f"<h3>{escape(question['q'])}</h3><p>{escape(question['a'])}" in text
+        for href in ("/login", hosted_pages.DEMOS_PATHS[lang], "/popin", "/faq"):
+            assert f'<a href="{href}">' in text
+
+    def test_describes_a_page_and_offers_no_code(self, built, path, lang, kind):
+        script = re.search(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
+        data = json.loads(script.group(1))
+
+        assert (data["@type"], data["inLanguage"]) == ("WebPage", lang)
+        assert data["url"] == f"https://your-domain.test{path}"
+        for word in ("license", "isbasedon", "github", "eupl"):
+            assert word not in script.group(1).lower()
 
 
 # What a search engine lists each address under, written out: these words are the decision.

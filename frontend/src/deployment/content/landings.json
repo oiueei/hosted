@@ -1,0 +1,166 @@
+{
+  "common": {
+    "en": {
+      "heading": "And in every kind of group",
+      "items": [
+        "No passwords: you sign in with a link sent to your email.",
+        "Public or private, with a web address of its own (oiueei.com/c/your-name).",
+        "Invite people by email, link, WhatsApp or QR code, or lots of them at once from a CSV.",
+        "12 colour palettes (theeemes), 6 wave shapes (koros), and your own logo or header photo.",
+        "Bold, lists and links in your descriptions, for your conditions, recipes or instructions.",
+        "Point your group's Home button at your own website, if you have one.",
+        "The app speaks English, Spanish and Catalan, and every item can be written in all three: each person reads their own.",
+        "Run it together: several organisers, each with full control.",
+        "Questions and answers on every item, for everyone to read.",
+        "A reminder the day before, and requests nobody answers expire on their own.",
+        "Notices by email and in the app, plus regular summaries you can silence with one click.",
+        "Add your dates to your own calendar.",
+        "Show up on Google if you want to: it stays off until you switch it on.",
+        "No ads, no tracking, European servers, and contact details stored encrypted.",
+        "Download all your data in one click, and leave in one click too.",
+        "Install it on your phone like an app, no app store needed.",
+        "Built to be accessible, to WCAG 2.1 AA."
+      ]
+    },
+    "es": {
+      "heading": "Y en cualquier tipo de grupo",
+      "items": [
+        "Sin contraseñas: entras con un enlace que te llega al correo.",
+        "Público o privado, con una dirección web propia (oiueei.com/c/tu-nombre).",
+        "Invita por correo, enlace, WhatsApp o código QR, o a muchas personas a la vez desde un CSV.",
+        "12 paletas de colores (theeemes), 6 formas de ola (koros) y tu propio logo o imagen de cabecera.",
+        "Negritas, listas y enlaces en las descripciones, para tus condiciones, recetas o instrucciones.",
+        "Haz que el botón «Inicio» de tu grupo lleve a tu propia web, si la tienes.",
+        "La app habla inglés, castellano y catalán, y cada cosa se puede escribir en los tres: cada persona lee en su idioma.",
+        "Se lleva en equipo: varias personas pueden dinamizar el grupo, cada una con control total.",
+        "Preguntas y respuestas en cada cosa, a la vista de todo el mundo.",
+        "Un recordatorio el día antes, y las solicitudes que nadie responde caducan solas.",
+        "Avisos por correo y en la app, y resúmenes periódicos que puedes silenciar con un clic.",
+        "Añade tus fechas a tu propio calendario.",
+        "Aparece en Google si quieres: está desactivado hasta que lo actives.",
+        "Sin anuncios, sin rastreo, con servidores europeos y los datos de contacto guardados cifrados.",
+        "Descarga todos tus datos con un clic, y márchate también con un clic.",
+        "Instálala en el móvil como una app, sin tienda de aplicaciones.",
+        "Hecha para ser accesible, según las WCAG 2.1 AA."
+      ]
+    },
+    "ca": {
+      "heading": "I en qualsevol mena de grup",
+      "items": [
+        "Sense contrasenyes: entres amb un enllaç que t'arriba al correu.",
+        "Públic o privat, amb una adreça web pròpia (oiueei.com/c/el-teu-nom).",
+        "Convida per correu, enllaç, WhatsApp o codi QR, o moltes persones alhora des d'un CSV.",
+        "12 paletes de colors (theeemes), 6 formes d'ona (koros) i el teu propi logo o imatge de capçalera.",
+        "Negretes, llistes i enllaços a les descripcions, per a les teves condicions, receptes o instruccions.",
+        "Fes que el botó «Inici» del teu grup porti a la teva web, si en tens.",
+        "L'app parla anglès, castellà i català, i cada cosa es pot escriure en tots tres: cadascú llegeix en el seu idioma.",
+        "Es porta en equip: diverses persones poden dinamitzar el grup, cadascuna amb control total.",
+        "Preguntes i respostes a cada cosa, a la vista de tothom.",
+        "Un recordatori el dia abans, i les sol·licituds que ningú no respon caduquen soles.",
+        "Avisos per correu i a l'app, i resums periòdics que pots silenciar amb un clic.",
+        "Afegeix les teves dates al teu calendari.",
+        "Surt a Google si vols: està desactivat fins que ho activis.",
+        "Sense anuncis, sense rastreig, amb servidors europeus i les dades de contacte desades xifrades.",
+        "Descarrega totes les teves dades amb un clic, i marxa també amb un clic.",
+        "Instal·la-la al mòbil com una app, sense botiga d'aplicacions.",
+        "Feta per ser accessible, segons les WCAG 2.1 AA."
+      ]
+    }
+  },
+  "pages": {
+    "give": {
+      "paths": {
+        "en": "/give-away-or-sell",
+        "es": "/es/regalar-o-vender",
+        "ca": "/ca/regalar-o-vendre"
+      },
+      "en": {
+        "title": "Give away or sell second-hand things to friends · OIUEEI",
+        "description": "A second-hand stall for the people you know: give away or sell what you no longer use, free or for a price. No strangers, no posting, no fees.",
+        "h1": "Give away or sell your second-hand things to people you know.",
+        "h2": "Give what you no longer use a second life",
+        "cards": [
+          "Free or for a price, item by item.",
+          "Only among people who know each other: no strangers, no posting, no fees.",
+          "One tap to ask. You say yes or no, and if you don't reply, the request expires on its own.",
+          "A community stall, where every member adds their own things.",
+          "Photos, tags, condition and where to collect it. Got loads? Add them all at once from a CSV or a ZIP of photos.",
+          "Rather keep money out of it? Try a swap."
+        ],
+        "questions": [
+          {
+            "front": "precio"
+          },
+          {
+            "id": "diferencia",
+            "q": "How is it different from a second-hand app?",
+            "a": "It isn't an open marketplace: every group is made of people who know each other, and a real person decides who gets in. No ads, no fees, no strangers: you look at what your own people have first."
+          },
+          {
+            "id": "vender-o-regalar",
+            "q": "Can I sell things, or only give them away?",
+            "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut."
+          }
+        ]
+      },
+      "es": {
+        "title": "Regala o vende cosas de segunda mano entre amigos · OIUEEI",
+        "description": "Un rastrillo de segunda mano para tu gente: regala o vende lo que ya no usas, gratis o con precio. Sin desconocidos, sin envíos y sin comisiones.",
+        "h1": "Regala o vende tus cosas de segunda mano a gente que conoces.",
+        "h2": "Dale una segunda vida a lo que ya no usas",
+        "cards": [
+          "Gratis o con precio, cosa a cosa.",
+          "Solo entre gente que se conoce: sin desconocidos, sin envíos y sin comisiones.",
+          "Un toque para pedir. Tú dices sí o no y, si no respondes, la solicitud caduca sola.",
+          "Un rastrillo comunitario, donde cada miembro sube sus cosas.",
+          "Fotos, etiquetas, estado y dónde recogerlo. ¿Tienes un montón? Súbelo todo de golpe con un CSV o un ZIP de fotos.",
+          "¿Prefieres que no haya dinero de por medio? Prueba un trueque."
+        ],
+        "questions": [
+          {
+            "front": "precio"
+          },
+          {
+            "id": "diferencia",
+            "q": "¿En qué se diferencia de una app de segunda mano?",
+            "a": "En que no es un mercado abierto: cada grupo es de gente que se conoce, y quién entra lo decide una persona. No hay anuncios, ni comisiones, ni desconocidos: primero miras qué tiene tu gente."
+          },
+          {
+            "id": "vender-o-regalar",
+            "q": "¿Puedo vender cosas o solo regalarlas?",
+            "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada."
+          }
+        ]
+      },
+      "ca": {
+        "title": "Regala o ven coses de segona mà entre amics · OIUEEI",
+        "description": "Una paradeta de segona mà per a la teva gent: regala o ven el que ja no fas servir, gratis o amb preu. Sense desconeguts, sense enviaments ni comissions.",
+        "h1": "Regala o ven les teves coses de segona mà a gent que coneixes.",
+        "h2": "Dona una segona vida al que ja no fas servir",
+        "cards": [
+          "Gratis o amb preu, cosa per cosa.",
+          "Només entre gent que es coneix: sense desconeguts, sense enviaments ni comissions.",
+          "Un toc per demanar. Tu dius que sí o que no i, si no respons, la sol·licitud caduca sola.",
+          "Una paradeta comunitària, on cada membre puja les seves coses.",
+          "Fotos, etiquetes, estat i on recollir-ho. En tens un munt? Puja-ho tot de cop amb un CSV o un ZIP de fotos.",
+          "Prefereixes que no hi hagi diners pel mig? Prova un bescanvi."
+        ],
+        "questions": [
+          {
+            "front": "precio"
+          },
+          {
+            "id": "diferencia",
+            "q": "En què es diferencia d'una app de segona mà?",
+            "a": "En que no és un mercat obert: cada grup és de gent que es coneix, i qui hi entra ho decideix una persona. No hi ha anuncis, ni comissions, ni desconeguts: primer mires què té la teva gent."
+          },
+          {
+            "id": "vender-o-regalar",
+            "q": "Puc vendre coses o només regalar-les?",
+            "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res."
+          }
+        ]
+      }
+    }
+  }
+}

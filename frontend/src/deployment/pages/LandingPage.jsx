@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button, IconPlaybackPause, IconPlaybackPlay, Koros } from 'hds-react';
-import { Link } from 'react-router';
-import { useTranslation } from 'react-i18next';
-import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
-import { externalFormUrl } from '../../utils/externalForms';
 import content from '../content/landing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
 import screensCa from '../assets/landing-screens-ca.webp';
@@ -13,6 +9,7 @@ import screensEn from '../assets/landing-screens-en.webp';
 import screensEn2x from '../assets/landing-screens-en@2x.webp';
 import screensEs from '../assets/landing-screens-es.webp';
 import screensEs2x from '../assets/landing-screens-es@2x.webp';
+import { LandingQuestions, LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
 import './landing.css';
 
@@ -91,10 +88,8 @@ function RotatingTitle({ copy }) {
  * page adds no style to the app.
  */
 export default function LandingPage() {
-  const { t } = useTranslation();
   const { lang, prefix } = usePageLang();
   const copy = content[lang];
-  const contact = externalFormUrl('contact', lang);
 
   useDocumentTitle(copy.title);
 
@@ -103,20 +98,7 @@ export default function LandingPage() {
       <p className="landing-beta">{copy.beta}</p>
 
       <div className="landing-hero">
-        <div className="landing-col landing-top">
-          <span className="landing-logo" role="img" aria-label="OIUEEI" />
-          <div className="landing-top-buttons">
-            <ButtonLink to="/login" className="landing-btn landing-btn--secondary">
-              {copy.buttons.login}
-            </ButtonLink>
-            <ButtonLink to={`${prefix}/demos`} className="landing-btn landing-btn--secondary">
-              {copy.buttons.examples}
-            </ButtonLink>
-            <ButtonLink to="/popin" className="landing-btn landing-btn--primary">
-              {copy.buttons.try}
-            </ButtonLink>
-          </div>
-        </div>
+        <LandingTop front={copy} prefix={prefix} />
         <RotatingTitle copy={copy} />
         <div className="landing-col">
           <img
@@ -154,47 +136,7 @@ export default function LandingPage() {
           <p className="landing-prose">{copy.how}</p>
         </section>
 
-        <section>
-          <h2>{copy.questionsHeading}</h2>
-          {/* Native details: the answers are always in the page, so Ctrl+F finds
-              them, and the browser keeps what is open. */}
-          <div className="landing-faq">
-            {copy.questions.map((question, i) => (
-              <details key={question.id} open={i === 0}>
-                <summary>
-                  <h3>{question.q}</h3>
-                </summary>
-                <p>
-                  {question.a}
-                  {question.link && (
-                    <>
-                      {' '}
-                      <Link to={question.link.to}>{question.link.label} →</Link>
-                    </>
-                  )}
-                </p>
-              </details>
-            ))}
-          </div>
-          <p className="landing-prose">
-            {copy.more.before}
-            <Link to="/faq">{copy.more.faq}</Link>
-            {copy.more.between}
-            {contact ? (
-              <a
-                href={contact}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${copy.more.write}. ${t('common.opensInNewTab')}`}
-              >
-                {copy.more.write}
-              </a>
-            ) : (
-              <Link to="/contact">{copy.more.write}</Link>
-            )}
-            {copy.more.after}
-          </p>
-        </section>
+        <LandingQuestions front={copy} questions={copy.questions} lang={lang} />
 
         <section className="landing-founder">
           <div className="landing-founder-text">

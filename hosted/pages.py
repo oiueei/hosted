@@ -1,7 +1,8 @@
 """What a reader that runs no JavaScript gets from this deployment's own pages.
 
 ``DEPLOYMENT_PAGES`` points here (``config/settings/production.py``): the front page at ``/``,
-``/es`` and ``/ca``, and the example groups at ``/demos``, ``/es/demos`` and ``/ca/demos``, each
+``/es`` and ``/ca``, the example groups at ``/demos``, ``/es/demos`` and ``/ca/demos``, and the
+landing of each kind of group, in one address per language, each
 with its own title, description, language, links to the other two, text and structured data
 (see ``core.services.link_preview``). The words are the SPA's own, read from the files those
 pages are painted from, so the two cannot come to say different things.
@@ -19,6 +20,7 @@ from core.services.link_preview import SITE_NAME
 CONTENT = Path(__file__).resolve().parents[1] / "frontend/src/deployment/content"
 COPY_FILE = CONTENT / "landing.json"
 DEMOS_FILE = CONTENT / "demos.json"
+LANDINGS_FILE = CONTENT / "landings.json"
 
 # The address of each language; the English one is also what a reader of any other is given.
 PATHS = {"en": "/", "es": "/es", "ca": "/ca"}
@@ -38,42 +40,76 @@ def _link(path, text):
     return f'<a href="{escape(path)}">{escape(text)}</a>'
 
 
-def _body(copy, demos_path):
-    """The front page's text, in the order the SPA paints it."""
-    title = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
-    doors = " · ".join(
-        _link(path, copy["buttons"][key])
+def _doors(front, demos_path):
+    """The three buttons at the top of a marketing page, as links."""
+    links = " · ".join(
+        _link(path, front["buttons"][key])
         for key, path in (("login", "/login"), ("examples", demos_path), ("try", "/popin"))
     )
-    ways = "".join(
-        f"<h3>{escape(way['title'])}</h3>{_paragraph(way['text'])}" for way in copy["ways"]
-    )
-    questions = ""
-    for question in copy["questions"]:
+    return f"<p>{links}</p>"
+
+
+def _questions(front, questions):
+    """The questions that close a marketing page, and the way to the rest of them."""
+    parts = [f"<h2>{escape(front['questionsHeading'])}</h2>"]
+    for question in questions:
         answer = escape(question["a"])
         if link := question.get("link"):
             answer += f" {_link(link['to'], link['label'])}"
-        questions += f"<h3>{escape(question['q'])}</h3><p>{answer}</p>"
+        parts.append(f"<h3>{escape(question['q'])}</h3><p>{answer}</p>")
+    parts.append(f"<p>{_link('/faq', front['more']['faq'])}</p>")
+    return "".join(parts)
+
+
+def _body(copy, demos_path):
+    """The front page's text, in the order the SPA paints it."""
+    title = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
+    ways = "".join(
+        f"<h3>{escape(way['title'])}</h3>{_paragraph(way['text'])}" for way in copy["ways"]
+    )
     founder = copy["founder"]
     return "".join(
         [
             "<main>",
             _paragraph(copy["beta"]),
             f"<h1>{escape(title)}</h1>",
-            f"<p>{doors}</p>",
+            _doors(copy, demos_path),
             f"<h2>{escape(copy['waysHeading'])}</h2>",
             ways,
             f"<h2>{escape(copy['commitmentHeading'])}</h2>",
             _paragraph(copy["commitment"]),
             f"<h2>{escape(copy['howHeading'])}</h2>",
             _paragraph(copy["how"]),
-            f"<h2>{escape(copy['questionsHeading'])}</h2>",
-            questions,
-            f"<p>{_link('/faq', copy['more']['faq'])}</p>",
+            _questions(copy, copy["questions"]),
             f"<h2>{escape(founder['heading'])}</h2>",
             *(_paragraph(text) for text in founder["paragraphs"]),
             _paragraph(founder["closing"]),
             _paragraph(founder["signature"]),
+            "</main>",
+        ]
+    )
+
+
+def _list(items):
+    return f"<ul>{''.join(f'<li>{escape(item)}</li>' for item in items)}</ul>"
+
+
+def _kind_body(copy, common, front, demos_path):
+    """The text of the landing of a kind of group, in the order the SPA paints it. A question
+    marked ``front`` is the front page's own."""
+    asked = {question["id"]: question for question in front["questions"]}
+    questions = [asked[q["front"]] if "front" in q else q for q in copy["questions"]]
+    return "".join(
+        [
+            "<main>",
+            _paragraph(front["beta"]),
+            f"<h1>{escape(copy['h1'])}</h1>",
+            _doors(front, demos_path),
+            f"<h2>{escape(copy['h2'])}</h2>",
+            _list(copy["cards"]),
+            f"<h2>{escape(common['heading'])}</h2>",
+            _list(common["items"]),
+            _questions(front, questions),
             "</main>",
         ]
     )
@@ -147,7 +183,7 @@ def _page(copy, lang, paths, body_html, json_ld):
 
 
 def pages(_instance_lang):
-    """The addresses of the two pages. Each is in the language of its address, whatever
+    """The addresses of these pages. Each is in the language of its address, whatever
     the instance's own."""
     # The site's own address, worked out as the emails do: MAGIC_LINK_BASE_URL ends in /verify.
     root = settings.MAGIC_LINK_BASE_URL.rsplit("/", 1)[0]
@@ -172,4 +208,21 @@ def pages(_instance_lang):
             _demos_body(demos["blocks"], copy),
             _demos_list(demos["blocks"], copy, root, lang),
         )
+
+    landings = _read(LANDINGS_FILE)
+    for landing in landings["pages"].values():
+        for lang, path in landing["paths"].items():
+            copy = landing[lang]
+            body = _kind_body(
+                copy, landings["common"][lang], _read(COPY_FILE)[lang], DEMOS_PATHS[lang]
+            )
+            data = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "name": copy["title"],
+                "url": f"{root}{path}",
+                "description": copy["description"],
+                "inLanguage": lang,
+            }
+            result[path] = _page(copy, lang, landing["paths"], body, data)
     return result

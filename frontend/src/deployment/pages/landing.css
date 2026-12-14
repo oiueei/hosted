@@ -265,6 +265,42 @@
   text-align: center;
 }
 
+/* ── The landing of a kind of group ───────────────────────────────────────── */
+.landing .kind-title {
+  padding-top: 32px;
+  padding-bottom: 64px;
+  text-align: center;
+}
+
+/* The wave's own height is the space above the first heading. */
+.landing .kind-content {
+  padding-top: 0;
+}
+
+.landing .kind-cards {
+  align-items: start;
+}
+
+.landing .kind-cards p {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+@media (min-width: 1248px) {
+  .landing .kind-cards p {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+}
+
+.landing .kind-common ul {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+  text-align: center;
+}
+
 /* ── Questions ────────────────────────────────────────────────────────────── */
 .landing .landing-faq {
   margin-bottom: 24px;
