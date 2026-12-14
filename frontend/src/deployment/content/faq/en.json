@@ -32,7 +32,30 @@
   {
     "id": "cooperativas",
     "q": "Is it any good for a co-op or an association?",
-    "a": "Yes. Co-ops, associations and other social-economy organisations use it to share resources with their members and the neighbourhood: a market or a library of things, rooms and machines to book, a van or a drone shared among members. Each group decides who gets in: just the members, or the community around them too."
+    "a": "Yes. A co-op or an association in the social and solidarity economy can share what its members hold in common, such as a van or a drone, book rooms and machines, or open a library of things to the neighbourhood. Each group decides who gets in: just the members, or the community around them too.",
+    "link": {
+      "to": "/for-organisations",
+      "label": "For organisations"
+    }
+  },
+  {
+    "id": "afa",
+    "q": "Does it work for a parents' association, a community centre or a social club?",
+    "a": "Yes. A parents' association can set up a library of materials and costumes or a stall between families; a community centre or a social club can lend equipment, book rooms or share what it has. Each group decides who gets in."
+  },
+  {
+    "id": "entidad-datos",
+    "q": "If we are an organisation, who is responsible for the data?",
+    "a": "Whoever maintains OIUEEI is responsible for the accounts and the service. Whoever runs a group sees their members' names and email addresses, and must use them only for the group. If your library asks for name, address, phone and ID to lend, your organisation is responsible for that data and OIUEEI stores it, encrypted, on your behalf (art. 28 GDPR). The providers are listed in the privacy notice.",
+    "link": {
+      "to": "/legal",
+      "label": "Read the privacy notice"
+    }
+  },
+  {
+    "id": "memoria",
+    "q": "Can I get figures for an annual report or a grant?",
+    "a": "Yes. Whoever runs a group downloads a CSV summary with how many members and things there are, and the bookings, loans and sign-ups of the last 90 days. As the window is 90 days, download it every quarter if you want to cover a whole year."
   },
   {
     "id": "compartir-coche",

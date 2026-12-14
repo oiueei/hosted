@@ -32,7 +32,30 @@
   {
     "id": "cooperativas",
     "q": "Serveix per a una cooperativa o una associació?",
-    "a": "Sí. Les cooperatives, les associacions i altres entitats de l'economia social i solidària el fan servir per compartir recursos amb els seus socis i amb el barri: una paradeta o una biblioteca de coses, sales i màquines per reservar, una furgoneta o un dron compartits entre els socis. Cada grup decideix qui hi entra: només els socis o també la comunitat del voltant."
+    "a": "Sí. Una cooperativa o una associació de l'economia social i solidària pot compartir entre els seus socis el que té en comú, com una furgoneta o un dron, reservar sales i màquines, o obrir una biblioteca de coses al barri. Cada grup decideix qui hi entra: només els socis o també la comunitat del voltant.",
+    "link": {
+      "to": "/ca/per-a-entitats",
+      "label": "Per a entitats"
+    }
+  },
+  {
+    "id": "afa",
+    "q": "Serveix per a una AFA, un ateneu o un casal?",
+    "a": "Sí. Una AFA pot muntar una biblioteca de material i disfresses o una paradeta entre famílies; un ateneu o un casal, prestar equips, reservar sales o compartir el que té. Cada grup decideix qui hi entra."
+  },
+  {
+    "id": "entidad-datos",
+    "q": "Si som una entitat, qui és responsable de les dades?",
+    "a": "Dels comptes i del servei en respon qui manté OIUEEI. Qui gestiona un grup veu el nom i el correu dels seus membres, i només els ha de fer servir per al grup. Si la vostra biblioteca demana nom, adreça, telèfon i document per prestar, d'aquestes dades en respon la vostra entitat i OIUEEI les desa, xifrades, per encàrrec seu (art. 28 del RGPD). Els proveïdors surten a l'avís de privacitat.",
+    "link": {
+      "to": "/legal",
+      "label": "Llegir l'avís de privacitat"
+    }
+  },
+  {
+    "id": "memoria",
+    "q": "Puc treure dades per a una memòria o una subvenció?",
+    "a": "Sí. Qui gestiona un grup descarrega un resum en CSV amb quants membres i coses hi ha, i les reserves, els préstecs i les altes dels últims 90 dies. Com que la finestra és de 90 dies, descarrega'l cada trimestre si vols explicar un any sencer."
   },
   {
     "id": "compartir-coche",

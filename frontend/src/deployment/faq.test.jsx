@@ -221,10 +221,16 @@ describe('the three languages stay one page', () => {
   });
 
   test('a question that links somewhere links there in every language', () => {
+    // A landing has one address per language, and each answer links to its own.
+    const inLanguage = (to, lang) => {
+      const landing = Object.values(landings.pages).find((page) => page.paths.es === to);
+      return landing ? landing.paths[lang] : to;
+    };
+
     for (const [index, entry] of faqEs.entries()) {
       for (const [lang, entries] of LANGUAGES) {
         expect(entries[index].link?.to, `${lang}/${entry.id} disagrees on the destination`).toBe(
-          entry.link?.to
+          inLanguage(entry.link?.to, lang)
         );
       }
     }
@@ -484,6 +490,21 @@ describe('the questions a search would bring somebody with', () => {
       ca: 'Serveix per a una cooperativa o una associació?',
       en: 'Is it any good for a co-op or an association?',
     },
+    afa: {
+      es: '¿Sirve para una AFA, un ateneo o un casal?',
+      ca: 'Serveix per a una AFA, un ateneu o un casal?',
+      en: 'Does it work for a parents’ association, a community centre or a social club?',
+    },
+    'entidad-datos': {
+      es: 'Si somos una entidad, ¿quién es responsable de los datos?',
+      ca: 'Si som una entitat, qui és responsable de les dades?',
+      en: 'If we are an organisation, who is responsible for the data?',
+    },
+    memoria: {
+      es: '¿Puedo sacar datos para una memoria o una subvención?',
+      ca: 'Puc treure dades per a una memòria o una subvenció?',
+      en: 'Can I get figures for an annual report or a grant?',
+    },
     'compartir-coche': {
       es: '¿Se puede compartir un coche o una furgoneta entre varias personas?',
       ca: 'Poden diverses persones compartir un cotxe o una furgoneta?',
@@ -506,24 +527,27 @@ describe('the questions a search would bring somebody with', () => {
     },
   };
 
-  test.each(LANGUAGES)('%s: the ten come after "que-es", then the other five', (lang, entries) => {
-    const ids = Object.keys(NEW);
-    expect(entries.slice(0, 18).map((entry) => entry.id)).toEqual([
-      'que-es',
-      ...ids,
-      'vender-o-regalar',
-      'varias-entidades',
-      'montar',
-      'reservas-por-horas',
-      'red-social',
-      'compras',
-      'precio',
-    ]);
-    for (const id of ids) {
-      const { q } = entries.find((entry) => entry.id === id);
-      expect(q.replaceAll("'", '’'), id).toBe(NEW[id][lang]);
+  test.each(LANGUAGES)(
+    '%s: the thirteen come after "que-es", then the other six',
+    (lang, entries) => {
+      const ids = Object.keys(NEW);
+      expect(entries.slice(0, 21).map((entry) => entry.id)).toEqual([
+        'que-es',
+        ...ids,
+        'vender-o-regalar',
+        'varias-entidades',
+        'montar',
+        'reservas-por-horas',
+        'red-social',
+        'compras',
+        'precio',
+      ]);
+      for (const id of ids) {
+        const { q } = entries.find((entry) => entry.id === id);
+        expect(q.replaceAll("'", '’'), id).toBe(NEW[id][lang]);
+      }
     }
-  });
+  );
 
   test.each(LANGUAGES)('%s: a landing and /faq answer the same question the same', (lang, faq) => {
     const asked = Object.values(landings.pages)
@@ -543,10 +567,13 @@ describe('the questions a search would bring somebody with', () => {
       'reservas-por-horas',
       'compartir-coche',
       'trueque',
+      'entidad-datos',
     ]);
     for (const { id, q, a } of asked) {
       const entry = faq.find((candidate) => candidate.id === id);
-      expect({ q: entry.q, a: entry.a }, id).toEqual({ q, a });
+      expect(entry.a, id).toBe(a);
+      // /faq has to say whom that one is for; the page for organisations already has.
+      if (id !== 'entidad-datos') expect(entry.q, id).toBe(q);
     }
   });
 });

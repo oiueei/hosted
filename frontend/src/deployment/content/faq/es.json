@@ -32,7 +32,30 @@
   {
     "id": "cooperativas",
     "q": "¿Sirve para una cooperativa o una asociación?",
-    "a": "Sí. Una cooperativa puede compartir entre sus socios lo que tiene en común, como una furgoneta o un dron, reservar salas y máquinas, o abrir una biblioteca de cosas al barrio. Cada grupo decide quién entra: solo los socios o también la comunidad de alrededor."
+    "a": "Sí. Una cooperativa o una asociación de la economía social y solidaria puede compartir entre sus socios lo que tiene en común, como una furgoneta o un dron, reservar salas y máquinas, o abrir una biblioteca de cosas al barrio. Cada grupo decide quién entra: solo los socios o también la comunidad de alrededor.",
+    "link": {
+      "to": "/es/para-entidades",
+      "label": "Para entidades"
+    }
+  },
+  {
+    "id": "afa",
+    "q": "¿Sirve para una AFA, un ateneo o un casal?",
+    "a": "Sí. Una AFA puede montar una biblioteca de material y disfraces o un mercadillo entre familias; un ateneo o un casal, prestar equipos, reservar salas o compartir lo que tiene. Cada grupo decide quién entra."
+  },
+  {
+    "id": "entidad-datos",
+    "q": "Si somos una entidad, ¿quién es responsable de los datos?",
+    "a": "De las cuentas y del servicio responde quien mantiene OIUEEI. Quien gestiona un grupo ve el nombre y el correo de sus miembros, y solo debe usarlos para el grupo. Si vuestra biblioteca pide nombre, dirección, teléfono y documento para prestar, de esos datos responde vuestra entidad y OIUEEI los guarda, cifrados, por su encargo (art. 28 del RGPD). Los proveedores están en el aviso de privacidad.",
+    "link": {
+      "to": "/legal",
+      "label": "Leer el aviso de privacidad"
+    }
+  },
+  {
+    "id": "memoria",
+    "q": "¿Puedo sacar datos para una memoria o una subvención?",
+    "a": "Sí. Quien gestiona un grupo descarga un resumen en CSV con cuántos miembros y cosas hay, y las reservas, préstamos y altas de los últimos 90 días. Como la ventana es de 90 días, descárgalo cada trimestre si quieres contar un año entero."
   },
   {
     "id": "compartir-coche",
