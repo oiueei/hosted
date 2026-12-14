@@ -12,6 +12,7 @@ import { loadFaqEntries } from './faq';
 import faqEs from './faq/es';
 import faqCa from './faq/ca';
 import faqEn from './faq/en';
+import landings from './content/landings.json';
 
 /**
  * The help page, and the promises its shape exists to keep.
@@ -442,4 +443,88 @@ describe('the answer about the account says everything can be created, with noth
       );
     }
   );
+});
+
+// The questions somebody types into a search box, in the order of the design, right behind
+// "what is OIUEEI?". Their words are decisions: the ids are public addresses.
+describe('the questions a search would bring somebody with', () => {
+  const NEW = {
+    'biblioteca-de-cosas': {
+      es: '¿Qué es una biblioteca de cosas?',
+      ca: 'Què és una biblioteca de coses?',
+      en: 'What is a library of things?',
+    },
+    'prestar-vecinos': {
+      es: '¿Cómo presto cosas a mis amigos o vecinos?',
+      ca: 'Com presto coses als meus amics o veïns?',
+      en: 'How do I lend things to my friends or neighbours?',
+    },
+    'segunda-mano': {
+      es: '¿Sirve para dar una segunda vida a lo que ya no uso?',
+      ca: 'Serveix per donar una segona vida al que ja no faig servir?',
+      en: 'Can I give a second life to things I no longer use?',
+    },
+    diferencia: {
+      es: '¿En qué se diferencia de una app de segunda mano?',
+      ca: 'En què es diferencia d’una app de segona mà?',
+      en: 'How is it different from a second-hand app?',
+    },
+    'amigos-primero': {
+      es: '¿Por qué compartir con mi gente antes que comprar?',
+      ca: 'Per què compartir amb la meva gent abans que comprar?',
+      en: 'Why share with my own people before buying?',
+    },
+    cooperativas: {
+      es: '¿Sirve para una cooperativa o una asociación?',
+      ca: 'Serveix per a una cooperativa o una associació?',
+      en: 'Is it any good for a co-op or an association?',
+    },
+    'compartir-coche': {
+      es: '¿Se puede compartir un coche o una furgoneta entre varias personas?',
+      ca: 'Poden diverses persones compartir un cotxe o una furgoneta?',
+      en: 'Can several people share a car or a van?',
+    },
+    encargos: {
+      es: '¿Puedo aceptar encargos, como un obrador?',
+      ca: 'Puc acceptar encàrrecs, com un obrador?',
+      en: 'Can I take orders, like a bakery?',
+    },
+    trueque: {
+      es: '¿Cómo funciona el trueque?',
+      ca: 'Com funciona un bescanvi?',
+      en: 'How does a swap work?',
+    },
+    distinto: {
+      es: '¿Qué hace distinto a OIUEEI?',
+      ca: 'Què fa diferent OIUEEI?',
+      en: 'What makes OIUEEI different?',
+    },
+  };
+
+  test.each(LANGUAGES)('%s: the ten come after "que-es", in order', (lang, entries) => {
+    const ids = Object.keys(NEW);
+    expect(entries.slice(0, 12).map((entry) => entry.id)).toEqual(['que-es', ...ids, 'precio']);
+    for (const id of ids) {
+      const { q } = entries.find((entry) => entry.id === id);
+      expect(q.replaceAll("'", '’'), id).toBe(NEW[id][lang]);
+    }
+  });
+
+  test.each(LANGUAGES)('%s: a landing and /faq answer the same question the same', (lang, faq) => {
+    const asked = Object.values(landings.pages)
+      .flatMap((page) => page[lang].questions)
+      .filter((question) => faq.some((entry) => entry.id === question.id));
+
+    expect(asked.map((question) => question.id)).toEqual([
+      'diferencia',
+      'biblioteca-de-cosas',
+      'prestar-vecinos',
+      'compartir-coche',
+      'trueque',
+    ]);
+    for (const { id, q, a } of asked) {
+      const entry = faq.find((candidate) => candidate.id === id);
+      expect({ q: entry.q, a: entry.a }, id).toEqual({ q, a });
+    }
+  });
 });

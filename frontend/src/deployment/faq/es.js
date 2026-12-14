@@ -34,6 +34,56 @@ export default [
     a: 'Una aplicación para compartir cosas entre personas que se conocen: una familia, una escuela, un ateneo, un grupo de vecinas. Quien gestiona el grupo crea una colección, apunta lo que hay y decide a quién invita; el resto mira, pide y reserva. No es un mercado abierto ni una red social: quién entra lo decide siempre una persona concreta.',
   },
   {
+    id: 'biblioteca-de-cosas',
+    q: '¿Qué es una biblioteca de cosas?',
+    a: 'Una colección de objetos que un grupo presta a sus miembros: taladros, tiendas de campaña, juegos, cosas de crianza. En OIUEEI, quien la gestiona apunta lo que hay, decide cuánto tiempo se presta y si se pide fianza, y cada préstamo queda apuntado hasta que se devuelve.',
+  },
+  {
+    id: 'prestar-vecinos',
+    q: '¿Cómo presto cosas a mis amigos o vecinos?',
+    a: 'Crea una biblioteca, apunta lo que quieres prestar e invita a tus amigos o vecinos con un enlace o por correo. Te piden fechas, tú dices sí o no, y OIUEEI os recuerda a ambos la recogida y la devolución el día antes.',
+  },
+  {
+    id: 'segunda-mano',
+    q: '¿Sirve para dar una segunda vida a lo que ya no uso?',
+    a: 'Sí: abre un rastrillo y ofrece lo que ya no usas a tus amigos, tu familia o tus vecinos, gratis o con precio. Solo lo ve la gente que invitas, así que sabes a quién se lo das, y se entrega en mano, sin envíos.',
+  },
+  {
+    id: 'diferencia',
+    q: '¿En qué se diferencia de una app de segunda mano?',
+    a: 'En que no es un mercado abierto: cada grupo es de gente que se conoce, y quién entra lo decide una persona. No hay anuncios, ni comisiones, ni desconocidos: primero miras qué tiene tu gente.',
+  },
+  {
+    id: 'amigos-primero',
+    q: '¿Por qué compartir con mi gente antes que comprar?',
+    a: 'Porque casi siempre alguien cercano tiene lo que necesitas y no lo está usando: un taladro, una tienda de campaña, una sillita de coche. Pedírselo es más rápido, más barato y alarga la vida de las cosas.',
+  },
+  {
+    id: 'cooperativas',
+    q: '¿Sirve para una cooperativa o una asociación?',
+    a: 'Sí. Una cooperativa puede compartir entre sus socios lo que tiene en común, como una furgoneta o un dron, reservar salas y máquinas, o abrir una biblioteca de cosas al barrio. Cada grupo decide quién entra: solo los socios o también la comunidad de alrededor.',
+  },
+  {
+    id: 'compartir-coche',
+    q: '¿Se puede compartir un coche o una furgoneta entre varias personas?',
+    a: 'Sí, con «cosas en común»: el grupo reserva por días o por horas, con las reglas que tenga cada cosa. Si el hueco está libre, es tuyo al momento; si pisa la reserva de otra persona, puedes pedirle que te la ceda, y decide ella.',
+  },
+  {
+    id: 'encargos',
+    q: '¿Puedo aceptar encargos, como un obrador?',
+    a: 'Sí: en un obrador, cada cosa se encarga para un día y una cantidad, con la antelación que tú fijes. Tú aceptas o rechazas cada encargo, y el pago se arregla fuera de OIUEEI.',
+  },
+  {
+    id: 'trueque',
+    q: '¿Cómo funciona el trueque?',
+    a: 'Cada persona pone sus cosas en el trueque. Pides una, su dueño elige entre una y tres de las tuyas, y os hacéis propuestas por turnos hasta que una de las dos partes acepta. Entonces cada cosa pasa a ser de la otra persona.',
+  },
+  {
+    id: 'distinto',
+    q: '¿Qué hace distinto a OIUEEI?',
+    a: 'Seis maneras de compartir en un solo sitio: regalar o vender, prestar o alquilar, reservar salas y máquinas, aceptar encargos, compartir cosas en grupo e intercambiar. Está pensado para grupos que se conocen, no para un mercado abierto. Las reservas se pueden ceder entre personas, los trueques van por turnos y varias entidades pueden prestar desde una misma estantería. Cada cosa se puede escribir en tres idiomas a la vez. Y no hay contraseñas, ni anuncios, ni rastreo.',
+  },
+  {
     id: 'precio',
     q: '¿Cuánto cuesta?',
     a: `Nada mientras OIUEEI está en pruebas. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.`,

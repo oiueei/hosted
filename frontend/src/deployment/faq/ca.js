@@ -16,6 +16,56 @@ export default [
     a: 'Una aplicació per compartir coses entre persones que es coneixen: una família, una escola, un ateneu, un grup de veïnes. Qui gestiona el grup crea una col·lecció, hi apunta el que hi ha i decideix a qui convida; la resta mira, demana i reserva. No és un mercat obert ni una xarxa social: qui hi entra ho decideix sempre una persona concreta.',
   },
   {
+    id: 'biblioteca-de-cosas',
+    q: 'Què és una biblioteca de coses?',
+    a: 'Una col·lecció de coses que un grup presta als seus membres: trepants, tendes de campanya, jocs de taula, coses de nadó. A OIUEEI qui la porta apunta el que hi ha, decideix quant de temps es presta i si hi ha fiança, i cada préstec queda anotat fins que torna.',
+  },
+  {
+    id: 'prestar-vecinos',
+    q: 'Com presto coses als meus amics o veïns?',
+    a: 'Obre una biblioteca, afegeix el que vulguis prestar i convida els teus amics o veïns amb un enllaç o per correu. Ells demanen dates, tu dius que sí o que no, i OIUEEI us avisa a tots dos el dia abans de la recollida i de la devolució.',
+  },
+  {
+    id: 'segunda-mano',
+    q: 'Serveix per donar una segona vida al que ja no faig servir?',
+    a: 'Sí: obre una paradeta i ofereix el que ja no fas servir als teus amics, la família o els veïns, gratis o amb preu. Només ho veu la gent que convides, així que saps a qui ho dones, i es lliura en mà, sense enviaments.',
+  },
+  {
+    id: 'diferencia',
+    q: "En què es diferencia d'una app de segona mà?",
+    a: 'En que no és un mercat obert: cada grup és de gent que es coneix, i qui hi entra ho decideix una persona. No hi ha anuncis, ni comissions, ni desconeguts: primer mires què té la teva gent.',
+  },
+  {
+    id: 'amigos-primero',
+    q: 'Per què compartir amb la meva gent abans que comprar?',
+    a: 'Perquè gairebé sempre algú proper té el que necessites i no ho està fent servir: un trepant, una tenda de campanya, una cadireta de cotxe. Demanar-li-ho és més ràpid, més barat i allarga la vida de les coses.',
+  },
+  {
+    id: 'cooperativas',
+    q: 'Serveix per a una cooperativa o una associació?',
+    a: "Sí. Les cooperatives, les associacions i altres entitats de l'economia social i solidària el fan servir per compartir recursos amb els seus socis i amb el barri: una paradeta o una biblioteca de coses, sales i màquines per reservar, una furgoneta o un dron compartits entre els socis. Cada grup decideix qui hi entra: només els socis o també la comunitat del voltant.",
+  },
+  {
+    id: 'compartir-coche',
+    q: 'Poden diverses persones compartir un cotxe o una furgoneta?',
+    a: "Sí, amb les coses en comú: el grup reserva per dies o per hores, amb les normes de cada cosa. Si el forat és lliure, és teu al moment; si coincideix amb la reserva d'una altra persona, li pots demanar que te'l cedeixi, i decideix ella.",
+  },
+  {
+    id: 'encargos',
+    q: 'Puc acceptar encàrrecs, com un obrador?',
+    a: "Sí: en un obrador, cada cosa s'encarrega per a un dia i una quantitat, amb l'antelació que tu fixis. Tu acceptes o rebutges cada encàrrec, i el pagament s'arregla fora d'OIUEEI.",
+  },
+  {
+    id: 'trueque',
+    q: 'Com funciona un bescanvi?',
+    a: "Cadascú puja les seves coses al bescanvi. En demanes una, qui la té en tria d'una a tres de les teves, i us aneu tornant fent ofertes fins que un dels dos diu que sí. Llavors cada cosa passa a ser de l'altra persona.",
+  },
+  {
+    id: 'distinto',
+    q: 'Què fa diferent OIUEEI?',
+    a: "Sis maneres de compartir en un sol lloc: regalar o vendre, prestar o llogar, reservar sales i màquines, acceptar encàrrecs, compartir coses en grup i bescanviar. Està pensat per a grups que es coneixen, no per a un mercat obert. Les reserves es poden cedir entre persones, els bescanvis van per torns i diverses entitats poden prestar des d'un mateix prestatge. Cada cosa es pot escriure en tres idiomes alhora. I no hi ha contrasenyes, ni anuncis, ni rastreig.",
+  },
+  {
     id: 'precio',
     q: 'Quant costa?',
     a: `Res mentre OIUEEI és en proves. Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.`,

@@ -16,6 +16,56 @@ export default [
     a: "An app for sharing things among people who know each other: a family, a school, a community centre, a group of neighbours. Whoever runs the group creates a collection, lists what there is and decides who gets invited; everyone else browses, asks and books. It is not an open marketplace and it is not a social network: who comes in is always one person's decision.",
   },
   {
+    id: 'biblioteca-de-cosas',
+    q: 'What is a library of things?',
+    a: "A collection of things a group lends to its members: drills, tents, board games, baby gear. On OIUEEI whoever runs it lists what there is, decides how long things go out for and whether there's a deposit, and every loan is logged until it comes back.",
+  },
+  {
+    id: 'prestar-vecinos',
+    q: 'How do I lend things to my friends or neighbours?',
+    a: "Start a library, add what you'd like to lend and invite your friends or neighbours with a link or by email. They ask for dates, you say yes or no, and OIUEEI reminds you both the day before pick-up and return.",
+  },
+  {
+    id: 'segunda-mano',
+    q: 'Can I give a second life to things I no longer use?',
+    a: "Yes: open a stall and offer what you no longer use to your friends, family or neighbours, for free or for a price. Only the people you invite can see it, so you know who it's going to, and it's handed over in person, no posting.",
+  },
+  {
+    id: 'diferencia',
+    q: 'How is it different from a second-hand app?',
+    a: "It isn't an open marketplace: every group is made of people who know each other, and a real person decides who gets in. No ads, no fees, no strangers: you look at what your own people have first.",
+  },
+  {
+    id: 'amigos-primero',
+    q: 'Why share with my own people before buying?',
+    a: "Because someone close to you very often has what you need and isn't using it: a drill, a tent, a car seat. Asking them is quicker, cheaper and makes things last longer.",
+  },
+  {
+    id: 'cooperativas',
+    q: 'Is it any good for a co-op or an association?',
+    a: 'Yes. Co-ops, associations and other social-economy organisations use it to share resources with their members and the neighbourhood: a market or a library of things, rooms and machines to book, a van or a drone shared among members. Each group decides who gets in: just the members, or the community around them too.',
+  },
+  {
+    id: 'compartir-coche',
+    q: 'Can several people share a car or a van?',
+    a: "Yes, with shared things: the group books by the day or by the hour, under each thing's own rules. If the slot's free, it's yours straight away; if it overlaps someone else's booking, you can ask them to hand it over, and it's their call.",
+  },
+  {
+    id: 'encargos',
+    q: 'Can I take orders, like a bakery?',
+    a: 'Yes: in a studio, each thing is ordered for a day and a quantity, with whatever notice you set. You accept or turn down each order, and payment is sorted out outside OIUEEI.',
+  },
+  {
+    id: 'trueque',
+    q: 'How does a swap work?',
+    a: 'Everyone puts their things into the swap. You ask for one, its owner picks one to three of yours, and you take turns making offers until one of you says yes. Then each thing belongs to the other person.',
+  },
+  {
+    id: 'distinto',
+    q: 'What makes OIUEEI different?',
+    a: "Six ways to share in one place: give away or sell, lend or rent out, book rooms and machines, take orders, share things as a group and swap. It's built for groups that know each other, not for an open market. Bookings can be handed over between people, swaps go back and forth in turns, and several organisations can lend from one shelf. Every item can be written in three languages at once. And there are no passwords, no ads and no tracking.",
+  },
+  {
     id: 'precio',
     q: 'What does it cost?',
     a: `Nothing while OIUEEI is in testing. Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.`,
