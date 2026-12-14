@@ -82,7 +82,7 @@
   {
     "id": "precio",
     "q": "¿Cuánto cuesta?",
-    "a": "Nada mientras OIUEEI está en pruebas. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.",
+    "a": "Nada mientras OIUEEI está en beta. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.",
     "link": {
       "to": "/legal",
       "label": "Leer las condiciones"

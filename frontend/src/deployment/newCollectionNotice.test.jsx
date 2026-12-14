@@ -23,9 +23,9 @@ const GENERAL = {
   ca: "OIUEEI està en beta: crear col·leccions no costa res. Algun dia passarem a cobrar; t'avisarem amb temps i tindràs un any gratis.",
 };
 const EARLY = {
-  en: 'Thank you for being here from the start: for you, OIUEEI is free forever.',
-  es: 'Gracias por estar desde el principio: para ti, OIUEEI es gratis para siempre.',
-  ca: 'Gràcies per ser-hi des del principi: per a tu, OIUEEI és gratis per sempre.',
+  en: 'Thank you for being here from the start: for you, OIUEEI is free for as long as oiueei.com exists.',
+  es: 'Gracias por estar desde el principio: para ti, OIUEEI es gratis mientras exista oiueei.com.',
+  ca: 'Gràcies per ser-hi des del principi: per a tu, OIUEEI és gratis mentre existeixi oiueei.com.',
 };
 
 const OPEN = {

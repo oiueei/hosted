@@ -25,17 +25,18 @@ export const deploymentI18n = {
         'Collections you create yourself are the real thing: private or public, as you decide, and never reset.',
     },
     // The beta notice on /new: the general one, and the one for somebody invited in
-    // person at the start (their mark says it is free for ever).
+    // person at the start (their mark says it is free for as long as the site exists).
     newCollectionNotice: {
       generalLabel: 'Beta',
       general:
         "OIUEEI is in beta: creating collections costs nothing. One day we'll start charging; we'll let you know well in advance and you'll get a year free.",
       earlyLabel: 'Early adopter',
-      early: 'Thank you for being here from the start: for you, OIUEEI is free forever.',
+      early:
+        'Thank you for being here from the start: for you, OIUEEI is free for as long as oiueei.com exists.',
     },
     login: {
       operator:
-        'Everything that touches your data runs on European servers. The person who maintains OIUEEI lives in Barcelona and is named, in full, in the legal notice.',
+        'Your data is stored on European servers. The person who maintains OIUEEI lives in Barcelona and is named, in full, in the legal notice.',
     },
     faqPage: {
       pageTitle: doors.faq.en.heading,
@@ -58,11 +59,12 @@ export const deploymentI18n = {
       general:
         'OIUEEI está en beta: crear colecciones no cuesta nada. Algún día pasaremos a cobrar; te avisaremos con tiempo y tendrás un año gratis.',
       earlyLabel: 'Early adopter',
-      early: 'Gracias por estar desde el principio: para ti, OIUEEI es gratis para siempre.',
+      early:
+        'Gracias por estar desde el principio: para ti, OIUEEI es gratis mientras exista oiueei.com.',
     },
     login: {
       operator:
-        'Todo lo que toca tus datos funciona en servidores europeos. Quien mantiene OIUEEI vive en Barcelona y da la cara con nombre y apellidos en el aviso legal.',
+        'Tus datos se guardan en servidores europeos. Quien mantiene OIUEEI vive en Barcelona y da la cara con nombre y apellidos en el aviso legal.',
     },
     faqPage: {
       pageTitle: doors.faq.es.heading,
@@ -85,11 +87,12 @@ export const deploymentI18n = {
       general:
         "OIUEEI està en beta: crear col·leccions no costa res. Algun dia passarem a cobrar; t'avisarem amb temps i tindràs un any gratis.",
       earlyLabel: 'Early adopter',
-      early: 'Gràcies per ser-hi des del principi: per a tu, OIUEEI és gratis per sempre.',
+      early:
+        'Gràcies per ser-hi des del principi: per a tu, OIUEEI és gratis mentre existeixi oiueei.com.',
     },
     login: {
       operator:
-        "Tot allò que toca les teves dades funciona en servidors europeus. Qui manté OIUEEI viu a Barcelona i hi dona la cara amb nom i cognoms a l'avís legal.",
+        "Les teves dades es guarden en servidors europeus. Qui manté OIUEEI viu a Barcelona i hi dona la cara amb nom i cognoms a l'avís legal.",
     },
     faqPage: {
       pageTitle: doors.faq.ca.heading,

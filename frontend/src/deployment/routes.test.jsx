@@ -101,7 +101,9 @@ describe('the app serves them', () => {
     window.history.pushState({}, '', '/welcome');
     render(<App />);
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Demos' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Examples to look at and try' })
+    ).toBeInTheDocument();
     expect(window.location.pathname).toBe('/demos');
   });
 

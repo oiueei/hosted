@@ -47,7 +47,8 @@ beforeEach(async () => {
 const visit = async (path) => {
   window.history.pushState({}, '', path);
   const view = render(<App />);
-  await screen.findByRole('heading', { level: 1, name: 'Demos' });
+  const lang = /^\/(es|ca)\//.exec(path)?.[1] ?? i18n.language;
+  await screen.findByRole('heading', { level: 1, name: content[lang].heading });
   return view;
 };
 
