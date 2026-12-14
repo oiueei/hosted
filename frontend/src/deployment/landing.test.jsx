@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import i18n from 'i18next';
@@ -239,20 +239,22 @@ describe('the screens', () => {
     await title();
 
     const screens = await screen.findByRole('img', { name: content[lang].screensAlt });
-    expect(screens.getAttribute('src')).toMatch(new RegExp(`landing-screens-${lang}\\.png$`));
+    expect(screens.getAttribute('src')).toMatch(new RegExp(`landing-screens-${lang}\\.webp$`));
     const set = screens.getAttribute('srcset').split(', ');
     expect(set).toHaveLength(2);
-    expect(set[0]).toMatch(new RegExp(`landing-screens-${lang}\\.png 1x$`));
-    expect(set[1]).toMatch(new RegExp(`landing-screens-${lang}(@|%40)2x\\.png 2x$`));
+    expect(set[0]).toMatch(new RegExp(`landing-screens-${lang}\\.webp 1x$`));
+    expect(set[1]).toMatch(new RegExp(`landing-screens-${lang}(@|%40)2x\\.webp 2x$`));
   });
 
   test.each(['en', 'es', 'ca'])(
     '%s declares the size of its 1x file, so nothing moves while it loads',
     async (lang) => {
-      // A PNG's width and height are the eight bytes from the sixteenth.
+      // cwebp writes a picture with transparency as an extended file (`VP8X`), whose
+      // header holds the width and the height, each one less, in three bytes.
       const size = (name) => {
-        const head = readFileSync(`src/deployment/assets/${name}.png`);
-        return [head.readUInt32BE(16), head.readUInt32BE(20)];
+        const file = readFileSync(`src/deployment/assets/${name}.webp`);
+        expect(file.toString('ascii', 12, 16)).toBe('VP8X');
+        return [file.readUIntLE(24, 3) + 1, file.readUIntLE(27, 3) + 1];
       };
       const [width, height] = size(`landing-screens-${lang}`);
       visit(lang === 'en' ? '/about' : `/${lang}`);
@@ -265,9 +267,18 @@ describe('the screens', () => {
     }
   );
 
-  // The picture they replaced was taken from a mock-up with real people's data in it.
-  test('the mock-up picture is not in the repository', () => {
-    expect(existsSync('src/deployment/assets/landing-screens.jpg')).toBe(false);
+  // The first one was taken from a mock-up with real people's data in it, and the PNGs
+  // that followed weigh five times what the WebP files do: neither is kept as a fallback.
+  test('the screens are kept as WebP only', () => {
+    const pictures = readdirSync('src/deployment/assets').filter((name) =>
+      name.startsWith('landing-screens')
+    );
+
+    expect(pictures.sort()).toEqual(
+      ['ca', 'en', 'es']
+        .flatMap((lang) => [`landing-screens-${lang}.webp`, `landing-screens-${lang}@2x.webp`])
+        .sort()
+    );
   });
 });
 

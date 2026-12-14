@@ -7,12 +7,12 @@ import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { externalFormUrl } from '../../utils/externalForms';
 import content from '../content/landing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
-import screensCa from '../assets/landing-screens-ca.png';
-import screensCa2x from '../assets/landing-screens-ca@2x.png';
-import screensEn from '../assets/landing-screens-en.png';
-import screensEn2x from '../assets/landing-screens-en@2x.png';
-import screensEs from '../assets/landing-screens-es.png';
-import screensEs2x from '../assets/landing-screens-es@2x.png';
+import screensCa from '../assets/landing-screens-ca.webp';
+import screensCa2x from '../assets/landing-screens-ca@2x.webp';
+import screensEn from '../assets/landing-screens-en.webp';
+import screensEn2x from '../assets/landing-screens-en@2x.webp';
+import screensEs from '../assets/landing-screens-es.webp';
+import screensEs2x from '../assets/landing-screens-es@2x.webp';
 import usePageLang from './usePageLang';
 import './landing.css';
 
