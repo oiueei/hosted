@@ -6,6 +6,7 @@ upstream owns and evolves — is never edited here. See SELF_HOSTING.md §1.
 
 from django.urls import path
 
+from .seo import llms_txt
 from .views import ContactRedirect, CreatorGrantView, NewCollectionRedirect, PopInView
 
 app_name = "hosted"
@@ -36,4 +37,7 @@ urlpatterns = [
     # spellings, for the reason above: the slash-less one resolves to the SPA catch-all as well.
     path("contact/", ContactRedirect.as_view(), name="contact"),
     path("contact", ContactRedirect.as_view(), name="contact-no-slash"),
+    # What AI assistants read about the site. Without it the SPA catch-all answered
+    # with the app and a 200.
+    path("llms.txt", llms_txt, name="llms-txt"),
 ]

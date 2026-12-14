@@ -31,7 +31,7 @@ DEMOS_PATHS = {"en": "/demos", "es": "/es/demos", "ca": "/ca/demos"}
 
 
 @cache
-def _read(file):
+def read_content(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
@@ -45,7 +45,7 @@ def _link(path, text):
 
 def _door(page, lang):
     """The address of the help page or of the open door in this language."""
-    return _read(DOORS_FILE)[page]["paths"][lang]
+    return read_content(DOORS_FILE)[page]["paths"][lang]
 
 
 def _doors(front, demos_path, lang):
@@ -283,15 +283,20 @@ def _page(copy, lang, paths, body_html, json_ld):
     }
 
 
+def site_root():
+    """The site's own address, worked out as the emails do: MAGIC_LINK_BASE_URL ends
+    in /verify."""
+    return settings.MAGIC_LINK_BASE_URL.rsplit("/", 1)[0]
+
+
 def pages(_instance_lang):
     """The addresses of these pages. Each is in the language of its address, whatever
     the instance's own."""
-    # The site's own address, worked out as the emails do: MAGIC_LINK_BASE_URL ends in /verify.
-    root = settings.MAGIC_LINK_BASE_URL.rsplit("/", 1)[0]
+    root = site_root()
     result = {}
-    landings = _read(LANDINGS_FILE)
+    landings = read_content(LANDINGS_FILE)
     for lang, path in PATHS.items():
-        copy = _read(COPY_FILE)[lang]
+        copy = read_content(COPY_FILE)[lang]
         result[path] = _page(
             copy,
             lang,
@@ -300,7 +305,7 @@ def pages(_instance_lang):
             _app(f"{root}{path}", copy, lang),
         )
 
-    demos = _read(DEMOS_FILE)
+    demos = read_content(DEMOS_FILE)
     for lang, path in DEMOS_PATHS.items():
         copy = demos[lang]
         result[path] = _page(
@@ -315,15 +320,19 @@ def pages(_instance_lang):
         for lang, path in landing["paths"].items():
             copy = landing[lang]
             body = _kind_body(
-                copy, landings["common"][lang], _read(COPY_FILE)[lang], DEMOS_PATHS[lang], lang
+                copy,
+                landings["common"][lang],
+                read_content(COPY_FILE)[lang],
+                DEMOS_PATHS[lang],
+                lang,
             )
             data = _web_page(f"{root}{path}", copy, lang)
             result[path] = _page(copy, lang, landing["paths"], body, data)
 
-    doors = _read(DOORS_FILE)
+    doors = read_content(DOORS_FILE)
     for lang, path in doors["faq"]["paths"].items():
         copy = doors["faq"][lang]
-        entries = _read(FAQ_DIR / f"{lang}.json")
+        entries = read_content(FAQ_DIR / f"{lang}.json")
         body = _faq_body(copy, entries, lang)
         data = _faq_data(entries, lang)
         result[path] = _page(copy, lang, doors["faq"]["paths"], body, data)
