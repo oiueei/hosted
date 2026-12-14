@@ -35,7 +35,7 @@ def test_production_mounts_it_ahead_of_the_app():
 
 @pytest.mark.parametrize("lang", ["en", "es", "ca"])
 def test_every_card_names_a_group_the_demo_makes_as_it_makes_it(lang):
-    seeded = {c["code"]: c for c in load_seed_data(lang).COLLECTIONS}
+    seeded = {c["code"]: c for c in load_seed_data().COLLECTIONS}
 
     assert len(GROUPS) == 10
     for group in GROUPS:
