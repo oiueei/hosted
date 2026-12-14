@@ -26,8 +26,11 @@ const KindLandingPage = lazy(() => import('./pages/KindLandingPage'));
 
 export const deploymentRoutes = [
   // The open door: enter an email, get a magic link, land in the demo
-  // collections. Its API half is the `hosted` Django app.
+  // collections. Its API half is the `hosted` Django app. It and the help page have an
+  // address per language, like the front page; the plain one follows the reader's.
   { path: '/popin', Component: PopInPage },
+  { path: '/es/popin', Component: PopInPage },
+  { path: '/ca/popin', Component: PopInPage },
   // The example groups, to look around before creating one; in one language each at
   // `/es/demos` and `/ca/demos`, like the front page.
   { path: '/demos', Component: DemosPage },
@@ -38,6 +41,8 @@ export const deploymentRoutes = [
   // The help page: price, who runs this, what state it is in. Same reason as
   // the front page — the answers are one operator's, not the product's.
   { path: '/faq', Component: FaqPage },
+  { path: '/es/faq', Component: FaqPage },
+  { path: '/ca/faq', Component: FaqPage },
   // The front page in one language each, for whoever arrives from a search: the address
   // fixes the language. In English it is `/` itself (see `visitorHome`).
   { path: '/es', Component: LandingPage },

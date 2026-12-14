@@ -2,9 +2,9 @@ import { describe, test, expect } from 'vitest';
 import es from '../legal/es';
 import ca from '../legal/ca';
 import en from '../legal/en';
-import faqEs from './faq/es';
-import faqCa from './faq/ca';
-import faqEn from './faq/en';
+import faqEs from './content/faq/es.json';
+import faqCa from './content/faq/ca.json';
+import faqEn from './content/faq/en.json';
 
 /**
  * What the conditions (term 3) and the FAQ say about the price. Neither promises that accounts

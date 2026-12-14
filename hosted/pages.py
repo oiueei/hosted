@@ -1,14 +1,15 @@
 """What a reader that runs no JavaScript gets from this deployment's own pages.
 
 ``DEPLOYMENT_PAGES`` points here (``config/settings/production.py``): the front page at ``/``,
-``/es`` and ``/ca``, the example groups at ``/demos``, ``/es/demos`` and ``/ca/demos``, and the
-landing of each kind of group, in one address per language, each
-with its own title, description, language, links to the other two, text and structured data
+``/es`` and ``/ca``, the example groups at ``/demos``, ``/es/demos`` and ``/ca/demos``, the
+landing of each kind of group, the help page and the open door, in one address per language,
+each with its own title, description, language, links to the other two, text and structured data
 (see ``core.services.link_preview``). The words are the SPA's own, read from the files those
 pages are painted from, so the two cannot come to say different things.
 """
 
 import json
+import re
 from functools import cache
 from html import escape
 from pathlib import Path
@@ -21,6 +22,8 @@ CONTENT = Path(__file__).resolve().parents[1] / "frontend/src/deployment/content
 COPY_FILE = CONTENT / "landing.json"
 DEMOS_FILE = CONTENT / "demos.json"
 LANDINGS_FILE = CONTENT / "landings.json"
+DOORS_FILE = CONTENT / "doors.json"
+FAQ_DIR = CONTENT / "faq"
 
 # The address of each language; the English one is also what a reader of any other is given.
 PATHS = {"en": "/", "es": "/es", "ca": "/ca"}
@@ -169,6 +172,80 @@ def _demos_list(blocks, copy, root, lang):
     }
 
 
+def _bold(text):
+    """Escaped first: what is put back is only the ``**bold**`` the answers write."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escape(text))
+
+
+def _answer(markdown):
+    """The Markdown an answer of ``/faq`` is written in, which is this little: paragraphs, ``-``
+    lists and ``**bold**``."""
+    blocks = []
+    for block in markdown.split("\n\n"):
+        lines = block.split("\n")
+        if all(line.startswith("- ") for line in lines):
+            blocks.append(f"<ul>{''.join(f'<li>{_bold(line[2:])}</li>' for line in lines)}</ul>")
+        else:
+            blocks.append(f"<p>{_bold(block)}</p>")
+    return "".join(blocks)
+
+
+def _plain(markdown):
+    """An answer as words alone, for the structured data."""
+    return re.sub(r"(?m)^- ", "", markdown.replace("**", ""))
+
+
+def _faq_body(copy, entries):
+    """The text of ``/faq``: each question under its own anchor, as on the page."""
+    parts = ["<main>", f"<h1>{escape(copy['heading'])}</h1>"]
+    for entry in entries:
+        parts.append(f'<h2 id="{escape(entry["id"])}">{escape(entry["q"])}</h2>')
+        parts.append(_answer(entry["a"]))
+        if link := entry.get("link"):
+            parts.append(f"<p>{_link(link['to'], link['label'])}</p>")
+    return "".join([*parts, "</main>"])
+
+
+def _faq_data(entries, lang):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": lang,
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": entry["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": _plain(entry["a"])},
+            }
+            for entry in entries
+        ],
+    }
+
+
+def _popin_body(form):
+    """What the open door says above its form, and the way to the questions."""
+    return "".join(
+        [
+            "<main>",
+            f"<h1>{escape(form['title'])}</h1>",
+            _paragraph(form["description"]),
+            f"<p>{_link('/faq', form['faqLink'])}</p>",
+            "</main>",
+        ]
+    )
+
+
+def _web_page(url, copy, lang):
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": copy["title"],
+        "url": url,
+        "description": copy["description"],
+        "inLanguage": lang,
+    }
+
+
 def _app(url, copy, lang):
     """The front page as a schema.org ``WebApplication``. Not the product's own card
     (``site_json_ld``), which names the licence and the repository: what is offered here is the
@@ -229,13 +306,20 @@ def pages(_instance_lang):
             body = _kind_body(
                 copy, landings["common"][lang], _read(COPY_FILE)[lang], DEMOS_PATHS[lang]
             )
-            data = {
-                "@context": "https://schema.org",
-                "@type": "WebPage",
-                "name": copy["title"],
-                "url": f"{root}{path}",
-                "description": copy["description"],
-                "inLanguage": lang,
-            }
+            data = _web_page(f"{root}{path}", copy, lang)
             result[path] = _page(copy, lang, landing["paths"], body, data)
+
+    doors = _read(DOORS_FILE)
+    for lang, path in doors["faq"]["paths"].items():
+        copy = doors["faq"][lang]
+        entries = _read(FAQ_DIR / f"{lang}.json")
+        body = _faq_body(copy, entries)
+        data = _faq_data(entries, lang)
+        result[path] = _page(copy, lang, doors["faq"]["paths"], body, data)
+
+    for lang, path in doors["popin"]["paths"].items():
+        copy = doors["popin"][lang]
+        data = _web_page(f"{root}{path}", copy, lang)
+        body = _popin_body(copy["form"])
+        result[path] = _page(copy, lang, doors["popin"]["paths"], body, data)
     return result

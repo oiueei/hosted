@@ -1,4 +1,4 @@
-"""The front page as a search engine reads it: ``/``, ``/es`` and ``/ca``.
+"""This deployment's pages as a search engine reads them.
 
 ``hosted.pages`` gives each address its own head and text from the file the SPA paints the
 page from; ``core.services.link_preview`` serves them.
@@ -41,6 +41,59 @@ KIND_ADDRESSES = [
     for kind, *paths in KINDS
     for lang, path in zip(("en", "es", "ca"), paths, strict=True)
 ]
+DOORS = json.loads(hosted_pages.DOORS_FILE.read_text(encoding="utf-8"))
+FAQ_ADDRESSES = [("/faq", "en"), ("/es/faq", "es"), ("/ca/faq", "ca")]
+POPIN_ADDRESSES = [("/popin", "en"), ("/es/popin", "es"), ("/ca/popin", "ca")]
+# The titles and descriptions are written out: they are the decision.
+HEADS = {
+    "faq": {
+        "en": (
+            "Frequently asked questions · OIUEEI",
+            "How to share, lend or give away things with your friends on OIUEEI, what it "
+            "costs and what happens to your data, in short answers.",
+        ),
+        "es": (
+            "Preguntas frecuentes · OIUEEI",
+            "Cómo compartir, prestar o regalar cosas con tus amigos en OIUEEI, cuánto "
+            "cuesta y qué pasa con tus datos, en respuestas cortas.",
+        ),
+        "ca": (
+            "Preguntes freqüents · OIUEEI",
+            "Com compartir, prestar o regalar coses amb els teus amics a OIUEEI, quant "
+            "costa i què passa amb les teves dades, en respostes curtes.",
+        ),
+    },
+    "popin": {
+        "en": (
+            "Try it free · OIUEEI",
+            "Sign in with your email, no password, and start a group to share things with "
+            "your friends, family or neighbours. Free during the beta.",
+        ),
+        "es": (
+            "Pruébalo gratis · OIUEEI",
+            "Entra con tu email, sin contraseña, y crea tu grupo para compartir cosas con "
+            "tus amigos, tu familia o tus vecinos. Gratis durante la beta.",
+        ),
+        "ca": (
+            "Prova-ho gratis · OIUEEI",
+            "Entra amb el teu correu, sense contrasenya, i crea el teu grup per compartir "
+            "coses amb els teus amics, la família o els veïns. Gratis durant la beta.",
+        ),
+    },
+}
+
+
+def _faq(lang):
+    return json.loads((hosted_pages.FAQ_DIR / f"{lang}.json").read_text(encoding="utf-8"))
+
+
+def _alternates(body):
+    return dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', body))
+
+
+def _versions(page):
+    en, es, ca = (f"http://testserver{prefix}/{page}" for prefix in ("", "/es", "/ca"))
+    return {"en": en, "es": es, "ca": ca, "x-default": en}
 
 
 @pytest.fixture
@@ -328,7 +381,9 @@ def test_the_six_ways_lead_with_the_library_and_second_hand(built, path, heading
     assert f"<h2>{escape(heading)}</h2><h3>{escape(first_card)}</h3>" in text
 
 
-@pytest.mark.parametrize(("path", "lang"), ADDRESSES + DEMOS_ADDRESSES)
+@pytest.mark.parametrize(
+    ("path", "lang"), ADDRESSES + DEMOS_ADDRESSES + FAQ_ADDRESSES + POPIN_ADDRESSES
+)
 def test_the_structured_data_offers_the_service_and_not_the_code(built, path, lang):
     scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
 
@@ -340,6 +395,95 @@ def test_the_structured_data_offers_the_service_and_not_the_code(built, path, la
             assert word not in script.lower()
 
 
+@pytest.mark.parametrize(("path", "lang"), FAQ_ADDRESSES)
+class TestTheHelpPage:
+    def test_has_the_head_of_its_language(self, built, path, lang):
+        body = _get(path)
+        title, description = HEADS["faq"][lang]
+
+        assert body.startswith(f'<!doctype html><html lang="{lang}"><head>')
+        assert f"<title>{escape(title)}</title>" in body
+        assert f'<meta name="description" content="{escape(description)}">' in body
+        assert _alternates(body) == _versions("faq")
+
+    def test_carries_every_question_under_its_anchor(self, built, path, lang):
+        text = _root(_get(path))
+        entries = _faq(lang)
+
+        assert f"<h1>{escape(DOORS['faq'][lang]['heading'])}</h1>" in text
+        assert re.findall(r'<h2 id="([^"]+)">([^<]*)</h2>', text) == [
+            (entry["id"], escape(entry["q"])) for entry in entries
+        ]
+        for entry in entries:
+            plain = re.sub(r"(?m)^- ", "", entry["a"].replace("**", ""))
+            shown = re.sub(r"<[^>]+>", "", text)
+            assert re.sub(r"\s+", "", escape(plain)) in re.sub(r"\s+", "", shown), entry["id"]
+            if link := entry.get("link"):
+                assert f'<a href="{link["to"]}">{escape(link["label"])}</a>' in text
+
+    def test_writes_no_markdown_out_as_it_is(self, built, path, lang):
+        text = _root(_get(path))
+
+        assert "**" not in text
+        assert "](" not in text
+        assert not re.search(r"(?m)^- |>- ", text)
+        assert "<strong>" in text
+        assert "<ul><li>" in text
+
+    def test_is_a_list_of_questions_and_answers(self, built, path, lang):
+        script = re.search(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
+        data = json.loads(script.group(1))
+
+        assert data["@type"] == "FAQPage"
+        assert data["inLanguage"] == lang
+        assert [item["name"] for item in data["mainEntity"]] == [e["q"] for e in _faq(lang)]
+        answers = [item["acceptedAnswer"]["text"] for item in data["mainEntity"]]
+        assert all(answers)
+        assert not any("**" in answer for answer in answers)
+
+
+@pytest.mark.parametrize(("path", "lang"), POPIN_ADDRESSES)
+class TestTheOpenDoor:
+    def test_has_the_head_and_the_text_of_its_language(self, built, path, lang):
+        body = _get(path)
+        title, description = HEADS["popin"][lang]
+        form = DOORS["popin"][lang]["form"]
+
+        assert body.startswith(f'<!doctype html><html lang="{lang}"><head>')
+        assert f"<title>{escape(title)}</title>" in body
+        assert f'<meta name="description" content="{escape(description)}">' in body
+        assert _alternates(body) == _versions("popin")
+        text = _root(body)
+        assert f"<h1>{escape(form['title'])}</h1>" in text
+        assert f"<p>{escape(form['description'])}</p>" in text
+        assert f'<a href="/faq">{escape(form["faqLink"])}</a>' in text
+
+    def test_offers_the_service_and_not_the_code(self, built, path, lang):
+        script = re.search(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
+        data = json.loads(script.group(1))
+
+        assert data["@type"] == "WebPage"
+        assert data["url"] == f"https://your-domain.test{path}"
+        assert not {"license", "isBasedOn"} & set(data)
+
+
+def test_an_answer_cannot_write_its_own_markup():
+    entry = {
+        "id": 'a"b',
+        "q": "<b>q</b>",
+        "a": "<script>x</script> **<i>**\n\n- <img>",
+        "link": {"to": '/x"y', "label": "<u>"},
+    }
+
+    body = hosted_pages._faq_body({"heading": "<h>"}, [entry])
+
+    for tag in ("<script", "<img", "<i>", "<u>", "<b>", "<h>"):
+        assert tag not in body
+    assert 'id="a&quot;b"' in body
+    assert 'href="/x&quot;y"' in body
+    assert "<strong>&lt;i&gt;</strong>" in body
+
+
 def test_the_sitemap_lists_each_with_its_versions(built):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
@@ -347,7 +491,8 @@ def test_the_sitemap_lists_each_with_its_versions(built):
 
     kinds = [landing["paths"] for landing in LANDINGS["pages"].values()]
     assert len(kinds) == 3
-    for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS, *kinds):
+    doors = [door["paths"] for door in DOORS.values()]
+    for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS, *kinds, *doors):
         for path in paths.values():
             links = urls[f"http://testserver{path}"]
             assert {link.get("hreflang"): link.get("href") for link in links} == {

@@ -3,6 +3,7 @@ import MagicLinkJoinPage from '../../components/MagicLinkJoinPage';
 import ButtonLink from '../../components/ButtonLink';
 import useTheeeme from '../../hooks/useTheeeme';
 import { faqPath } from '../index';
+import usePageLang from './usePageLang';
 
 // This deployment's open door has no target — no share token, no collection
 // code — which is exactly the case `/auth/join/` refuses to create anything
@@ -17,6 +18,8 @@ const POP_IN_ENDPOINT = '/api/v1/auth/pop-in/';
 export default function PopInPage() {
   const { t } = useTranslation();
   const { btnSecondaryStyle } = useTheeeme();
+  // `/es/popin` and `/ca/popin` say the language themselves.
+  usePageLang();
   return (
     <MagicLinkJoinPage
       ns="popin"

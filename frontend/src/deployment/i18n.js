@@ -1,3 +1,5 @@
+import doors from './content/doors.json';
+
 /**
  * The copy for this deployment's own pages, merged into the `translation`
  * namespace at startup (see `i18n/index.js`).
@@ -5,23 +7,14 @@
  * It lives here rather than in `i18n/locales/*.json` because those three files
  * are edited constantly upstream, and every string this deployment adds to them
  * would be a merge conflict on every release.
+ *
+ * The words of `/popin` and the heading and titles of `/faq` are in `content/doors.json`,
+ * which the server reads too.
  */
 
 export const deploymentI18n = {
   en: {
-    popin: {
-      title: 'Come meet us!',
-      description:
-        "Enter your email and we'll send you a magic link. One click and you're in — no password, no faff. OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.",
-      emailLabel: 'Email',
-      emailPlaceholder: 'you@email.com',
-      join: 'Pop in',
-      joining: 'Sending…',
-      magicLinkSent: 'Magic link sent! Check your inbox and click the link to join.',
-      closeThisTab: 'You can close this tab now — the link is on its way to your inbox.',
-      errorSendingLink: 'Error sending link.',
-      faqLink: 'Frequently asked questions',
-    },
+    popin: doors.popin.en.form,
     // The "you're looking at demo data" banner. The product (`DemoNotice`)
     // renders it on every page of an `is_onboarding` collection, but only once
     // these three keys exist — see SELF_HOSTING.md §4.
@@ -45,28 +38,15 @@ export const deploymentI18n = {
         'Everything that touches your data runs on European servers. The person who maintains OIUEEI lives in Barcelona and is named, in full, in the legal notice.',
     },
     faqPage: {
-      pageTitle: 'Frequently asked questions',
+      pageTitle: doors.faq.en.heading,
     },
     titles: {
-      popin: 'Pop in — OIUEEI',
-      faqPage: 'Frequently asked questions — OIUEEI',
+      popin: doors.popin.en.title,
+      faqPage: doors.faq.en.title,
     },
   },
   es: {
-    popin: {
-      title: '¡Ven a conocernos!',
-      description:
-        'Introduce tu email y te enviaremos un enlace mágico. Un clic y ya estás dentro — sin contraseñas, sin líos. OIUEEI está en beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.',
-      emailLabel: 'Email',
-      emailPlaceholder: 'tu@email.com',
-      join: 'Pásate',
-      joining: 'Enviando…',
-      magicLinkSent: '¡Enlace enviado! Revisa tu bandeja de entrada y pulsa el enlace para unirte.',
-      closeThisTab:
-        'Ya puedes cerrar esta pestaña — el enlace está de camino a tu bandeja de entrada.',
-      errorSendingLink: 'Error al enviar el enlace.',
-      faqLink: 'Preguntas frecuentes',
-    },
+    popin: doors.popin.es.form,
     demoNotice: {
       title: 'Esto es una colección de demostración',
       body: 'Las colecciones de ejemplo son compartidas por todo el que entra, y se reinician cada cierto tiempo: reservar, pedir prestado o comprar aquí no ejecuta ninguna acción real. Prueba lo que quieras y mira cómo funciona OIUEEI.',
@@ -85,28 +65,15 @@ export const deploymentI18n = {
         'Todo lo que toca tus datos funciona en servidores europeos. Quien mantiene OIUEEI vive en Barcelona y da la cara con nombre y apellidos en el aviso legal.',
     },
     faqPage: {
-      pageTitle: 'Preguntas frecuentes',
+      pageTitle: doors.faq.es.heading,
     },
     titles: {
-      popin: 'Pásate — OIUEEI',
-      faqPage: 'Preguntas frecuentes — OIUEEI',
+      popin: doors.popin.es.title,
+      faqPage: doors.faq.es.title,
     },
   },
   ca: {
-    popin: {
-      title: 'Vine a conèixer-nos!',
-      description:
-        "Introdueix el teu correu i t'enviarem un enllaç màgic. Un clic i ja hi ets — sense contrasenya, sense complicacions. OIUEEI és en beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.",
-      emailLabel: 'Correu',
-      emailPlaceholder: 'tu@correu.com',
-      join: 'Passa',
-      joining: 'Enviant…',
-      magicLinkSent: "Enllaç enviat! Revisa la safata d'entrada i fes clic a l'enllaç per unir-te.",
-      closeThisTab:
-        "Ja pots tancar aquesta pestanya — l'enllaç ja és de camí a la teva safata d'entrada.",
-      errorSendingLink: "Error en enviar l'enllaç.",
-      faqLink: 'Preguntes freqüents',
-    },
+    popin: doors.popin.ca.form,
     demoNotice: {
       title: 'Això és una col·lecció de demostració',
       body: "Les col·leccions d'exemple són compartides per tothom qui entra, i es reinicien cada cert temps: reservar, demanar en préstec o comprar aquí no executa cap acció real. Prova el que vulguis i mira com funciona OIUEEI.",
@@ -125,11 +92,11 @@ export const deploymentI18n = {
         "Tot allò que toca les teves dades funciona en servidors europeus. Qui manté OIUEEI viu a Barcelona i hi dona la cara amb nom i cognoms a l'avís legal.",
     },
     faqPage: {
-      pageTitle: 'Preguntes freqüents',
+      pageTitle: doors.faq.ca.heading,
     },
     titles: {
-      popin: 'Passa — OIUEEI',
-      faqPage: 'Preguntes freqüents — OIUEEI',
+      popin: doors.popin.ca.title,
+      faqPage: doors.faq.ca.title,
     },
   },
 };

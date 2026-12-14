@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import PageLayout from '../../components/PageLayout';
 import MarkdownText from '../../components/MarkdownText';
 import { loadFaqEntries } from '../faq';
+import usePageLang from './usePageLang';
 import './faq.css';
 
 /**
@@ -21,10 +22,10 @@ import './faq.css';
  * Each question keeps its `id`, so `/faq#precio` opens that answer and goes to it.
  */
 export default function FaqPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const { lang } = usePageLang();
   const { hash } = useLocation();
   const [entries, setEntries] = useState([]);
-  const lang = (i18n.language || 'en').split('-')[0];
 
   useEffect(() => {
     document.title = t('titles.faqPage');

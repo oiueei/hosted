@@ -69,6 +69,10 @@ the app gains none from it.
 
 ## `/faq` — one row per question
 
+It and `/popin` have one address per language (`/es/faq`, `/ca/faq`) besides the plain one, which
+follows the reader's. Their words are JSON in `deployment/content/`, so the server writes the same
+text into the HTML for whoever runs no JavaScript.
+
 Each question is a native `<details>` with its question as an `<h2>` in the `<summary>`, not
 HDS's `Accordion`: a recorded exception to DESIGN §1. The HDS one hides what is closed with
 `display: none`, where the browser's own search cannot find it; a closed `<details>` keeps its

@@ -1,0 +1,79 @@
+{
+  "faq": {
+    "paths": {
+      "en": "/faq",
+      "es": "/es/faq",
+      "ca": "/ca/faq"
+    },
+    "en": {
+      "title": "Frequently asked questions · OIUEEI",
+      "description": "How to share, lend or give away things with your friends on OIUEEI, what it costs and what happens to your data, in short answers.",
+      "heading": "Frequently asked questions"
+    },
+    "es": {
+      "title": "Preguntas frecuentes · OIUEEI",
+      "description": "Cómo compartir, prestar o regalar cosas con tus amigos en OIUEEI, cuánto cuesta y qué pasa con tus datos, en respuestas cortas.",
+      "heading": "Preguntas frecuentes"
+    },
+    "ca": {
+      "title": "Preguntes freqüents · OIUEEI",
+      "description": "Com compartir, prestar o regalar coses amb els teus amics a OIUEEI, quant costa i què passa amb les teves dades, en respostes curtes.",
+      "heading": "Preguntes freqüents"
+    }
+  },
+  "popin": {
+    "paths": {
+      "en": "/popin",
+      "es": "/es/popin",
+      "ca": "/ca/popin"
+    },
+    "en": {
+      "title": "Try it free · OIUEEI",
+      "description": "Sign in with your email, no password, and start a group to share things with your friends, family or neighbours. Free during the beta.",
+      "form": {
+        "title": "Come meet us!",
+        "description": "Enter your email and we'll send you a magic link. One click and you're in — no password, no faff. OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.",
+        "emailLabel": "Email",
+        "emailPlaceholder": "you@email.com",
+        "join": "Pop in",
+        "joining": "Sending…",
+        "magicLinkSent": "Magic link sent! Check your inbox and click the link to join.",
+        "closeThisTab": "You can close this tab now — the link is on its way to your inbox.",
+        "errorSendingLink": "Error sending link.",
+        "faqLink": "Frequently asked questions"
+      }
+    },
+    "es": {
+      "title": "Pruébalo gratis · OIUEEI",
+      "description": "Entra con tu email, sin contraseña, y crea tu grupo para compartir cosas con tus amigos, tu familia o tus vecinos. Gratis durante la beta.",
+      "form": {
+        "title": "¡Ven a conocernos!",
+        "description": "Introduce tu email y te enviaremos un enlace mágico. Un clic y ya estás dentro — sin contraseñas, sin líos. OIUEEI está en beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.",
+        "emailLabel": "Email",
+        "emailPlaceholder": "tu@email.com",
+        "join": "Pásate",
+        "joining": "Enviando…",
+        "magicLinkSent": "¡Enlace enviado! Revisa tu bandeja de entrada y pulsa el enlace para unirte.",
+        "closeThisTab": "Ya puedes cerrar esta pestaña — el enlace está de camino a tu bandeja de entrada.",
+        "errorSendingLink": "Error al enviar el enlace.",
+        "faqLink": "Preguntas frecuentes"
+      }
+    },
+    "ca": {
+      "title": "Prova-ho gratis · OIUEEI",
+      "description": "Entra amb el teu correu, sense contrasenya, i crea el teu grup per compartir coses amb els teus amics, la família o els veïns. Gratis durant la beta.",
+      "form": {
+        "title": "Vine a conèixer-nos!",
+        "description": "Introdueix el teu correu i t'enviarem un enllaç màgic. Un clic i ja hi ets — sense contrasenya, sense complicacions. OIUEEI és en beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.",
+        "emailLabel": "Correu",
+        "emailPlaceholder": "tu@correu.com",
+        "join": "Passa",
+        "joining": "Enviant…",
+        "magicLinkSent": "Enllaç enviat! Revisa la safata d'entrada i fes clic a l'enllaç per unir-te.",
+        "closeThisTab": "Ja pots tancar aquesta pestanya — l'enllaç ja és de camí a la teva safata d'entrada.",
+        "errorSendingLink": "Error en enviar l'enllaç.",
+        "faqLink": "Preguntes freqüents"
+      }
+    }
+  }
+}

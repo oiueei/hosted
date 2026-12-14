@@ -33,11 +33,15 @@ describe('this deployment declares its own pages', () => {
   test('every route, and the paths the shared components read', () => {
     expect(deploymentRoutes.map((route) => route.path)).toEqual([
       '/popin',
+      '/es/popin',
+      '/ca/popin',
       '/demos',
       '/es/demos',
       '/ca/demos',
       '/welcome',
       '/faq',
+      '/es/faq',
+      '/ca/faq',
       '/es',
       '/ca',
       '/about',

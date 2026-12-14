@@ -9,10 +9,12 @@ import { settle, switchLanguage, press } from '../test/settle';
 import App from '../App';
 import { rulesIn } from '../test/cssRules';
 import { loadFaqEntries } from './faq';
-import faqEs from './faq/es';
-import faqCa from './faq/ca';
-import faqEn from './faq/en';
+import faqEs from './content/faq/es.json';
+import faqCa from './content/faq/ca.json';
+import faqEn from './content/faq/en.json';
 import landings from './content/landings.json';
+import doors from './content/doors.json';
+import { deploymentRoutes } from './index';
 
 /**
  * The help page, and the promises its shape exists to keep.
@@ -525,6 +527,59 @@ describe('the questions a search would bring somebody with', () => {
     for (const { id, q, a } of asked) {
       const entry = faq.find((candidate) => candidate.id === id);
       expect({ q: entry.q, a: entry.a }, id).toEqual({ q, a });
+    }
+  });
+});
+
+// `/faq` and `/popin` have an address per language, which a search result points at, and the
+// server writes the same words into each (`hosted/pages.py`, from `content/`).
+describe('one address per language', () => {
+  const ADDRESSES = [
+    ['/es/faq', 'es', 'faq'],
+    ['/ca/faq', 'ca', 'faq'],
+    ['/es/popin', 'es', 'popin'],
+    ['/ca/popin', 'ca', 'popin'],
+  ];
+  const HEADING = {
+    faq: (lang) => doors.faq[lang].heading,
+    popin: (l) => doors.popin[l].form.title,
+  };
+
+  test.each(ADDRESSES)('%s is in %s, whatever the reader had', async (path, lang, page) => {
+    window.history.pushState({}, '', path);
+    render(<App />);
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: HEADING[page](lang) })
+    ).toBeInTheDocument();
+    await settle(globalThis.fetch);
+    await waitFor(() => expect(document.title).toBe(doors[page][lang].title));
+    expect(i18n.language).toBe(lang);
+    if (page === 'faq') {
+      const [first] = LANGUAGES.find(([code]) => code === lang)[1];
+      expect(await screen.findByRole('heading', { level: 2, name: first.q })).toBeInTheDocument();
+    }
+  });
+
+  test.each(['/faq', '/popin'])('%s follows the language of the reader', async (path) => {
+    await switchLanguage(i18n, 'ca');
+    window.history.pushState({}, '', path);
+    render(<App />);
+
+    const page = path.slice(1);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: HEADING[page]('ca') })
+    ).toBeInTheDocument();
+    await settle(globalThis.fetch);
+    expect(i18n.language).toBe('ca');
+  });
+
+  test('the content names the address of every language', () => {
+    for (const page of ['faq', 'popin']) {
+      expect(doors[page].paths).toEqual({ en: `/${page}`, es: `/es/${page}`, ca: `/ca/${page}` });
+      for (const path of Object.values(doors[page].paths)) {
+        expect(deploymentRoutes.map((route) => route.path)).toContain(path);
+      }
     }
   });
 });
