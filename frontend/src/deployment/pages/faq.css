@@ -31,7 +31,6 @@
 }
 
 .faq-list details summary h2 {
-  flex: 0 1 688px;
   margin: 0;
   font-size: 20px;
   font-weight: 700;
@@ -53,7 +52,6 @@
 }
 
 .faq-list .faq-answer {
-  max-width: 688px;
   margin-top: 8px;
   font-size: 18px;
   line-height: 28px;
@@ -68,23 +66,4 @@
 .faq-list .faq-answer > * + *,
 .faq-list .faq-answer > div > * + * {
   margin-top: 12px;
-}
-
-/* From breakpoint-xl the text takes a centred column and the sign stays at the end. */
-@media (min-width: 1248px) {
-  .faq-list summary {
-    position: relative;
-    justify-content: center;
-  }
-
-  .faq-list summary::after {
-    position: absolute;
-    top: calc(50% - 16px);
-    right: 0;
-  }
-
-  .faq-list .faq-answer {
-    margin-right: auto;
-    margin-left: auto;
-  }
 }

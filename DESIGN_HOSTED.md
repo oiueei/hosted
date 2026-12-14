@@ -73,8 +73,8 @@ Each question is a native `<details>` with its question as an `<h2>` in the `<su
 HDS's `Accordion`: a recorded exception to DESIGN §1. The HDS one hides what is closed with
 `display: none`, where the browser's own search cannot find it; a closed `<details>` keeps its
 text in the page. The first is open, unless the address names another (`/faq#precio`), which
-is then opened and scrolled to. The rows take the width of the content column; from the widest
-breakpoint the text sits in a centred column inside them.
+is then opened and scrolled to. Question and answer take the whole width of the content column
+at every size.
 
 ---
 

@@ -7,6 +7,7 @@ import i18n from 'i18next';
 import './testI18n';
 import { settle, switchLanguage, press } from '../test/settle';
 import App from '../App';
+import { rulesIn } from '../test/cssRules';
 import { loadFaqEntries } from './faq';
 import faqEs from './faq/es';
 import faqCa from './faq/ca';
@@ -147,6 +148,19 @@ describe('the app serves the help page', () => {
       const words = entry.a.replace(/[*_`#[\]]/g, '').slice(0, 30);
       expect(answer.textContent, entry.id).toContain(words);
     }
+  });
+
+  // jsdom does no layout, so what is pinned is what the sheet declares.
+  test('its rows use the whole width of the content column', () => {
+    const sheet = readFileSync('src/deployment/pages/faq.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+
+    expect(rulesIn(sheet, '.faq-list .faq-answer').length).toBeGreaterThan(0);
+    // Nothing caps the text, or centres it in a narrower column.
+    expect(sheet).not.toMatch(/max-width|justify-content:\s*center|margin[^;]*auto|@media/);
+    expect(sheet).not.toMatch(/flex:\s*[^;]*px|[^-]width:/);
   });
 
   test('its styles stay on the page: every rule hangs from the list', () => {
