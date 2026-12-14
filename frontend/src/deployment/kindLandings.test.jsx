@@ -16,6 +16,13 @@ window.scrollTo = vi.fn();
 const LANDINGS = [
   ['give', 6, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
   ['lend', 9, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
+  [
+    'other',
+    9,
+    '/book-order-share-swap',
+    '/es/reservar-encargar-compartir',
+    '/ca/reservar-encarregar-compartir',
+  ],
 ];
 
 const ADDRESSES = LANDINGS.flatMap(([id, cards, en, es, ca]) => [

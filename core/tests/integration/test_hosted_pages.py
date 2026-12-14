@@ -29,6 +29,12 @@ LANDINGS = json.loads(hosted_pages.LANDINGS_FILE.read_text(encoding="utf-8"))
 KINDS = [
     ("give", "/give-away-or-sell", "/es/regalar-o-vender", "/ca/regalar-o-vendre"),
     ("lend", "/library-of-things", "/es/biblioteca-de-cosas", "/ca/biblioteca-de-coses"),
+    (
+        "other",
+        "/book-order-share-swap",
+        "/es/reservar-encargar-compartir",
+        "/ca/reservar-encarregar-compartir",
+    ),
 ]
 KIND_ADDRESSES = [
     (path, lang, kind)

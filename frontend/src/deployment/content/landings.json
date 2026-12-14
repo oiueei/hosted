@@ -270,6 +270,115 @@
           }
         ]
       }
+    },
+    "other": {
+      "paths": {
+        "en": "/book-order-share-swap",
+        "es": "/es/reservar-encargar-compartir",
+        "ca": "/ca/reservar-encarregar-compartir"
+      },
+      "en": {
+        "title": "Book rooms, take orders, share and swap · OIUEEI",
+        "description": "Book rooms and machines by the day or the hour, take orders, share a van as a group or swap things without money. For co-ops, associations and groups.",
+        "h1": "Book rooms and machines, take orders, share a van, or swap things.",
+        "h2": "Book it, order it, share it, swap it",
+        "cards": [
+          "Book rooms and machines by the day or by the hour, with the space's opening hours, and each machine's own if it has them.",
+          "If the slot's free, the booking confirms itself, and it can go straight into Google Calendar.",
+          "Shared things, like the van or the drone: if two bookings clash, ask for a handover, and whoever has it decides.",
+          "See how much each shared thing actually gets used.",
+          "A bakery or a food co-op? Take orders with a date, a quantity, a minimum notice and a cap per order.",
+          "Swaps: everyone puts their things in and offers go back and forth until someone says yes. Then the things change hands on their own.",
+          "Message all your members at once, and add your own words to the booking page and the emails.",
+          "A page for your organisation and a profile for each person. Run it as a team, or let every member add things.",
+          "Export your stats and all your data whenever you like."
+        ],
+        "questions": [
+          {
+            "id": "reservas-por-horas",
+            "q": "How do bookings by the hour work?",
+            "a": "Whoever runs the space sets its opening hours, and each machine can have its own. Members pick a day and a time within them, from the shortest to the longest booking you allow. If the slot's free, it's confirmed straight away, and it can go into Google Calendar."
+          },
+          {
+            "id": "compartir-coche",
+            "q": "Can several people share a car or a van?",
+            "a": "Yes, with shared things: the group books by the day or by the hour, under each thing's own rules. If the slot's free, it's yours straight away; if it overlaps someone else's booking, you can ask them to hand it over, and it's their call."
+          },
+          {
+            "id": "trueque",
+            "q": "How does a swap work?",
+            "a": "Everyone puts their things into the swap. You ask for one, its owner picks one to three of yours, and you take turns making offers until one of you says yes. Then each thing belongs to the other person."
+          }
+        ]
+      },
+      "es": {
+        "title": "Reservas, encargos, cosas en común y trueque · OIUEEI",
+        "description": "Reserva salas y máquinas por días u horas, acepta encargos, comparte una furgoneta en grupo o intercambia sin dinero. Para cooperativas, asociaciones y grupos.",
+        "h1": "Reserva salas y máquinas, acepta encargos, comparte una furgoneta o intercambia cosas.",
+        "h2": "Resérvalo, encárgalo, compártelo, intercámbialo",
+        "cards": [
+          "Reserva salas y máquinas por días o por horas, con el horario del espacio, y el de cada máquina si tiene el suyo.",
+          "Si el hueco está libre, la reserva se confirma sola, y puede ir directa a Google Calendar.",
+          "Cosas en común, como la furgoneta o el dron: si dos reservas chocan, pide que te la cedan, y quien la tiene decide.",
+          "Mira cuánto se usa de verdad cada cosa en común.",
+          "¿Un obrador o una cooperativa de consumo? Acepta encargos con fecha, cantidad, antelación mínima y un máximo por pedido.",
+          "Trueques: cada cual sube sus cosas y las ofertas van y vienen hasta que alguien dice que sí. Entonces las cosas cambian de manos solas.",
+          "Escribe a todos los miembros a la vez, y añade tus palabras a la página de reserva y a los correos.",
+          "Una página para tu entidad y un perfil para cada persona. Llevadlo en equipo, o dejad que cada miembro añada cosas.",
+          "Exporta tus estadísticas y todos tus datos cuando quieras."
+        ],
+        "questions": [
+          {
+            "id": "reservas-por-horas",
+            "q": "¿Cómo funcionan las reservas por horas?",
+            "a": "Quien lleva el espacio pone su horario, y cada máquina puede tener el suyo. Los miembros eligen un día y una hora dentro de él, desde la reserva más corta hasta la más larga que permitas. Si el hueco está libre, se confirma al momento, y puede ir a Google Calendar."
+          },
+          {
+            "id": "compartir-coche",
+            "q": "¿Se puede compartir un coche o una furgoneta entre varias personas?",
+            "a": "Sí, con «cosas en común»: el grupo reserva por días o por horas, con las reglas que tenga cada cosa. Si el hueco está libre, es tuyo al momento; si pisa la reserva de otra persona, puedes pedirle que te la ceda, y decide ella."
+          },
+          {
+            "id": "trueque",
+            "q": "¿Cómo funciona el trueque?",
+            "a": "Cada persona pone sus cosas en el trueque. Pides una, su dueño elige entre una y tres de las tuyas, y os hacéis propuestas por turnos hasta que una de las dos partes acepta. Entonces cada cosa pasa a ser de la otra persona."
+          }
+        ]
+      },
+      "ca": {
+        "title": "Reserves, encàrrecs, coses en comú i bescanvi · OIUEEI",
+        "description": "Reserva sales i màquines per dies o hores, accepta encàrrecs, comparteix una furgoneta o intercanvia sense diners. Per a cooperatives, associacions i grups.",
+        "h1": "Reserva sales i màquines, accepta encàrrecs, comparteix una furgoneta o bescanvia coses.",
+        "h2": "Reserva-ho, encarrega-ho, comparteix-ho, bescanvia-ho",
+        "cards": [
+          "Reserva sales i màquines per dies o per hores, amb l'horari de l'espai, i el de cada màquina si en té un de propi.",
+          "Si el forat és lliure, la reserva es confirma sola, i pot anar directa a Google Calendar.",
+          "Coses en comú, com la furgoneta o el dron: si dues reserves xoquen, demana que te la cedeixin, i qui la té decideix.",
+          "Mira quant es fa servir de veritat cada cosa en comú.",
+          "Un obrador o una cooperativa de consum? Accepta encàrrecs amb data, quantitat, antelació mínima i un màxim per comanda.",
+          "Bescanvis: cadascú puja les seves coses i les ofertes van i venen fins que algú diu que sí. Llavors les coses canvien de mans soles.",
+          "Escriu a tots els membres alhora, i afegeix les teves paraules a la pàgina de reserva i als correus.",
+          "Una pàgina per a la teva entitat i un perfil per a cada persona. Porteu-ho en equip, o deixeu que cada membre hi afegeixi coses.",
+          "Exporta les teves estadístiques i totes les teves dades quan vulguis."
+        ],
+        "questions": [
+          {
+            "id": "reservas-por-horas",
+            "q": "Com funcionen les reserves per hores?",
+            "a": "Qui porta l'espai posa el seu horari, i cada màquina pot tenir el seu. Els membres trien un dia i una hora dins d'aquest horari, des de la reserva més curta fins a la més llarga que permetis. Si el forat és lliure, es confirma al moment, i pot anar a Google Calendar."
+          },
+          {
+            "id": "compartir-coche",
+            "q": "Poden diverses persones compartir un cotxe o una furgoneta?",
+            "a": "Sí, amb les coses en comú: el grup reserva per dies o per hores, amb les normes de cada cosa. Si el forat és lliure, és teu al moment; si coincideix amb la reserva d'una altra persona, li pots demanar que te'l cedeixi, i decideix ella."
+          },
+          {
+            "id": "trueque",
+            "q": "Com funciona un bescanvi?",
+            "a": "Cadascú puja les seves coses al bescanvi. En demanes una, qui la té en tria d'una a tres de les teves, i us aneu tornant fent ofertes fins que un dels dos diu que sí. Llavors cada cosa passa a ser de l'altra persona."
+          }
+        ]
+      }
     }
   }
 }
