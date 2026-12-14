@@ -14,7 +14,7 @@
         "Questions and answers on every item, for everyone to read.",
         "A reminder the day before, and requests nobody answers expire on their own.",
         "Notices by email and in the app, plus regular summaries you can silence with one click.",
-        "Add your dates to your own calendar.",
+        "Organisers can download every date to their own calendar.",
         "Show up on Google if you want to: it stays off until you switch it on.",
         "No ads, no tracking, European servers, and contact details stored encrypted.",
         "Download all your data in one click, and leave in one click too.",
@@ -36,7 +36,7 @@
         "Preguntas y respuestas en cada cosa, a la vista de todo el mundo.",
         "Un recordatorio el día antes, y las solicitudes que nadie responde caducan solas.",
         "Avisos por correo y en la app, y resúmenes periódicos que puedes silenciar con un clic.",
-        "Añade tus fechas a tu propio calendario.",
+        "Quien dinamiza puede descargar todas las fechas a su propio calendario.",
         "Aparece en Google si quieres: está desactivado hasta que lo actives.",
         "Sin anuncios, sin rastreo, con servidores europeos y los datos de contacto guardados cifrados.",
         "Descarga todos tus datos con un clic, y márchate también con un clic.",
@@ -58,7 +58,7 @@
         "Preguntes i respostes a cada cosa, a la vista de tothom.",
         "Un recordatori el dia abans, i les sol·licituds que ningú no respon caduquen soles.",
         "Avisos per correu i a l'app, i resums periòdics que pots silenciar amb un clic.",
-        "Afegeix les teves dates al teu calendari.",
+        "Qui dinamitza pot descarregar totes les dates al seu propi calendari.",
         "Surt a Google si vols: està desactivat fins que ho activis.",
         "Sense anuncis, sense rastreig, amb servidors europeus i les dades de contacte desades xifrades.",
         "Descarrega totes les teves dades amb un clic, i marxa també amb un clic.",
@@ -176,7 +176,7 @@
         "cards": [
           "Lend for free or rent for a fee, with a deposit if you like and your conditions in writing.",
           "Pick-up and return dates, a reminder the day before, and every loan logged until it comes back.",
-          "Your lending rules: the longest loan, how far ahead, how many at once per person, and which days to collect.",
+          "Your lending rules: how long a loan can be, which days to collect and return, the days you're closed and the deposit.",
           "Closed for the holidays? Close the library, or pause a single item.",
           "Got three drills? Add them as three units and lend all three at once.",
           "A welcome PDF people accept when they ask, and borrowers' contact details stored encrypted.",
@@ -210,7 +210,7 @@
         "cards": [
           "Presta gratis o alquila por un precio, con fianza si quieres y tus condiciones por escrito.",
           "Fechas de recogida y devolución, un recordatorio el día antes y cada préstamo anotado hasta que vuelve.",
-          "Tus reglas de préstamo: el préstamo más largo, con cuánta antelación, cuántos a la vez por persona y qué días se recoge.",
+          "Tus reglas de préstamo: cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis y la fianza.",
           "¿Cierras por vacaciones? Cierra la biblioteca, o pausa una sola cosa.",
           "¿Tienes tres taladros? Añádelos como tres unidades y presta los tres a la vez.",
           "Un PDF de bienvenida que se acepta al pedir, y los datos de contacto de quien toma prestado guardados cifrados.",
@@ -227,7 +227,7 @@
           {
             "id": "prestar-vecinos",
             "q": "¿Cómo presto cosas a mis amigos o vecinos?",
-            "a": "Crea una biblioteca, apunta lo que quieres prestar e invita a tus vecinos con un enlace o por email. Te piden fechas, tú aceptas o rechazas, y OIUEEI os recuerda la recogida y la devolución el día antes."
+            "a": "Crea una biblioteca, apunta lo que quieres prestar e invita a tus amigos o vecinos con un enlace o por correo. Te piden fechas, tú dices sí o no, y OIUEEI os recuerda a ambos la recogida y la devolución el día antes."
           },
           {
             "id": "varias-entidades",
@@ -240,33 +240,33 @@
         "title": "Biblioteca de coses per al teu barri o escola · OIUEEI",
         "description": "Munta una biblioteca de coses: presta gratis o lloga, amb dates, recordatoris, fiances i les teves normes. Per a veïns, escoles, associacions i cooperatives.",
         "h1": "Una biblioteca de coses per al teu barri, la teva escola o la teva associació.",
-        "h2": "Deixa-ho o lloga-ho, i sabràs sempre on és",
+        "h2": "Presta-ho o lloga-ho, i sabràs sempre on és",
         "cards": [
-          "Deixa gratis o lloga per un preu, amb fiança si vols i les teves condicions per escrit.",
+          "Presta gratis o lloga per un preu, amb fiança si vols i les teves condicions per escrit.",
           "Dates de recollida i devolució, un recordatori el dia abans i cada préstec anotat fins que torna.",
-          "Les teves normes de préstec: el préstec més llarg, amb quanta antelació, quants alhora per persona i quins dies es recull.",
+          "Les teves normes de préstec: quant pot durar, quins dies es recull i es torna, els dies que tanqueu i la fiança.",
           "Tanques per vacances? Tanca la biblioteca, o posa en pausa una sola cosa.",
-          "Tens tres trepants? Afegeix-los com a tres unitats i deixa els tres alhora.",
+          "Tens tres trepants? Afegeix-los com a tres unitats i presta els tres alhora.",
           "Un PDF de benvinguda que s'accepta en demanar, i les dades de contacte de qui ho agafa en préstec desades xifrades.",
           "Un PDF d'instruccions a cada cosa, que s'envia tan bon punt es confirma el préstec.",
-          "Una biblioteca comunitària, on cada membre deixa les seves coses, i una pàgina «Donar coses» perquè el barri li faci donacions.",
-          "Una xarxa de préstec: diverses entitats deixen des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina."
+          "Una biblioteca comunitària, on cada membre presta les seves coses, i una pàgina «Donar coses» perquè el barri li faci donacions.",
+          "Una xarxa de préstec: diverses entitats presten des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina."
         ],
         "questions": [
           {
             "id": "biblioteca-de-cosas",
             "q": "Què és una biblioteca de coses?",
-            "a": "Una col·lecció de coses que un grup deixa als seus membres: trepants, tendes de campanya, jocs de taula, coses de nadó. A OIUEEI qui la porta apunta el que hi ha, decideix quant de temps es deixa i si hi ha fiança, i cada préstec queda anotat fins que torna."
+            "a": "Una col·lecció de coses que un grup presta als seus membres: trepants, tendes de campanya, jocs de taula, coses de nadó. A OIUEEI qui la porta apunta el que hi ha, decideix quant de temps es presta i si hi ha fiança, i cada préstec queda anotat fins que torna."
           },
           {
             "id": "prestar-vecinos",
-            "q": "Com deixo coses als meus amics o veïns?",
-            "a": "Obre una biblioteca, afegeix el que vulguis deixar i convida els teus amics o veïns amb un enllaç o per correu. Ells demanen dates, tu dius que sí o que no, i OIUEEI us avisa a tots dos el dia abans de la recollida i de la devolució."
+            "q": "Com presto coses als meus amics o veïns?",
+            "a": "Obre una biblioteca, afegeix el que vulguis prestar i convida els teus amics o veïns amb un enllaç o per correu. Ells demanen dates, tu dius que sí o que no, i OIUEEI us avisa a tots dos el dia abans de la recollida i de la devolució."
           },
           {
             "id": "varias-entidades",
             "q": "Poden diverses entitats compartir una biblioteca?",
-            "a": "Sí, com a xarxa de préstec: cada entitat deixa les seves coses des d'un mateix catàleg, amb el seu punt de recollida, horari i pàgina. Qui demana en préstec ho veu tot en un sol lloc i sap on recollir cada cosa."
+            "a": "Sí, com a xarxa de préstec: cada entitat presta les seves coses des d'un mateix catàleg, amb el seu punt de recollida, horari i pàgina. Qui demana en préstec ho veu tot en un sol lloc i sap on recollir cada cosa."
           }
         ]
       }
@@ -284,7 +284,7 @@
         "h2": "Book it, order it, share it, swap it",
         "cards": [
           "Book rooms and machines by the day or by the hour, with the space's opening hours, and each machine's own if it has them.",
-          "If the slot's free, the booking confirms itself, and it can go straight into Google Calendar.",
+          "If the slot's free, the booking confirms itself, and it can land in the organisers' Google Calendar.",
           "Shared things, like the van or the drone: if two bookings clash, ask for a handover, and whoever has it decides.",
           "See how much each shared thing actually gets used.",
           "A bakery or a food co-op? Take orders with a date, a quantity, a minimum notice and a cap per order.",
@@ -297,7 +297,7 @@
           {
             "id": "reservas-por-horas",
             "q": "How do bookings by the hour work?",
-            "a": "Whoever runs the space sets its opening hours, and each machine can have its own. Members pick a day and a time within them, from the shortest to the longest booking you allow. If the slot's free, it's confirmed straight away, and it can go into Google Calendar."
+            "a": "Whoever runs the space sets its opening hours, and each machine can have its own. Members pick a day and a time within them, from the shortest to the longest booking you allow. If the slot's free, it's confirmed straight away, and it can show up in the organisers' Google Calendar."
           },
           {
             "id": "compartir-coche",
@@ -318,10 +318,10 @@
         "h2": "Resérvalo, encárgalo, compártelo, intercámbialo",
         "cards": [
           "Reserva salas y máquinas por días o por horas, con el horario del espacio, y el de cada máquina si tiene el suyo.",
-          "Si el hueco está libre, la reserva se confirma sola, y puede ir directa a Google Calendar.",
+          "Si el hueco está libre, la reserva se confirma sola, y puede aparecer en el Google Calendar de quien dinamiza.",
           "Cosas en común, como la furgoneta o el dron: si dos reservas chocan, pide que te la cedan, y quien la tiene decide.",
           "Mira cuánto se usa de verdad cada cosa en común.",
-          "¿Un obrador o una cooperativa de consumo? Acepta encargos con fecha, cantidad, antelación mínima y un máximo por pedido.",
+          "¿Un obrador o una cooperativa de consumo? Acepta encargos con fecha, cantidad, antelación mínima y un máximo por encargo.",
           "Trueques: cada cual sube sus cosas y las ofertas van y vienen hasta que alguien dice que sí. Entonces las cosas cambian de manos solas.",
           "Escribe a todos los miembros a la vez, y añade tus palabras a la página de reserva y a los correos.",
           "Una página para tu entidad y un perfil para cada persona. Llevadlo en equipo, o dejad que cada miembro añada cosas.",
@@ -331,7 +331,7 @@
           {
             "id": "reservas-por-horas",
             "q": "¿Cómo funcionan las reservas por horas?",
-            "a": "Quien lleva el espacio pone su horario, y cada máquina puede tener el suyo. Los miembros eligen un día y una hora dentro de él, desde la reserva más corta hasta la más larga que permitas. Si el hueco está libre, se confirma al momento, y puede ir a Google Calendar."
+            "a": "Quien lleva el espacio pone su horario, y cada máquina puede tener el suyo. Los miembros eligen un día y una hora dentro de él, desde la reserva más corta hasta la más larga que permitas. Si el hueco está libre, se confirma al momento, y puede aparecer en el Google Calendar de quien dinamiza."
           },
           {
             "id": "compartir-coche",
@@ -352,10 +352,10 @@
         "h2": "Reserva-ho, encarrega-ho, comparteix-ho, bescanvia-ho",
         "cards": [
           "Reserva sales i màquines per dies o per hores, amb l'horari de l'espai, i el de cada màquina si en té un de propi.",
-          "Si el forat és lliure, la reserva es confirma sola, i pot anar directa a Google Calendar.",
+          "Si el forat és lliure, la reserva es confirma sola, i pot aparèixer al Google Calendar de qui dinamitza.",
           "Coses en comú, com la furgoneta o el dron: si dues reserves xoquen, demana que te la cedeixin, i qui la té decideix.",
           "Mira quant es fa servir de veritat cada cosa en comú.",
-          "Un obrador o una cooperativa de consum? Accepta encàrrecs amb data, quantitat, antelació mínima i un màxim per comanda.",
+          "Un obrador o una cooperativa de consum? Accepta encàrrecs amb data, quantitat, antelació mínima i un màxim per encàrrec.",
           "Bescanvis: cadascú puja les seves coses i les ofertes van i venen fins que algú diu que sí. Llavors les coses canvien de mans soles.",
           "Escriu a tots els membres alhora, i afegeix les teves paraules a la pàgina de reserva i als correus.",
           "Una pàgina per a la teva entitat i un perfil per a cada persona. Porteu-ho en equip, o deixeu que cada membre hi afegeixi coses.",
@@ -365,7 +365,7 @@
           {
             "id": "reservas-por-horas",
             "q": "Com funcionen les reserves per hores?",
-            "a": "Qui porta l'espai posa el seu horari, i cada màquina pot tenir el seu. Els membres trien un dia i una hora dins d'aquest horari, des de la reserva més curta fins a la més llarga que permetis. Si el forat és lliure, es confirma al moment, i pot anar a Google Calendar."
+            "a": "Qui porta l'espai posa el seu horari, i cada màquina pot tenir el seu. Els membres trien un dia i una hora dins d'aquest horari, des de la reserva més curta fins a la més llarga que permetis. Si el forat és lliure, es confirma al moment, i pot aparèixer al Google Calendar de qui dinamitza."
           },
           {
             "id": "compartir-coche",

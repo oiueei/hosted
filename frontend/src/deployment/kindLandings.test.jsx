@@ -141,3 +141,46 @@ describe('the landing of each kind of group', () => {
     }
   });
 });
+
+// Each of these once promised something the app does not do: a library has no horizon nor a
+// cap per person (they are a shed's), and only whoever runs a group downloads its calendar
+// or connects a Google Calendar.
+describe('what the landings promise is what the app does', () => {
+  const all = (lang) =>
+    JSON.stringify([content.common[lang], Object.values(content.pages).map((page) => page[lang])]);
+
+  const SAID = {
+    en: [
+      'how long a loan can be, which days to collect and return, the days you’re closed and the deposit.',
+      'Organisers can download every date to their own calendar.',
+      'it can land in the organisers’ Google Calendar.',
+      'it can show up in the organisers’ Google Calendar.',
+    ],
+    es: [
+      'cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis y la fianza.',
+      'Quien dinamiza puede descargar todas las fechas a su propio calendario.',
+      'puede aparecer en el Google Calendar de quien dinamiza.',
+      'y un máximo por encargo.',
+      'invita a tus amigos o vecinos con un enlace o por correo.',
+    ],
+    ca: [
+      'quant pot durar, quins dies es recull i es torna, els dies que tanqueu i la fiança.',
+      'Qui dinamitza pot descarregar totes les dates al seu propi calendari.',
+      'pot aparèixer al Google Calendar de qui dinamitza.',
+      'i un màxim per encàrrec.',
+      'Presta-ho o lloga-ho, i sabràs sempre on és',
+    ],
+  };
+  const NEVER = {
+    en: [/how far ahead/i, /how many at once/i, /to your own calendar/i, /go (straight )?into/i],
+    es: [/antelación, cuántos/i, /a tu propio calendario/i, /máximo por pedido/i],
+    // Lending is "prestar" in the app and in what a search reads; "deixeu que" (let) stays.
+    ca: [/amb quanta antelació/i, /al teu calendari/i, /per comanda/i, /\bdeix(a|es|o|en|ar)\b/i],
+  };
+
+  test.each(['en', 'es', 'ca'])('in %s', (lang) => {
+    const text = all(lang).replaceAll("'", '’');
+    for (const sentence of SAID[lang]) expect(text).toContain(sentence);
+    for (const claim of NEVER[lang]) expect(text).not.toMatch(claim);
+  });
+});
