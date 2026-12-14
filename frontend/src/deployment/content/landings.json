@@ -161,6 +161,115 @@
           }
         ]
       }
+    },
+    "lend": {
+      "paths": {
+        "en": "/library-of-things",
+        "es": "/es/biblioteca-de-cosas",
+        "ca": "/ca/biblioteca-de-coses"
+      },
+      "en": {
+        "title": "Library of things for your neighbourhood or school · OIUEEI",
+        "description": "Start a library of things: lend for free or rent out, with dates, reminders, deposits and your own rules. For neighbours, schools, associations and co-ops.",
+        "h1": "A library of things for your neighbourhood, school or association.",
+        "h2": "Lend it, rent it, and always know where it is",
+        "cards": [
+          "Lend for free or rent for a fee, with a deposit if you like and your conditions in writing.",
+          "Pick-up and return dates, a reminder the day before, and every loan logged until it comes back.",
+          "Your lending rules: the longest loan, how far ahead, how many at once per person, and which days to collect.",
+          "Closed for the holidays? Close the library, or pause a single item.",
+          "Got three drills? Add them as three units and lend all three at once.",
+          "A welcome PDF people accept when they ask, and borrowers' contact details stored encrypted.",
+          "An instructions PDF on every item, sent as soon as the loan is confirmed.",
+          "A community library, where every member lends their own things, and a ‘Donate things’ page so the neighbourhood can give to it.",
+          "A lending network: several organisations lend from one shelf, each with its own pick-up point, hours and page."
+        ],
+        "questions": [
+          {
+            "id": "biblioteca-de-cosas",
+            "q": "What is a library of things?",
+            "a": "A collection of things a group lends to its members: drills, tents, board games, baby gear. On OIUEEI whoever runs it lists what there is, decides how long things go out for and whether there's a deposit, and every loan is logged until it comes back."
+          },
+          {
+            "id": "prestar-vecinos",
+            "q": "How do I lend things to my friends or neighbours?",
+            "a": "Start a library, add what you'd like to lend and invite your friends or neighbours with a link or by email. They ask for dates, you say yes or no, and OIUEEI reminds you both the day before pick-up and return."
+          },
+          {
+            "id": "varias-entidades",
+            "q": "Can several organisations share one library?",
+            "a": "Yes, as a lending network: each organisation lends its own things from one shared catalogue, with its own pick-up point, opening hours and page. Borrowers see everything in one place and know where to collect each thing."
+          }
+        ]
+      },
+      "es": {
+        "title": "Biblioteca de cosas para tu barrio o tu escuela · OIUEEI",
+        "description": "Monta una biblioteca de cosas: presta gratis o alquila, con fechas, recordatorios, fianzas y tus reglas. Para vecinos, escuelas, asociaciones y cooperativas.",
+        "h1": "Una biblioteca de cosas para tu barrio, tu escuela o tu asociación.",
+        "h2": "Préstalo o alquílalo, y sabrás siempre dónde está",
+        "cards": [
+          "Presta gratis o alquila por un precio, con fianza si quieres y tus condiciones por escrito.",
+          "Fechas de recogida y devolución, un recordatorio el día antes y cada préstamo anotado hasta que vuelve.",
+          "Tus reglas de préstamo: el préstamo más largo, con cuánta antelación, cuántos a la vez por persona y qué días se recoge.",
+          "¿Cierras por vacaciones? Cierra la biblioteca, o pausa una sola cosa.",
+          "¿Tienes tres taladros? Añádelos como tres unidades y presta los tres a la vez.",
+          "Un PDF de bienvenida que se acepta al pedir, y los datos de contacto de quien toma prestado guardados cifrados.",
+          "Un PDF de instrucciones en cada cosa, que se envía en cuanto se confirma el préstamo.",
+          "Una biblioteca comunitaria, donde cada miembro presta sus cosas, y una página «Donar cosas» para que el barrio le done.",
+          "Una red de préstamo: varias entidades prestan desde un mismo estante, cada una con su punto de recogida, su horario y su página."
+        ],
+        "questions": [
+          {
+            "id": "biblioteca-de-cosas",
+            "q": "¿Qué es una biblioteca de cosas?",
+            "a": "Una colección de objetos que un grupo presta a sus miembros: taladros, tiendas de campaña, juegos, cosas de crianza. En OIUEEI, quien la gestiona apunta lo que hay, decide cuánto tiempo se presta y si se pide fianza, y cada préstamo queda apuntado hasta que se devuelve."
+          },
+          {
+            "id": "prestar-vecinos",
+            "q": "¿Cómo presto cosas a mis amigos o vecinos?",
+            "a": "Crea una biblioteca, apunta lo que quieres prestar e invita a tus vecinos con un enlace o por email. Te piden fechas, tú aceptas o rechazas, y OIUEEI os recuerda la recogida y la devolución el día antes."
+          },
+          {
+            "id": "varias-entidades",
+            "q": "¿Pueden varias entidades compartir una biblioteca?",
+            "a": "Sí, como red de préstamo: cada entidad presta sus cosas desde un mismo catálogo, con su punto de recogida, su horario y su página. Quien pide prestado lo ve todo en un solo sitio y sabe dónde recoger cada cosa."
+          }
+        ]
+      },
+      "ca": {
+        "title": "Biblioteca de coses per al teu barri o escola · OIUEEI",
+        "description": "Munta una biblioteca de coses: presta gratis o lloga, amb dates, recordatoris, fiances i les teves normes. Per a veïns, escoles, associacions i cooperatives.",
+        "h1": "Una biblioteca de coses per al teu barri, la teva escola o la teva associació.",
+        "h2": "Deixa-ho o lloga-ho, i sabràs sempre on és",
+        "cards": [
+          "Deixa gratis o lloga per un preu, amb fiança si vols i les teves condicions per escrit.",
+          "Dates de recollida i devolució, un recordatori el dia abans i cada préstec anotat fins que torna.",
+          "Les teves normes de préstec: el préstec més llarg, amb quanta antelació, quants alhora per persona i quins dies es recull.",
+          "Tanques per vacances? Tanca la biblioteca, o posa en pausa una sola cosa.",
+          "Tens tres trepants? Afegeix-los com a tres unitats i deixa els tres alhora.",
+          "Un PDF de benvinguda que s'accepta en demanar, i les dades de contacte de qui ho agafa en préstec desades xifrades.",
+          "Un PDF d'instruccions a cada cosa, que s'envia tan bon punt es confirma el préstec.",
+          "Una biblioteca comunitària, on cada membre deixa les seves coses, i una pàgina «Donar coses» perquè el barri li faci donacions.",
+          "Una xarxa de préstec: diverses entitats deixen des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina."
+        ],
+        "questions": [
+          {
+            "id": "biblioteca-de-cosas",
+            "q": "Què és una biblioteca de coses?",
+            "a": "Una col·lecció de coses que un grup deixa als seus membres: trepants, tendes de campanya, jocs de taula, coses de nadó. A OIUEEI qui la porta apunta el que hi ha, decideix quant de temps es deixa i si hi ha fiança, i cada préstec queda anotat fins que torna."
+          },
+          {
+            "id": "prestar-vecinos",
+            "q": "Com deixo coses als meus amics o veïns?",
+            "a": "Obre una biblioteca, afegeix el que vulguis deixar i convida els teus amics o veïns amb un enllaç o per correu. Ells demanen dates, tu dius que sí o que no, i OIUEEI us avisa a tots dos el dia abans de la recollida i de la devolució."
+          },
+          {
+            "id": "varias-entidades",
+            "q": "Poden diverses entitats compartir una biblioteca?",
+            "a": "Sí, com a xarxa de préstec: cada entitat deixa les seves coses des d'un mateix catàleg, amb el seu punt de recollida, horari i pàgina. Qui demana en préstec ho veu tot en un sol lloc i sap on recollir cada cosa."
+          }
+        ]
+      }
     }
   }
 }

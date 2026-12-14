@@ -26,7 +26,10 @@ DEMOS = json.loads(hosted_pages.DEMOS_FILE.read_text(encoding="utf-8"))
 COPY = json.loads(hosted_pages.COPY_FILE.read_text(encoding="utf-8"))
 LANDINGS = json.loads(hosted_pages.LANDINGS_FILE.read_text(encoding="utf-8"))
 # The addresses are written out: they are the decision, and the search results hold them.
-KINDS = [("give", "/give-away-or-sell", "/es/regalar-o-vender", "/ca/regalar-o-vendre")]
+KINDS = [
+    ("give", "/give-away-or-sell", "/es/regalar-o-vender", "/ca/regalar-o-vendre"),
+    ("lend", "/library-of-things", "/es/biblioteca-de-cosas", "/ca/biblioteca-de-coses"),
+]
 KIND_ADDRESSES = [
     (path, lang, kind)
     for kind, *paths in KINDS
