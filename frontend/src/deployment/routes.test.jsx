@@ -58,6 +58,9 @@ describe('this deployment declares its own pages', () => {
       '/book-order-share-swap',
       '/es/reservar-encargar-compartir',
       '/ca/reservar-encarregar-compartir',
+      '/for-organisations',
+      '/es/para-entidades',
+      '/ca/per-a-entitats',
     ]);
     // The three values that make LoginPage, SiteFooter, CollectionPage and
     // VerifyPage behave as a hosted service rather than as an invite-only

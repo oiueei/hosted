@@ -403,6 +403,178 @@
           }
         ]
       }
+    },
+    "orgs": {
+      "paths": {
+        "en": "/for-organisations",
+        "es": "/es/para-entidades",
+        "ca": "/ca/per-a-entitats"
+      },
+      "en": {
+        "title": "For organisations: a library of things and shared resources · OIUEEI",
+        "description": "Co-ops, associations, parents' associations and community centres: share things and resources among your members, with other organisations and with the neighbourhood. No ads, no fees.",
+        "h1": "Share what your organisation already has: among your people, with other organisations and with the neighbourhood.",
+        "intro": "For co-ops, associations, parents' associations, community centres and neighbourhood venues in the social and solidarity economy that want to make things last longer, buy less and get more out of what they already have.",
+        "h2": "What you can set up",
+        "cards": [
+          "Private groups for your members: share among yourselves what belongs to everyone, out of view from outside.",
+          "Groups open to the neighbourhood: a stall to give away or sell, or a library of things with dates, reminders, a deposit if you want one and your conditions in writing.",
+          "Internal resources: rooms and machines booked by the day or by the hour, and shared things such as a van or a drone. If two bookings clash, whoever has it decides whether to give it up.",
+          "With other organisations: a lending network where each one lends its own things from a shared catalogue, with its own pickup point and opening hours.",
+          "With the local economy: a bakery or a consumer co-op that takes orders with a date, a quantity and minimum notice. Payment is handled separately, with no fees.",
+          "A swap with no money involved, so things change hands within your community.",
+          "Run it as a team: several people with full control, and a page for your organisation with your logo and contact details."
+        ],
+        "questionsHeading": "What organisations usually ask",
+        "questions": [
+          {
+            "id": "equipo",
+            "q": "Who can run it?",
+            "a": "Several people at once, each with full control of the group. In a library or a stall you can also let every member add their own things. There are no passwords: everyone signs in with a link sent to their email."
+          },
+          {
+            "id": "entidad-datos",
+            "q": "Who is responsible for the data?",
+            "a": "Whoever maintains OIUEEI is responsible for the accounts and the service. Whoever runs a group sees their members' names and email addresses, and must use them only for the group. If your library asks for name, address, phone and ID to lend, your organisation is responsible for that data and OIUEEI stores it, encrypted, on your behalf (art. 28 GDPR). The providers are listed in the privacy notice.",
+            "link": {
+              "to": "/legal",
+              "label": "Read the privacy notice"
+            }
+          },
+          {
+            "id": "sacar-datos",
+            "q": "Can we get figures for an annual report or a grant?",
+            "a": "Yes. Whoever runs the group downloads a CSV summary with how many members and things there are, and the bookings, loans and sign-ups of the last 90 days: download it every quarter if you want to cover a whole year. You can also download the calendar and a full copy of the group."
+          },
+          {
+            "front": "precio"
+          },
+          {
+            "id": "irse",
+            "q": "What if we want to leave one day?",
+            "a": "Download your data whenever you like: each person's and the whole group. And if OIUEEI ever closed, there would be at least 90 days' notice."
+          },
+          {
+            "id": "empezar",
+            "q": "Where do we start?",
+            "a": "Look at the examples, no account needed. Then sign in with your email, create a group with ten things and invite the first people. If you have questions, write to us and we will get back to you.",
+            "link": {
+              "to": "/demos",
+              "label": "Look at the examples"
+            }
+          }
+        ]
+      },
+      "es": {
+        "title": "Para entidades: biblioteca de cosas y recursos en común · OIUEEI",
+        "description": "Cooperativas, asociaciones, AFA, ateneos y casales: compartid cosas y recursos entre vuestros miembros, con otras entidades y con el barrio. Sin anuncios ni comisiones.",
+        "h1": "Compartid lo que vuestra entidad ya tiene: entre vuestra gente, con otras entidades y con el barrio.",
+        "intro": "Para cooperativas, asociaciones, AFA, ateneos, casales y equipamientos de barrio de la economía social y solidaria que quieren alargar la vida de las cosas, comprar menos y aprovechar mejor lo que ya tienen.",
+        "h2": "Lo que podéis montar",
+        "cards": [
+          "Grupos privados para vuestros socios: compartid entre vosotros lo que es de todos, sin que se vea desde fuera.",
+          "Grupos abiertos al barrio: un rastrillo para regalar o vender, o una biblioteca de cosas con fechas, recordatorios, fianza si la queréis y vuestras condiciones por escrito.",
+          "Recursos internos: salas y máquinas que se reservan por días o por horas, y cosas en común, como una furgoneta o un dron. Si dos reservas chocan, quien la tiene decide si la cede.",
+          "Con otras entidades: una red de préstamo en la que cada una presta sus cosas desde un mismo catálogo, con su punto de recogida y su horario.",
+          "Con la economía local: un obrador o una cooperativa de consumo que acepta encargos con fecha, cantidad y antelación mínima. El pago va aparte y sin comisiones.",
+          "Un trueque sin dinero, para que las cosas cambien de manos dentro de vuestra comunidad.",
+          "Llevadlo en equipo: varias personas con control total, y una página para vuestra entidad con vuestro logo y vuestro contacto."
+        ],
+        "questionsHeading": "Lo que suele preguntar una entidad",
+        "questions": [
+          {
+            "id": "equipo",
+            "q": "¿Quién puede llevarlo?",
+            "a": "Varias personas a la vez, cada una con control total del grupo. En una biblioteca o un rastrillo también podéis dejar que cada miembro añada sus cosas. No hay contraseñas: cada cual entra con un enlace que le llega al correo."
+          },
+          {
+            "id": "entidad-datos",
+            "q": "¿Quién es responsable de los datos?",
+            "a": "De las cuentas y del servicio responde quien mantiene OIUEEI. Quien gestiona un grupo ve el nombre y el correo de sus miembros, y solo debe usarlos para el grupo. Si vuestra biblioteca pide nombre, dirección, teléfono y documento para prestar, de esos datos responde vuestra entidad y OIUEEI los guarda, cifrados, por su encargo (art. 28 del RGPD). Los proveedores están en el aviso de privacidad.",
+            "link": {
+              "to": "/legal",
+              "label": "Leer el aviso de privacidad"
+            }
+          },
+          {
+            "id": "sacar-datos",
+            "q": "¿Podemos sacar datos para una memoria o una subvención?",
+            "a": "Sí. Quien gestiona el grupo descarga un resumen en CSV con cuántos miembros y cosas hay, y las reservas, préstamos y altas de los últimos 90 días: descargadlo cada trimestre si queréis contar un año entero. También podéis bajar el calendario y una copia completa del grupo."
+          },
+          {
+            "front": "precio"
+          },
+          {
+            "id": "irse",
+            "q": "¿Y si un día queremos irnos?",
+            "a": "Descargáis vuestros datos cuando queráis: los de cada persona y el grupo entero. Y si OIUEEI cerrara, se avisaría con 90 días como mínimo."
+          },
+          {
+            "id": "empezar",
+            "q": "¿Por dónde empezamos?",
+            "a": "Mirad los ejemplos, sin cuenta. Después entrad con vuestro correo, cread un grupo con diez cosas e invitad a las primeras personas. Si tenéis dudas, escribidnos y os respondemos.",
+            "link": {
+              "to": "/es/demos",
+              "label": "Mira los ejemplos"
+            }
+          }
+        ]
+      },
+      "ca": {
+        "title": "Per a entitats: biblioteca de coses i recursos en comú · OIUEEI",
+        "description": "Cooperatives, associacions, AFA, ateneus i casals: compartiu coses i recursos entre els vostres membres, amb altres entitats i amb el barri. Sense anuncis ni comissions.",
+        "h1": "Compartiu el que la vostra entitat ja té: entre la vostra gent, amb altres entitats i amb el barri.",
+        "intro": "Per a cooperatives, associacions, AFA, ateneus, casals i equipaments de barri de l'economia social i solidària que volen allargar la vida de les coses, comprar menys i aprofitar millor el que ja tenen.",
+        "h2": "El que podeu muntar",
+        "cards": [
+          "Grups privats per als vostres socis: compartiu entre vosaltres el que és de tothom, sense que es vegi des de fora.",
+          "Grups oberts al barri: una paradeta per regalar o vendre, o una biblioteca de coses amb dates, recordatoris, fiança si la voleu i les vostres condicions per escrit.",
+          "Recursos interns: sales i màquines que es reserven per dies o per hores, i coses en comú, com una furgoneta o un dron. Si dues reserves xoquen, qui la té decideix si la cedeix.",
+          "Amb altres entitats: una xarxa de préstec on cadascuna presta les seves coses des d'un mateix catàleg, amb el seu punt de recollida i el seu horari.",
+          "Amb l'economia local: un obrador o una cooperativa de consum que accepta encàrrecs amb data, quantitat i antelació mínima. El pagament va a part i sense comissions.",
+          "Un bescanvi sense diners, perquè les coses canviïn de mans dins la vostra comunitat.",
+          "Porteu-lo en equip: diverses persones amb control total, i una pàgina per a la vostra entitat amb el vostre logo i el vostre contacte."
+        ],
+        "questionsHeading": "El que sol preguntar una entitat",
+        "questions": [
+          {
+            "id": "equipo",
+            "q": "Qui el pot portar?",
+            "a": "Diverses persones alhora, cadascuna amb control total del grup. En una biblioteca o una paradeta també podeu deixar que cada membre hi afegeixi les seves coses. No hi ha contrasenyes: cadascú entra amb un enllaç que li arriba al correu."
+          },
+          {
+            "id": "entidad-datos",
+            "q": "Qui és responsable de les dades?",
+            "a": "Dels comptes i del servei en respon qui manté OIUEEI. Qui gestiona un grup veu el nom i el correu dels seus membres, i només els ha de fer servir per al grup. Si la vostra biblioteca demana nom, adreça, telèfon i document per prestar, d'aquestes dades en respon la vostra entitat i OIUEEI les desa, xifrades, per encàrrec seu (art. 28 del RGPD). Els proveïdors surten a l'avís de privacitat.",
+            "link": {
+              "to": "/legal",
+              "label": "Llegir l'avís de privacitat"
+            }
+          },
+          {
+            "id": "sacar-datos",
+            "q": "Podem treure dades per a una memòria o una subvenció?",
+            "a": "Sí. Qui gestiona el grup descarrega un resum en CSV amb quants membres i coses hi ha, i les reserves, els préstecs i les altes dels últims 90 dies: descarregueu-lo cada trimestre si voleu explicar un any sencer. També podeu baixar el calendari i una còpia completa del grup."
+          },
+          {
+            "front": "precio"
+          },
+          {
+            "id": "irse",
+            "q": "I si un dia volem marxar?",
+            "a": "Descarregueu les vostres dades quan vulgueu: les de cada persona i el grup sencer. I si OIUEEI tanqués, s'avisaria amb 90 dies com a mínim."
+          },
+          {
+            "id": "empezar",
+            "q": "Per on comencem?",
+            "a": "Mireu els exemples, sense compte. Després entreu amb el vostre correu, creeu un grup amb deu coses i convideu les primeres persones. Si teniu dubtes, escriviu-nos i us responem.",
+            "link": {
+              "to": "/ca/demos",
+              "label": "Mira els exemples"
+            }
+          }
+        ]
+      }
     }
   }
 }

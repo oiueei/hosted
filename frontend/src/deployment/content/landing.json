@@ -76,6 +76,11 @@
         "id": "other",
         "text": "Book rooms and machines, take orders, share a car or swap things.",
         "button": "Book and share"
+      },
+      {
+        "id": "orgs",
+        "text": "Are you a co-op, an association or a parents' association? Set it up for your people.",
+        "button": "For organisations"
       }
     ],
     "questionsHeading": "Three common questions",
@@ -196,6 +201,11 @@
         "id": "other",
         "text": "Reserva salas y máquinas, acepta encargos, comparte un coche o intercambia cosas.",
         "button": "Reservar y compartir"
+      },
+      {
+        "id": "orgs",
+        "text": "¿Sois una cooperativa, una asociación o una AFA? Montadlo para vuestra gente.",
+        "button": "Para entidades"
       }
     ],
     "questionsHeading": "Tres preguntas frecuentes",
@@ -316,6 +326,11 @@
         "id": "other",
         "text": "Reserva sales i màquines, accepta encàrrecs, comparteix un cotxe o bescanvia coses.",
         "button": "Reservar i compartir"
+      },
+      {
+        "id": "orgs",
+        "text": "Sou una cooperativa, una associació o una AFA? Munteu-ho per a la vostra gent.",
+        "button": "Per a entitats"
       }
     ],
     "questionsHeading": "Tres preguntes freqüents",

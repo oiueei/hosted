@@ -40,6 +40,7 @@ export default function KindLandingPage() {
         <LandingTop front={front[lang]} prefix={prefix} />
         <div className="landing-col kind-title">
           <h1>{copy.h1}</h1>
+          {copy.intro && <p className="kind-intro">{copy.intro}</p>}
         </div>
         <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
       </div>

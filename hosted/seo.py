@@ -29,6 +29,7 @@ Housing co-ops, associations and neighbourhood groups use it to share what they 
 - [Library of things]({library})
 - [Give away or sell second-hand]({give})
 - [Book, order, share and swap]({other})
+- [For organisations]({orgs})
 - [Example groups you can look around without an account]({demos})
 - [Frequently asked questions]({faq})
 - [Try it free]({popin})
@@ -53,6 +54,7 @@ def llms_text():
         "library": landings["lend"]["paths"]["en"],
         "give": landings["give"]["paths"]["en"],
         "other": landings["other"]["paths"]["en"],
+        "orgs": landings["orgs"]["paths"]["en"],
         "demos": DEMOS_PATHS["en"],
         "faq": doors["faq"]["paths"]["en"],
         "popin": doors["popin"]["paths"]["en"],

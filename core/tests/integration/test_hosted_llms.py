@@ -40,7 +40,8 @@ def test_every_link_is_an_address_the_sitemap_lists(deployed):
 
     links = _links(client.get("/llms.txt").content.decode())
 
-    assert len(links) == 10
+    assert len(links) == 11
+    assert f"{ROOT}/for-organisations" in links
     assert all(link.startswith(f"{ROOT}/") for link in links)
     # /legal is in the sitemap too: it is one of the product's own two.
     assert [urlsplit(link).path for link in links if urlsplit(link).path not in listed] == []

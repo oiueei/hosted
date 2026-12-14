@@ -63,6 +63,10 @@ export const deploymentRoutes = [
   { path: '/book-order-share-swap', Component: KindLandingPage },
   { path: '/es/reservar-encargar-compartir', Component: KindLandingPage },
   { path: '/ca/reservar-encarregar-compartir', Component: KindLandingPage },
+  // The page for organisations, on the same template.
+  { path: '/for-organisations', Component: KindLandingPage },
+  { path: '/es/para-entidades', Component: KindLandingPage },
+  { path: '/ca/per-a-entitats', Component: KindLandingPage },
 ];
 
 // The front page: what somebody with no session finds at `/` (with one, it is the app's

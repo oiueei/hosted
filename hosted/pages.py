@@ -128,6 +128,7 @@ def _kind_body(copy, common, front, demos_path, lang):
             "<main>",
             _paragraph(front["beta"]),
             f"<h1>{escape(copy['h1'])}</h1>",
+            _paragraph(copy["intro"]) if "intro" in copy else "",
             _doors(front, demos_path, lang),
             f"<h2>{escape(copy['h2'])}</h2>",
             _list(copy["cards"]),

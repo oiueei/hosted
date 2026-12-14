@@ -607,7 +607,11 @@ describe('the help page holds every question the marketing pages ask', () => {
   test.each(LANGUAGES)('%s', (lang, entries) => {
     const asked = [
       ...front[lang].questions,
-      ...Object.values(landings.pages).flatMap((page) => page[lang].questions),
+      // The page for organisations is left out: it speaks to an organisation, and /faq answers
+      // one person.
+      ...Object.entries(landings.pages)
+        .filter(([id]) => id !== 'orgs')
+        .flatMap(([, page]) => page[lang].questions),
     ].filter((question) => !question.front);
 
     expect(asked).toHaveLength(12);

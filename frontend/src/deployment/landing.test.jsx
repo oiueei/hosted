@@ -13,6 +13,7 @@ import ca from '../i18n/locales/ca.json';
 import content from './content/landing.json';
 import LandingPage from './pages/LandingPage';
 import { externalForms, visitorHome } from './index';
+import { declared, rulesIn } from '../test/cssRules';
 
 expect.extend(toHaveNoViolations);
 window.scrollTo = vi.fn();
@@ -245,13 +246,21 @@ describe('what the page says', () => {
 
   // The addresses are written out, as in the test of those pages.
   test.each([
-    ['/about', 'en', '/library-of-things', '/give-away-or-sell', '/book-order-share-swap'],
+    [
+      '/about',
+      'en',
+      '/library-of-things',
+      '/give-away-or-sell',
+      '/book-order-share-swap',
+      '/for-organisations',
+    ],
     [
       '/es',
       'es',
       '/es/biblioteca-de-cosas',
       '/es/regalar-o-vender',
       '/es/reservar-encargar-compartir',
+      '/es/para-entidades',
     ],
     [
       '/ca',
@@ -259,6 +268,7 @@ describe('what the page says', () => {
       '/ca/biblioteca-de-coses',
       '/ca/regalar-o-vendre',
       '/ca/reservar-encarregar-compartir',
+      '/ca/per-a-entitats',
     ],
   ])('%s leads to the page of each kind of group in %s', async (path, lang, ...targets) => {
     visit(path);
@@ -278,6 +288,47 @@ describe('what the page says', () => {
     visit('/about');
     await title();
     expect(await axe(document.body)).toHaveNoViolations();
+  });
+});
+
+// jsdom lays nothing out: what is pinned is what the stylesheet declares, and the elements it
+// declares it for.
+describe('the grid of the four cards that lead further', () => {
+  const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    ''
+  );
+  const columnsIn = (media, selector) => {
+    const blocks = media
+      ? [
+          ...sheet.matchAll(
+            new RegExp(`@media \\(${media}\\) \\{((?:[^{}]*\\{[^{}]*\\})*)\\s*\\}`, 'g')
+          ),
+        ].map((match) => match[1])
+      : [sheet.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '')];
+    return blocks
+      .flatMap((block) => rulesIn(block, selector))
+      .map((body) => declared(body, 'grid-template-columns'))
+      .filter(Boolean);
+  };
+
+  test('is one a row under 768px, two from it and four from 992px', () => {
+    expect(columnsIn(null, '.landing .landing-cards')).toEqual(['1fr']);
+    expect(columnsIn('min-width: 768px', '.landing .landing-cards')).toEqual(['repeat(2, 1fr)']);
+    expect(columnsIn('min-width: 992px', '.landing .landing-cards.landing-detail')).toEqual([
+      'repeat(4, 1fr)',
+    ]);
+    expect(columnsIn(null, '.landing .landing-cards.landing-detail')).toEqual([]);
+    expect(columnsIn('min-width: 768px', '.landing .landing-cards.landing-detail')).toEqual([]);
+  });
+
+  test('is what those cards wear', async () => {
+    visit('/about');
+    await title();
+
+    const grid = document.querySelector('.landing-detail');
+    expect(grid).toHaveClass('landing-cards');
+    expect(grid.children).toHaveLength(4);
   });
 });
 

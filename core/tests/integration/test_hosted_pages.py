@@ -35,11 +35,17 @@ KINDS = [
         "/es/reservar-encargar-compartir",
         "/ca/reservar-encarregar-compartir",
     ),
+    ("orgs", "/for-organisations", "/es/para-entidades", "/ca/per-a-entitats"),
 ]
 QUESTION_TITLES = {
     "en": "Frequently asked questions",
     "es": "Preguntas frecuentes",
     "ca": "Preguntes freqüents",
+}
+ORGS_QUESTIONS = {
+    "en": "What organisations usually ask",
+    "es": "Lo que suele preguntar una entidad",
+    "ca": "El que sol preguntar una entitat",
 }
 KIND_ADDRESSES = [
     (path, lang, kind)
@@ -286,8 +292,12 @@ class TestEachKindAddress:
         for item in (*copy["cards"], *common["items"]):
             assert f"<li>{escape(item)}</li>" in text
         asked = {question["id"]: question for question in COPY[lang]["questions"]}
-        assert len(copy["questions"]) == (4 if kind == "lend" else 3)
-        title = QUESTION_TITLES[lang] if kind != "give" else COPY[lang]["questionsHeading"]
+        assert len(copy["questions"]) == {"give": 3, "lend": 4, "other": 3, "orgs": 6}[kind]
+        title = copy.get("questionsHeading", COPY[lang]["questionsHeading"])
+        assert title == {
+            "give": COPY[lang]["questionsHeading"],
+            "orgs": ORGS_QUESTIONS[lang],
+        }.get(kind, QUESTION_TITLES[lang])
         assert f"<h2>{escape(title)}</h2>" in text
         for question in copy["questions"]:
             question = asked[question["front"]] if "front" in question else question
@@ -303,6 +313,33 @@ class TestEachKindAddress:
         assert data["url"] == f"https://your-domain.test{path}"
         for word in ("license", "isbasedon", "github", "eupl"):
             assert word not in script.group(1).lower()
+
+
+@pytest.mark.parametrize(
+    ("path", "title", "intro"),
+    [
+        (
+            "/for-organisations",
+            "For organisations: a library of things and shared resources · OIUEEI",
+            "For co-ops, associations,",
+        ),
+        (
+            "/es/para-entidades",
+            "Para entidades: biblioteca de cosas y recursos en común · OIUEEI",
+            "Para cooperativas, asociaciones, AFA,",
+        ),
+        (
+            "/ca/per-a-entitats",
+            "Per a entitats: biblioteca de coses i recursos en comú · OIUEEI",
+            "Per a cooperatives, associacions, AFA,",
+        ),
+    ],
+)
+def test_the_page_for_organisations_says_who_it_is_for_under_its_title(built, path, title, intro):
+    body = _get(path)
+
+    assert f"<title>{escape(title)}</title>" in body
+    assert re.search(f"</h1><p>{re.escape(escape(intro))}", _root(body))
 
 
 # What a search engine lists each address under, written out: these words are the decision.
@@ -520,7 +557,7 @@ def test_the_sitemap_lists_each_with_its_versions(built):
     urls = {url.find("s:loc", ns).text: url.findall("x:link", ns) for url in tree}
 
     kinds = [landing["paths"] for landing in LANDINGS["pages"].values()]
-    assert len(kinds) == 3
+    assert len(kinds) == 4
     doors = [door["paths"] for door in DOORS.values()]
     for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS, *kinds, *doors):
         for path in paths.values():

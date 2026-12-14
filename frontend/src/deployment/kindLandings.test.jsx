@@ -23,6 +23,7 @@ const LANDINGS = [
     '/es/reservar-encargar-compartir',
     '/ca/reservar-encarregar-compartir',
   ],
+  ['orgs', 7, '/for-organisations', '/es/para-entidades', '/ca/per-a-entitats'],
 ];
 
 // How many questions each page asks, and the title over them: a page that does not ask three
@@ -41,6 +42,13 @@ const QUESTIONS = {
     es: 'Preguntas frecuentes',
     ca: 'Preguntes freqüents',
   },
+};
+
+QUESTIONS.orgs = {
+  count: 6,
+  en: 'What organisations usually ask',
+  es: 'Lo que suele preguntar una entidad',
+  ca: 'El que sol preguntar una entitat',
 };
 
 const ADDRESSES = LANDINGS.flatMap(([id, cards, en, es, ca]) => [
@@ -112,7 +120,8 @@ describe('the landing of each kind of group', () => {
   );
 
   test.each(ADDRESSES)('%s opens the three doors in %s', async (path, lang) => {
-    await visit(path);
+    const page = await visit(path);
+    const doors = within(page.querySelector('.landing-top-buttons'));
     const { buttons } = front[lang];
 
     for (const [name, href] of [
@@ -120,8 +129,35 @@ describe('the landing of each kind of group', () => {
       [buttons.examples, lang === 'en' ? '/demos' : `/${lang}/demos`],
       [buttons.try, lang === 'en' ? '/popin' : `/${lang}/popin`],
     ]) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+      expect(doors.getByRole('link', { name })).toHaveAttribute('href', href);
     }
+  });
+
+  // The one page with a paragraph under its title, and answers that lead somewhere.
+  test.each([
+    ['/for-organisations', 'en', 'Read the privacy notice', 'Look at the examples', '/demos'],
+    ['/es/para-entidades', 'es', 'Leer el aviso de privacidad', 'Mira los ejemplos', '/es/demos'],
+    ['/ca/per-a-entitats', 'ca', 'Llegir l’avís de privacitat', 'Mira els exemples', '/ca/demos'],
+  ])('%s says who it is for under its title, and links from its answers', async (...row) => {
+    const [path, lang, privacy, examples, demos] = row;
+    const page = await visit(path);
+
+    const intro = content.pages.orgs[lang].intro;
+    expect(page.querySelector('.kind-title h1 + p')).toHaveTextContent(intro);
+    const answers = within(page.querySelector('.landing-faq'));
+    expect(
+      answers.getByRole('link', { name: new RegExp(privacy.replace('’', "'")) })
+    ).toHaveAttribute('href', '/legal');
+    expect(answers.getByRole('link', { name: new RegExp(examples) })).toHaveAttribute(
+      'href',
+      demos
+    );
+  });
+
+  test('the other kinds of group have no paragraph under their title', async () => {
+    const page = await visit('/library-of-things');
+
+    expect(page.querySelector('.kind-title p')).toBeNull();
   });
 
   // As on the front page at `/`: the address with no language in it follows the reader's.
@@ -200,8 +236,13 @@ describe('what the landings promise is what the app does', () => {
   const NEVER = {
     en: [/how far ahead/i, /how many at once/i, /to your own calendar/i, /go (straight )?into/i],
     es: [/antelación, cuántos/i, /a tu propio calendario/i, /máximo por pedido/i],
-    // Lending is "prestar" in the app and in what a search reads; "deixeu que" (let) stays.
-    ca: [/amb quanta antelació/i, /al teu calendari/i, /per comanda/i, /\bdeix(a|es|o|en|ar)\b/i],
+    // Lending is "prestar" in the app and in what a search reads; "deixar que" (let) stays.
+    ca: [
+      /amb quanta antelació/i,
+      /al teu calendari/i,
+      /per comanda/i,
+      /\bdeix(a|es|o|en|ar)\b(?! que)/i,
+    ],
   };
 
   test.each(['en', 'es', 'ca'])('in %s', (lang) => {
