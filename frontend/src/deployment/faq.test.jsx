@@ -14,6 +14,8 @@ import faqCa from './content/faq/ca.json';
 import faqEn from './content/faq/en.json';
 import landings from './content/landings.json';
 import doors from './content/doors.json';
+import demos from './content/demos.json';
+import { deploymentI18n } from './i18n';
 import front from './content/landing.json';
 import { deploymentRoutes } from './index';
 
@@ -662,5 +664,56 @@ describe('who gets to see a group is said of the private ones', () => {
       'href',
       lang === 'en' ? '/popin' : `/${lang}/popin`
     );
+  });
+});
+
+// A public group lets in whoever has its link, so nothing here may promise that there are no
+// strangers, nor that what somebody creates is for the invited alone.
+describe('no page promises that there are no strangers', () => {
+  const texts = (value) =>
+    typeof value === 'string' ? [value] : Object.values(value ?? {}).flatMap(texts);
+
+  const PROMISE = {
+    es: /desconocid|privadas para quien invites/i,
+    ca: /desconegu|privades per a qui convidis/i,
+    en: /strangers|private to the people you invite/i,
+  };
+
+  test.each(LANGUAGES)('%s', (lang, entries) => {
+    const said = [
+      ...texts(entries),
+      ...texts(front[lang]),
+      ...texts(demos[lang]),
+      ...texts(doors.faq[lang]),
+      ...texts(doors.popin[lang]),
+      ...texts(deploymentI18n[lang]),
+      ...texts(landings.common[lang]),
+      ...Object.values(landings.pages).flatMap((page) => texts(page[lang])),
+    ];
+
+    expect(said.length).toBeGreaterThan(100);
+    expect(said.filter((text) => PROMISE[lang].test(text))).toEqual([]);
+  });
+
+  const NOW = {
+    es: [
+      'Pensado para gente que se conoce: sin envíos y sin comisiones.',
+      'privadas o públicas, como tú decidas',
+    ],
+    ca: [
+      'Pensat per a gent que es coneix: sense enviaments ni comissions.',
+      'privades o públiques, com tu decideixis',
+    ],
+    en: [
+      'Made for people who know each other: no posting, no fees.',
+      'private or public, as you decide',
+    ],
+  };
+
+  test.each(LANGUAGES)('%s says what it does promise', (lang) => {
+    const [card, note] = NOW[lang];
+
+    expect(landings.pages.give[lang].cards[1]).toBe(card);
+    expect(deploymentI18n[lang].demoNotice.realNote).toContain(note);
   });
 });

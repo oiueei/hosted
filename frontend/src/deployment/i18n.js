@@ -22,7 +22,7 @@ export const deploymentI18n = {
       title: 'This is a demo collection',
       body: 'The example collections are shared with everyone who pops in, and get reset every so often — reserving, borrowing or buying here does nothing real. Click around and see how OIUEEI works.',
       realNote:
-        'Collections you create yourself are the real thing: private to the people you invite, and never reset.',
+        'Collections you create yourself are the real thing: private or public, as you decide, and never reset.',
     },
     // The beta notice on /new: the general one, and the one for somebody invited in
     // person at the start (their mark says it is free for ever).
@@ -51,7 +51,7 @@ export const deploymentI18n = {
       title: 'Esto es una colección de demostración',
       body: 'Las colecciones de ejemplo son compartidas por todo el que entra, y se reinician cada cierto tiempo: reservar, pedir prestado o comprar aquí no ejecuta ninguna acción real. Prueba lo que quieras y mira cómo funciona OIUEEI.',
       realNote:
-        'Las colecciones que crees tú son de verdad: privadas para quien invites, y no se reinician nunca.',
+        'Las colecciones que crees tú son de verdad: privadas o públicas, como tú decidas, y no se reinician nunca.',
     },
     newCollectionNotice: {
       generalLabel: 'Beta',
@@ -78,7 +78,7 @@ export const deploymentI18n = {
       title: 'Això és una col·lecció de demostració',
       body: "Les col·leccions d'exemple són compartides per tothom qui entra, i es reinicien cada cert temps: reservar, demanar en préstec o comprar aquí no executa cap acció real. Prova el que vulguis i mira com funciona OIUEEI.",
       realNote:
-        'Les col·leccions que creïs tu són de debò: privades per a qui convidis, i no es reinicien mai.',
+        'Les col·leccions que creïs tu són de debò: privades o públiques, com tu decideixis, i no es reinicien mai.',
     },
     newCollectionNotice: {
       generalLabel: 'Beta',
