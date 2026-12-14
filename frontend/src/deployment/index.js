@@ -1,5 +1,8 @@
 import { lazy } from 'react';
 
+// The addresses of the help page, one per language: the same list the server reads.
+import { faq } from './content/doors.json';
+
 export { deploymentI18n } from './i18n';
 
 /**
@@ -71,7 +74,9 @@ export const visitorHome = LandingPage;
 // address that shows it with a session too. The open door ('/popin') and the example
 // groups ('/demos') are reached from it.
 export const popInPath = '/about';
-export const aboutPath = '/about';
+// The footer and Home link the one of the reader's language; `/es` and `/ca` show the
+// front page with a session too, like `/about`.
+export const aboutPath = { en: '/about', es: '/es', ca: '/ca' };
 
 // The help/FAQ link at the foot of /login, the last thing in the page's content
 // (the "trouble signing in?" line that used to sit above it is gone: "Contact us"
@@ -82,7 +87,7 @@ export const aboutPath = '/about';
 // deliberately `null` while only Spanish existed: /login is where a stranger
 // arrives, and handing them a page in a language they did not choose is a worse
 // welcome than one link fewer.
-export const faqPath = '/faq';
+export const faqPath = faq.paths;
 
 // The guide for whoever runs a group (the collection menu and the co-curator notice
 // link to it): the FAQ's question on running a group, by its anchor.

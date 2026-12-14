@@ -1,8 +1,12 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { vi, describe, test, expect, beforeEach } from 'vitest';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import i18n from 'i18next';
+import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
 
 import './testI18n';
 import App from '../App';
+import ca from '../i18n/locales/ca.json';
+import es from '../i18n/locales/es.json';
+import { switchLanguage } from '../test/settle';
 import { deploymentRoutes, popInPath, aboutPath, faqPath } from './index';
 
 /**
@@ -63,12 +67,13 @@ describe('this deployment declares its own pages', () => {
     // The "new here?" button on /login goes to the front page, not straight to the
     // open door: the page offers the door itself.
     expect(popInPath).toBe('/about');
-    expect(aboutPath).toBe('/about');
-    expect(faqPath).toBe('/faq');
+    expect(aboutPath).toEqual({ en: '/about', es: '/es', ca: '/ca' });
+    expect(faqPath).toEqual({ en: '/faq', es: '/es/faq', ca: '/ca/faq' });
 
     const declared = deploymentRoutes.map((route) => route.path);
-    for (const path of [popInPath, aboutPath, faqPath]) {
-      if (path !== null) expect(declared).toContain(path);
+    // `/` is not in the list: it is the Home of whoever has a session.
+    for (const path of [popInPath, ...Object.values(aboutPath), ...Object.values(faqPath)]) {
+      expect(declared).toContain(path);
     }
   });
 });
@@ -130,5 +135,41 @@ describe('the app serves them', () => {
     // Upstream this link is absent (there is no such page); here it is the
     // stranger's way in from every page in the app.
     await waitFor(() => expect(document.querySelector('a[href="/about"]')).not.toBeNull());
+  });
+});
+
+describe('the footer links each page in the language of the interface', () => {
+  const footer = () => within(document.querySelector('.site-footer'));
+
+  // The front page's title rotates on an interval (see landing.test.jsx).
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+  });
+
+  afterEach(async () => {
+    vi.useRealTimers();
+    await switchLanguage(i18n, 'en');
+  });
+
+  test('on /es it leads to /es/faq and marks "Qué es OIUEEI"', async () => {
+    window.history.pushState({}, '', '/es');
+    render(<App />);
+
+    const about = await footer().findByRole('link', { name: es.footer.about });
+    await waitFor(() => expect(about).toHaveAttribute('aria-current', 'page'));
+    expect(about).toHaveAttribute('href', '/es');
+    expect(footer().getByRole('link', { name: es.footer.faq })).toHaveAttribute('href', '/es/faq');
+  });
+
+  test('on /ca/faq "Preguntes freqüents" is the page on screen', async () => {
+    window.history.pushState({}, '', '/ca/faq');
+    render(<App />);
+
+    const faq = await footer().findByRole('link', { name: ca.footer.faq });
+    await waitFor(() => expect(faq).toHaveAttribute('aria-current', 'page'));
+    expect(faq).toHaveAttribute('href', '/ca/faq');
+    expect(footer().getByRole('link', { name: ca.footer.about })).not.toHaveAttribute(
+      'aria-current'
+    );
   });
 });

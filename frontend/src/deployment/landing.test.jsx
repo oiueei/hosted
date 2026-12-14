@@ -98,7 +98,7 @@ describe('the front page is at /, /es and /ca, and at /about', () => {
     expect(i18n.language).toBe('ca');
   });
 
-  test('with a session / is still the Home, and /about still shows the page', async () => {
+  test('with a session / is still the Home, and /about, /es and /ca still show the page', async () => {
     localStorage.setItem('userCode', 'ABC123');
     globalThis.fetch = vi.fn((url) => {
       if (String(url).includes('/auth/me/')) return json({ code: 'ABC123', name: 'Lala' });
@@ -114,8 +114,15 @@ describe('the front page is at /, /es and /ca, and at /about', () => {
     expect(document.querySelector('.landing')).toBeNull();
     home.unmount();
 
-    visit('/about');
-    expect(await title()).toHaveAccessibleName(fullName('en'));
+    for (const [path, lang] of [
+      ['/about', 'en'],
+      ['/es', 'es'],
+      ['/ca', 'ca'],
+    ]) {
+      const page = visit(path);
+      await waitFor(async () => expect(await title()).toHaveAccessibleName(fullName(lang)));
+      page.unmount();
+    }
   });
 
   test('the footer of the page leads to it as "What OIUEEI is"', async () => {

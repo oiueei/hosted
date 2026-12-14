@@ -41,7 +41,8 @@ export default function PopInPage() {
           `children` slot renders it under the form, in the form's own column, so a
           full-width secondary button is as wide as the one above it. */}
       {faqPath && (
-        <ButtonLink to={`${prefix}${faqPath}`} fullWidth style={btnSecondaryStyle}>
+        // The page's own address says the language, or leaves it to the reader.
+        <ButtonLink to={`${prefix}${faqPath.en}`} fullWidth style={btnSecondaryStyle}>
           {t('popin.faqLink')}
         </ButtonLink>
       )}

@@ -30,7 +30,7 @@ describe('PopInPage', () => {
     );
 
     const link = screen.getByRole('link', { name: 'Frequently asked questions' });
-    expect(link).toHaveAttribute('href', faqPath);
+    expect(link).toHaveAttribute('href', faqPath.en);
     // One <a> in the shape of a button, as wide as the form above it — not a line of text.
     expect(link.tagName).toBe('A');
     expect(link.className).toMatch(/hds-button/);
@@ -47,7 +47,7 @@ describe('PopInPage', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('link')).toHaveAttribute('href', `/${lang}${faqPath}`);
+    expect(screen.getByRole('link')).toHaveAttribute('href', faqPath[lang]);
   });
 
   test('asks the shared join page not to offer "Already have an account?"', () => {
@@ -95,7 +95,7 @@ describe('PopInPage — the FAQ button reads as the question alone, in every lan
     );
 
     const link = screen.getByRole('link', { name: label });
-    expect(link).toHaveAttribute('href', faqPath);
+    expect(link).toHaveAttribute('href', faqPath.en);
     expect(link.textContent).toBe(label);
   });
 });
