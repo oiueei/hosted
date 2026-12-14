@@ -1168,7 +1168,6 @@ body :focus-visible {
 /* Spacers */
 .spacer-xxxx,
 .spacer-xxxs,
-.spacer-xxs,
 .spacer-xs,
 .spacer-s,
 .spacer-m,
@@ -1183,9 +1182,6 @@ body :focus-visible {
 }
 .spacer-xxxs {
   height: var(--spacing-3-xs);
-}
-.spacer-xxs {
-  height: var(--spacing-2-xs);
 }
 .spacer-xs {
   height: var(--spacing-xs);
@@ -1667,20 +1663,9 @@ body :focus-visible {
   font-size: var(--fontsize-body-m);
 }
 
-.hero-image {
-  width: 100%;
-  max-height: 300px;
-  object-fit: cover;
-  margin-bottom: var(--spacing-m);
-}
-
 .detail-image {
   max-width: 400px;
   width: 100%;
-}
-
-.gallery-image {
-  max-width: 200px;
 }
 
 .gallery-row {
@@ -1851,76 +1836,10 @@ figure[class*='Highlight-module_highlight'] {
   margin: 0;
 }
 
-.invite-list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--spacing-s);
-}
-
-.invite-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .spinner-container {
   display: flex;
   justify-content: center;
   padding: var(--spacing-2-xl) 0;
-}
-
-.actions-bar {
-  display: flex;
-  gap: var(--spacing-m);
-  align-items: center;
-  margin-bottom: var(--spacing-m);
-}
-
-.fit-content {
-  width: fit-content;
-}
-
-.user-profile-header {
-  margin-bottom: var(--spacing-m);
-}
-
-.user-hero-img {
-  width: 100%;
-  max-height: 300px;
-  object-fit: cover;
-}
-
-.user-avatar {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin-top: calc(-40px);
-  margin-left: var(--spacing-m);
-  border: 3px solid var(--color-white);
-}
-
-.user-headline {
-  color: var(--color-black-60);
-  margin-bottom: var(--spacing-s);
-}
-
-.user-meta {
-  font-size: var(--fontsize-body-s);
-  color: var(--color-black-40);
-  margin-top: var(--spacing-xs);
-}
-
-.bookings-list {
-  display: grid;
-  gap: var(--spacing-m);
-}
-
-.booking-card {
-  background: var(--color-white);
-  padding: var(--spacing-m);
-  border: 1px solid var(--color-black-10);
 }
 
 /* Image upload previews */
@@ -1962,19 +1881,6 @@ figure[class*='Highlight-module_highlight'] {
   object-fit: cover;
   border: 1px solid var(--color-black-10);
   display: block;
-}
-
-.image-upload-gallery {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xs);
-}
-
-.image-upload-gallery-item {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
-  border: 1px solid var(--color-black-10);
 }
 
 /* ── TheeemeSelector ─────────────────────────────────────────────────────── */
@@ -2389,31 +2295,6 @@ figure[class*='Highlight-module_highlight'] {
   background-color: var(--color-black-5);
 }
 
-.share-timeline {
-  border-left: 3px solid var(--color-bus);
-  padding-left: var(--spacing-m);
-  margin-top: var(--spacing-s);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-s);
-}
-.share-timeline-entry {
-  position: relative;
-}
-.share-timeline-entry::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--spacing-m) - 7px);
-  top: 6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--color-bus);
-}
-.share-original-owner {
-  margin-bottom: var(--spacing-2-xs);
-}
-
 /* Accessibility: skip-to-content link, off-screen until focused. */
 .skip-link {
   position: absolute;
@@ -2529,12 +2410,6 @@ caption:has(.sr-only:only-child) {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-2-xs);
-}
-
-/* Icon-only variant: no hint text on the left (the field's own label carries the
-   context), so the lone (i) sits flush right — e.g. the thing-type explainer. */
-.info-popover-row--end {
-  justify-content: flex-end;
 }
 
 .info-popover {

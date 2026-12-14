@@ -56,9 +56,9 @@ service* is gets told here.
   service — who runs it, where the data lives, what is promised — belong to the
   operator and must not contradict `/legal`, which is the page the privacy claims tell
   people to go and check.
-- The front page leads to `/demos` ("See the examples"), the example groups: a public one
-  is linked to itself, one that is only for its members through the open door. It says
-  that the examples are made up.
+- The front page leads to `/demos` ("See the examples"), the example groups. All ten can
+  be looked at without an account, so each card is linked to its group. It says that the
+  examples are made up.
 
 **The front page** (`/about`, and `/` for a visitor) is what the footer's about link and
 Home's empty state point at (`aboutPath`, supplied through `frontend/src/deployment/`).

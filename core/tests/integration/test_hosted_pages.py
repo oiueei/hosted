@@ -136,7 +136,7 @@ class TestEachDemosAddress:
         targets = [
             *("/stall/La1aC1", "/stall/l0l0C1", "/stall/L3L3C1", "/library/l1l1C1"),
             *("/library/1u1uC1", "/library/N3t0C1", "/shed/1u1uRe", "/studio/La1aOb"),
-            *("/popin", "/popin"),
+            *("/pool/l0l0Po", "/swap/l1l1Sw"),
         ]
         codes = [group["code"] for block in DEMOS["blocks"] for group in block["groups"]]
         assert cards == [
@@ -158,8 +158,8 @@ class TestEachDemosAddress:
         assert [item["position"] for item in items] == list(range(1, 11))
         assert items[0]["name"] == DEMOS[lang]["cards"]["La1aC1"]["title"]
         assert items[0]["url"] == "https://your-domain.test/stall/La1aC1"
-        # The two members-only groups have no address of their own to give.
-        assert [("url" in item) for item in items] == [True] * 8 + [False] * 2
+        assert all("url" in item for item in items)
+        assert items[-1]["url"] == "https://your-domain.test/swap/l1l1Sw"
 
 
 def test_the_sitemap_lists_each_with_its_versions(built):

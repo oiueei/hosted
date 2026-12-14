@@ -27,9 +27,8 @@ const TARGETS = [
   '/library/N3t0C1',
   '/shed/1u1uRe',
   '/studio/La1aOb',
-  // The van and the swap are only for their members: the open door lets one in.
-  '/popin',
-  '/popin',
+  '/pool/l0l0Po',
+  '/swap/l1l1Sw',
 ];
 
 beforeEach(async () => {
@@ -89,7 +88,7 @@ describe.each([
     });
   });
 
-  test('each card leads to its group, or to the open door', async () => {
+  test('each card leads to its group', async () => {
     await visit(path);
 
     expect(cards().map((card) => within(card).getByRole('link').getAttribute('href'))).toEqual(

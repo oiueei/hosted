@@ -14,9 +14,9 @@ import './demos.css';
  * The example groups, at `/demos`, `/es/demos` and `/ca/demos`.
  *
  * Which groups, of which kind and in which block is in `content/demos.json`, with the
- * words for each language, and the server reads the same file. A group anyone can read
- * is linked to itself; the two that are only for their members are reached through the
- * open door, which joins whoever comes in to them.
+ * words for each language, and the server reads the same file. Each card is linked to its
+ * group; one the file marked as not open would lead to the open door instead, which joins
+ * whoever comes in to it.
  */
 export default function DemosPage() {
   const { t } = useTranslation();

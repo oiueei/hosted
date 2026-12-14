@@ -80,7 +80,7 @@ def _body(copy, demos_path):
 
 
 def _target(group):
-    """Where a card leads: to its group, or to the open door for a members-only one."""
+    """Where a card leads: to its group, or to the open door for one not open to visitors."""
     return f"/{group['kind'].lower()}/{group['code']}" if group["open"] else "/popin"
 
 
@@ -99,7 +99,7 @@ def _demos_body(blocks, copy):
 
 
 def _demos_list(blocks, copy, root, lang):
-    """The ten groups as a list. A members-only one has no address of its own to give."""
+    """The ten groups as a list. One not open to visitors has no address of its own to give."""
     groups = [group for block in blocks for group in block["groups"]]
     items = []
     for position, group in enumerate(groups, start=1):

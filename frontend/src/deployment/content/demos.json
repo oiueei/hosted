@@ -56,12 +56,12 @@
         {
           "code": "l0l0Po",
           "kind": "POOL",
-          "open": false
+          "open": true
         },
         {
           "code": "l1l1Sw",
           "kind": "SWAP",
-          "open": false
+          "open": true
         }
       ]
     }
