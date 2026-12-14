@@ -31,6 +31,10 @@ const asVisitor = () => {
 };
 
 beforeEach(async () => {
+  // The title of the page rotates on an interval: left to the clock, a test that takes three
+  // seconds (axe on a slow machine) gets a state update outside `act`. The tests of the
+  // rotation install their own fake timers and drive it.
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
   localStorage.clear();
   await i18n.changeLanguage('en');
   asVisitor();
