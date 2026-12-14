@@ -302,7 +302,7 @@ class TestEachKindAddress:
 SEARCH_RESULTS = [
     (
         "/",
-        "Library of things and sharing among friends · OIUEEI",
+        "Library of things to share among friends · OIUEEI",
         (
             "A website to share things with your people: a library of things, give away, "
             "sell, lend, book or swap. For friends, neighbours and co-ops."
@@ -310,7 +310,7 @@ SEARCH_RESULTS = [
     ),
     (
         "/es",
-        "Biblioteca de cosas y compartir entre amigos · OIUEEI",
+        "Biblioteca de cosas para compartir entre amigos · OIUEEI",
         (
             "Una web para compartir cosas con tu gente: biblioteca de cosas, regalar, vender,"
             " prestar, reservar o intercambiar. Para amigos, vecinos y cooperativas."
@@ -318,7 +318,7 @@ SEARCH_RESULTS = [
     ),
     (
         "/ca",
-        "Biblioteca de coses i compartir entre amics · OIUEEI",
+        "Biblioteca de coses per compartir entre amics · OIUEEI",
         (
             "Una web per compartir coses amb la teva gent: biblioteca de coses, regalar, "
             "vendre, prestar, reservar o intercanviar. Per a amics, veïns i cooperatives."
