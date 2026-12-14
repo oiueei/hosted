@@ -1,0 +1,90 @@
+/*
+ * The help page's rows, one question each, as the kit draws them. Its own stylesheet,
+ * imported only by that page; every rule hangs from `.faq-list`, since a loaded sheet
+ * stays in the document while the reader moves on.
+ */
+.faq-list {
+  border-bottom: 1px solid rgb(0 0 0 / 25%);
+}
+
+.faq-list details {
+  padding: 16px;
+  border-top: 1px solid rgb(0 0 0 / 25%);
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+.faq-list details summary h2 {
+  flex: 0 1 688px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0;
+}
+
+.faq-list summary::after {
+  content: '+';
+  content: '+' / '';
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+  content: '−' / '';
+}
+
+.faq-list .faq-answer {
+  max-width: 688px;
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.faq-list .faq-answer p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.faq-list .faq-answer > * + *,
+.faq-list .faq-answer > div > * + * {
+  margin-top: 12px;
+}
+
+/* From breakpoint-xl the text takes a centred column and the sign stays at the end. */
+@media (min-width: 1248px) {
+  .faq-list summary {
+    position: relative;
+    justify-content: center;
+  }
+
+  .faq-list summary::after {
+    position: absolute;
+    top: calc(50% - 16px);
+    right: 0;
+  }
+
+  .faq-list .faq-answer {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}

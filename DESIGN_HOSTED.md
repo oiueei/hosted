@@ -67,6 +67,17 @@ fewer, and that is correct, not degraded. Its claims follow the same two rules a
 It is a marketing page, not a screen of the app: its styles all hang from `.landing`, and
 the app gains none from it.
 
+## `/faq` — one row per question
+
+Each question is a native `<details>` with its question as an `<h2>` in the `<summary>`, not
+HDS's `Accordion`: a recorded exception to DESIGN §1. The HDS one hides what is closed with
+`display: none`, where the browser's own search cannot find it; a closed `<details>` keeps its
+text in the page. The first is open, unless the address names another (`/faq#precio`), which
+is then opened and scrolled to. The rows take the width of the content column; from the widest
+breakpoint the text sits in a centred column inside them.
+
+---
+
 ## 3. The door is open
 
 Any account creates any kind of collection, in any mode, with any verb, with nobody

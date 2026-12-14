@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import PageLayout from '../../components/PageLayout';
 import MarkdownText from '../../components/MarkdownText';
 import { loadFaqEntries } from '../faq';
+import './faq.css';
 
 /**
  * The help page (`/faq`) — what this service costs, who runs it, what state it
@@ -13,10 +14,11 @@ import { loadFaqEntries } from '../faq';
  * lives here: half the answers are one operator's commitments, and a
  * self-hoster copying them would be publishing claims that are not theirs.
  *
- * Built like `LegalPage` — same chrome, same `MarkdownText`, same reading width
- * — with one deliberate difference: the content is an array, so every question
- * gets its own `<h2 id>` and `/faq#precio` lands on the answer. A flat list and
- * not an accordion, so Ctrl+F finds the text and there is no state to get wrong.
+ * One row per question, opened and closed by the browser: native `<details>` and
+ * `<summary>`, with no state here. A recorded exception to using HDS's `Accordion`
+ * (DESIGN §1): that one hides what is closed with `display: none`, so the browser's
+ * own search cannot find it, where a closed `<details>` keeps its text in the page.
+ * Each question keeps its `id`, so `/faq#precio` opens that answer and goes to it.
  */
 export default function FaqPage() {
   const { t, i18n } = useTranslation();
@@ -44,7 +46,10 @@ export default function FaqPage() {
   // worse than no anchors — the whole point is pasting one into a chat.
   useEffect(() => {
     if (!hash || entries.length === 0) return;
-    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    const row = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!row) return;
+    row.open = true;
+    row.scrollIntoView();
   }, [hash, entries]);
 
   const isLoggedIn = !!localStorage.getItem('userCode');
@@ -55,21 +60,26 @@ export default function FaqPage() {
       backTo={isLoggedIn ? '/' : '/login'}
       backLabel={isLoggedIn ? t('common.home') : t('verify.goToLogin')}
     >
-      <div className="legal-content" style={{ maxWidth: '720px' }}>
-        {entries.map(({ id, q, a, link }) => (
-          <section key={id}>
-            <h2 id={id}>{q}</h2>
-            <MarkdownText text={a} headingBase={2} />
-            {/* Rendered here and not as a Markdown link on purpose:
-                `MarkdownText` gives every anchor target="_blank", which is right
-                for an outside link and wrong for /legal. That component is
-                shared with upstream, so this deployment does not get to change it. */}
-            {link && (
-              <p>
-                <Link to={link.to}>{link.label} →</Link>
-              </p>
-            )}
-          </section>
+      <div className="faq-list">
+        {entries.map(({ id, q, a, link }, index) => (
+          // With no question named in the address, the first one is open.
+          <details key={id} id={id} open={!hash && index === 0}>
+            <summary>
+              <h2>{q}</h2>
+            </summary>
+            <div className="faq-answer">
+              <MarkdownText text={a} headingBase={2} />
+              {/* Rendered here and not as a Markdown link on purpose:
+                  `MarkdownText` gives every anchor target="_blank", which is right
+                  for an outside link and wrong for /legal. That component is
+                  shared with upstream, so this deployment does not get to change it. */}
+              {link && (
+                <p>
+                  <Link to={link.to}>{link.label} →</Link>
+                </p>
+              )}
+            </div>
+          </details>
         ))}
       </div>
     </PageLayout>

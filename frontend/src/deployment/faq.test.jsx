@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
@@ -97,11 +98,65 @@ describe('the app serves the help page', () => {
     await settle(globalThis.fetch);
 
     for (const entry of faqEn) {
-      const heading = document.getElementById(entry.id);
-      expect(heading, `no anchor for "${entry.id}"`).not.toBeNull();
-      expect(heading.tagName).toBe('H2');
-      expect(heading.textContent).toBe(entry.q);
+      const row = document.getElementById(entry.id);
+      expect(row, `no anchor for "${entry.id}"`).not.toBeNull();
+      expect(row.tagName).toBe('DETAILS');
+      expect(row.querySelector('summary h2').textContent).toBe(entry.q);
     }
+  });
+
+  const openRows = () => Array.from(document.querySelectorAll('details[open]')).map((d) => d.id);
+
+  test('with no question named, the first one is open', async () => {
+    window.history.pushState({}, '', '/faq');
+    render(<App />);
+
+    await screen.findByRole('heading', { name: faqEn[0].q, level: 2 });
+    await settle(globalThis.fetch);
+
+    expect(openRows()).toEqual([faqEn[0].id]);
+  });
+
+  test('a question named in the address is the one that opens, and the page goes to it', async () => {
+    const scrolled = [];
+    Element.prototype.scrollIntoView = function scrollIntoView() {
+      scrolled.push(this.id);
+    };
+    window.history.pushState({}, '', '/faq#precio');
+    render(<App />);
+
+    await screen.findByRole('heading', { name: faqEn[0].q, level: 2 });
+    await settle(globalThis.fetch);
+
+    await waitFor(() => expect(scrolled).toEqual(['precio']));
+    expect(openRows()).toEqual(['precio']);
+    delete Element.prototype.scrollIntoView;
+  });
+
+  test('every answer is in the page with every row closed, where a search finds it', async () => {
+    window.history.pushState({}, '', '/faq');
+    render(<App />);
+
+    await screen.findByRole('heading', { name: faqEn[0].q, level: 2 });
+    await settle(globalThis.fetch);
+    document.querySelector('details[open] summary').click();
+
+    expect(openRows()).toEqual([]);
+    for (const entry of faqEn) {
+      const answer = document.querySelector(`#${entry.id} .faq-answer`);
+      const words = entry.a.replace(/[*_`#[\]]/g, '').slice(0, 30);
+      expect(answer.textContent, entry.id).toContain(words);
+    }
+  });
+
+  test('its styles stay on the page: every rule hangs from the list', () => {
+    const sheet = readFileSync('src/deployment/pages/faq.css', 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/@media[^{]*\{/g, '');
+    const selectors = [...sheet.matchAll(/([^{}]+)\{/g)].flatMap(([, list]) => list.split(','));
+
+    expect(selectors.length).toBeGreaterThan(5);
+    for (const selector of selectors) expect(selector.trim()).toMatch(/^\.faq-list/);
   });
 
   test('a destination inside the app stays inside the app', async () => {
@@ -212,13 +267,13 @@ describe('the question about getting in touch', () => {
       await screen.findByRole('heading', { name: entries[0].q, level: 2 });
       await settle(globalThis.fetch);
 
-      const ids = Array.from(document.querySelectorAll('h2[id]')).map((heading) => heading.id);
+      const ids = Array.from(document.querySelectorAll('details[id]')).map((row) => row.id);
       expect(ids.indexOf('contacto')).toBe(ids.indexOf('reservas') + 1);
-      const heading = document.getElementById('contacto');
-      expect(heading.textContent).toBe(CONTACTO[lang].q);
+      const row = document.getElementById('contacto');
+      expect(row.querySelector('h2').textContent).toBe(CONTACTO[lang].q);
       expect(screen.getByText(CONTACTO[lang].a)).toBeInTheDocument();
       // An answer, not a way to somewhere else: no in-app link under it.
-      expect(heading.closest('section').querySelector('a')).toBeNull();
+      expect(row.querySelector('a')).toBeNull();
     }
   );
 });
@@ -343,8 +398,10 @@ describe('the guide for whoever runs a group', () => {
     await settle(globalThis.fetch);
 
     await waitFor(() => expect(scrolled).toHaveBeenCalled());
-    expect(heading.id).toBe('dinamizar');
-    expect(scrolled.mock.contexts.at(-1)).toBe(heading);
+    const row = heading.closest('details');
+    expect(row.id).toBe('dinamizar');
+    expect(row.open).toBe(true);
+    expect(scrolled.mock.contexts.at(-1)).toBe(row);
   });
 });
 
