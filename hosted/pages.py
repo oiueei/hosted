@@ -1,9 +1,10 @@
-"""What a reader that runs no JavaScript gets from this deployment's front page.
+"""What a reader that runs no JavaScript gets from this deployment's own pages.
 
-``DEPLOYMENT_PAGES`` points here (``config/settings/production.py``): ``/``, ``/es`` and
-``/ca`` each with its own title, description, language, links to the other two, text and
-structured data (see ``core.services.link_preview``). The words are the SPA's own, read
-from the file its front page is painted from, so the two cannot come to say different things.
+``DEPLOYMENT_PAGES`` points here (``config/settings/production.py``): the front page at ``/``,
+``/es`` and ``/ca``, and the example groups at ``/demos``, ``/es/demos`` and ``/ca/demos``, each
+with its own title, description, language, links to the other two, text and structured data
+(see ``core.services.link_preview``). The words are the SPA's own, read from the files those
+pages are painted from, so the two cannot come to say different things.
 """
 
 import json
@@ -15,16 +16,18 @@ from django.conf import settings
 
 from core.services.link_preview import site_json_ld
 
-COPY_FILE = Path(__file__).resolve().parents[1] / "frontend/src/deployment/content/landing.json"
+CONTENT = Path(__file__).resolve().parents[1] / "frontend/src/deployment/content"
+COPY_FILE = CONTENT / "landing.json"
+DEMOS_FILE = CONTENT / "demos.json"
 
-# The address of each language; `/` is also what a reader of any other language is given.
+# The address of each language; the English one is also what a reader of any other is given.
 PATHS = {"en": "/", "es": "/es", "ca": "/ca"}
-ALTERNATES = {**PATHS, "x-default": "/"}
+DEMOS_PATHS = {"en": "/demos", "es": "/es/demos", "ca": "/ca/demos"}
 
 
 @cache
-def _copy():
-    return json.loads(COPY_FILE.read_text(encoding="utf-8"))
+def _read(file):
+    return json.loads(file.read_text(encoding="utf-8"))
 
 
 def _paragraph(text):
@@ -35,12 +38,12 @@ def _link(path, text):
     return f'<a href="{escape(path)}">{escape(text)}</a>'
 
 
-def _body(copy):
-    """The page's text, in the order the SPA paints it."""
+def _body(copy, demos_path):
+    """The front page's text, in the order the SPA paints it."""
     title = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
     doors = " · ".join(
         _link(path, copy["buttons"][key])
-        for key, path in (("login", "/login"), ("examples", "/welcome"), ("try", "/popin"))
+        for key, path in (("login", "/login"), ("examples", demos_path), ("try", "/popin"))
     )
     ways = "".join(
         f"<h3>{escape(way['title'])}</h3>{_paragraph(way['text'])}" for way in copy["ways"]
@@ -76,24 +79,81 @@ def _body(copy):
     )
 
 
+def _target(group):
+    """Where a card leads: to its group, or to the open door for a members-only one."""
+    return f"/{group['kind'].lower()}/{group['code']}" if group["open"] else "/popin"
+
+
+def _demos_body(blocks, copy):
+    """The text of ``/demos``, in the order the SPA paints it."""
+    parts = ["<main>", f"<h1>{escape(copy['heading'])}</h1>", _paragraph(copy["intro"])]
+    for block in blocks:
+        parts.append(f"<h2>{escape(copy['blocks'][block['id']])}</h2>")
+        for group in block["groups"]:
+            card = copy["cards"][group["code"]]
+            parts.append(
+                f"<h3>{escape(card['title'])}</h3>{_paragraph(card['try'])}"
+                f"<p>{_link(_target(group), card['verb'])}</p>"
+            )
+    return "".join([*parts, "</main>"])
+
+
+def _demos_list(blocks, copy, root, lang):
+    """The ten groups as a list. A members-only one has no address of its own to give."""
+    groups = [group for block in blocks for group in block["groups"]]
+    items = []
+    for position, group in enumerate(groups, start=1):
+        item = {
+            "@type": "ListItem",
+            "position": position,
+            "name": copy["cards"][group["code"]]["title"],
+        }
+        if group["open"]:
+            item["url"] = f"{root}{_target(group)}"
+        items.append(item)
+    return {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": copy["title"],
+        "inLanguage": lang,
+        "itemListElement": items,
+    }
+
+
+def _page(copy, lang, paths, body_html, json_ld):
+    return {
+        "title": copy["title"],
+        "description": copy["description"],
+        "lang": lang,
+        "alternates": {**paths, "x-default": paths["en"]},
+        "body_html": body_html,
+        "json_ld": json_ld,
+    }
+
+
 def pages(_instance_lang):
-    """The three addresses of the front page. Each is in the language of its address,
-    whatever the instance's own."""
+    """The addresses of the two pages. Each is in the language of its address, whatever
+    the instance's own."""
     # The site's own address, worked out as the emails do: MAGIC_LINK_BASE_URL ends in /verify.
     root = settings.MAGIC_LINK_BASE_URL.rsplit("/", 1)[0]
     result = {}
     for lang, path in PATHS.items():
-        copy = _copy()[lang]
-        result[path] = {
-            "title": copy["title"],
+        copy = _read(COPY_FILE)[lang]
+        app = {
+            **site_json_ld(f"{root}{path}"),
             "description": copy["description"],
-            "lang": lang,
-            "alternates": ALTERNATES,
-            "body_html": _body(copy),
-            "json_ld": {
-                **site_json_ld(f"{root}{path}"),
-                "description": copy["description"],
-                "inLanguage": lang,
-            },
+            "inLanguage": lang,
         }
+        result[path] = _page(copy, lang, PATHS, _body(copy, DEMOS_PATHS[lang]), app)
+
+    demos = _read(DEMOS_FILE)
+    for lang, path in DEMOS_PATHS.items():
+        copy = demos[lang]
+        result[path] = _page(
+            copy,
+            lang,
+            DEMOS_PATHS,
+            _demos_body(demos["blocks"], copy),
+            _demos_list(demos["blocks"], copy, root, lang),
+        )
     return result

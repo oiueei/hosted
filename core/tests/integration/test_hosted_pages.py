@@ -21,6 +21,8 @@ HEAD = (
     '<body><div id="root"></div></body></html>'
 )
 ADDRESSES = [("/", "en"), ("/es", "es"), ("/ca", "ca")]
+DEMOS_ADDRESSES = [("/demos", "en"), ("/es/demos", "es"), ("/ca/demos", "ca")]
+DEMOS = json.loads(hosted_pages.DEMOS_FILE.read_text(encoding="utf-8"))
 COPY = json.loads(hosted_pages.COPY_FILE.read_text(encoding="utf-8"))
 
 
@@ -88,7 +90,8 @@ class TestEachAddress:
             assert f"<h3>{escape(question['q'])}</h3><p>{escape(question['a'])}" in text
         for paragraph in (copy["commitment"], copy["how"], *copy["founder"]["paragraphs"]):
             assert escape(paragraph) in text
-        for href in ("/login", "/welcome", "/popin", "/faq", "/legal"):
+        demos = hosted_pages.DEMOS_PATHS[lang]
+        for href in ("/login", demos, "/popin", "/faq", "/legal"):
             assert f'<a href="{href}">' in text
 
     def test_describes_the_app_in_its_language(self, built, path, lang):
@@ -101,19 +104,76 @@ class TestEachAddress:
         assert data["description"] == COPY[lang]["description"]
 
 
-def test_the_sitemap_lists_the_three_with_their_versions(built):
+@pytest.mark.parametrize(("path", "lang"), DEMOS_ADDRESSES)
+class TestEachDemosAddress:
+    def test_has_the_head_of_its_language(self, built, path, lang):
+        body = _get(path)
+        copy = DEMOS[lang]
+
+        assert body.startswith(f'<!doctype html><html lang="{lang}"><head>')
+        assert f"<title>{escape(copy['title'])}</title>" in body
+        assert f'<meta name="description" content="{escape(copy["description"])}">' in body
+        assert f'<link rel="canonical" href="http://testserver{path}">' in body
+
+    def test_names_the_three_languages_and_the_default(self, built, path, lang):
+        links = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', _get(path))
+
+        assert links == [
+            ("en", "http://testserver/demos"),
+            ("es", "http://testserver/es/demos"),
+            ("ca", "http://testserver/ca/demos"),
+            ("x-default", "http://testserver/demos"),
+        ]
+
+    def test_carries_the_text_of_the_page_and_the_way_to_each_group(self, built, path, lang):
+        text = _root(_get(path))
+        copy = DEMOS[lang]
+
+        assert f"<h1>{escape(copy['heading'])}</h1><p>{escape(copy['intro'])}</p>" in text
+        for block in copy["blocks"].values():
+            assert f"<h2>{escape(block)}</h2>" in text
+        cards = re.findall(r'<h3>(.*?)</h3><p>(.*?)</p><p><a href="([^"]+)">(.*?)</a></p>', text)
+        targets = [
+            *("/stall/La1aC1", "/stall/l0l0C1", "/stall/L3L3C1", "/library/l1l1C1"),
+            *("/library/1u1uC1", "/library/N3t0C1", "/shed/1u1uRe", "/studio/La1aOb"),
+            *("/popin", "/popin"),
+        ]
+        codes = [group["code"] for block in DEMOS["blocks"] for group in block["groups"]]
+        assert cards == [
+            (
+                escape(copy["cards"][code]["title"]),
+                escape(copy["cards"][code]["try"]),
+                target,
+                escape(copy["cards"][code]["verb"]),
+            )
+            for code, target in zip(codes, targets, strict=True)
+        ]
+
+    def test_lists_the_ten_groups_as_data(self, built, path, lang):
+        script = re.search(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
+        data = json.loads(script.group(1))
+
+        assert (data["@type"], data["inLanguage"]) == ("ItemList", lang)
+        items = data["itemListElement"]
+        assert [item["position"] for item in items] == list(range(1, 11))
+        assert items[0]["name"] == DEMOS[lang]["cards"]["La1aC1"]["title"]
+        assert items[0]["url"] == "https://your-domain.test/stall/La1aC1"
+        # The two members-only groups have no address of their own to give.
+        assert [("url" in item) for item in items] == [True] * 8 + [False] * 2
+
+
+def test_the_sitemap_lists_each_with_its_versions(built):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
     urls = {url.find("s:loc", ns).text: url.findall("x:link", ns) for url in tree}
 
-    for path, _lang in ADDRESSES:
-        links = urls[f"http://testserver{path}"]
-        assert {link.get("hreflang"): link.get("href") for link in links} == {
-            "en": "http://testserver/",
-            "es": "http://testserver/es",
-            "ca": "http://testserver/ca",
-            "x-default": "http://testserver/",
-        }
+    for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS):
+        for path in paths.values():
+            links = urls[f"http://testserver{path}"]
+            assert {link.get("hreflang"): link.get("href") for link in links} == {
+                lang: f"http://testserver{target}"
+                for lang, target in {**paths, "x-default": paths["en"]}.items()
+            }
 
 
 def test_production_names_it_and_the_deploy_check_accepts_it(settings):
