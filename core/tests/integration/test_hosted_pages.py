@@ -292,7 +292,7 @@ class TestEachKindAddress:
         for item in (*copy["cards"], *common["items"]):
             assert f"<li>{escape(item)}</li>" in text
         asked = {question["id"]: question for question in COPY[lang]["questions"]}
-        assert len(copy["questions"]) == {"give": 3, "lend": 4, "other": 3, "orgs": 6}[kind]
+        assert len(copy["questions"]) == {"give": 3, "lend": 4, "other": 4, "orgs": 6}[kind]
         title = copy.get("questionsHeading", COPY[lang]["questionsHeading"])
         assert title == {
             "give": COPY[lang]["questionsHeading"],

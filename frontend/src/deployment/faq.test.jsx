@@ -528,7 +528,10 @@ describe('the questions a search would bring somebody with', () => {
   test.each(LANGUAGES)('%s: a landing and /faq answer the same question the same', (lang, faq) => {
     const asked = Object.values(landings.pages)
       .flatMap((page) => page[lang].questions)
-      .filter((question) => faq.some((entry) => entry.id === question.id));
+      // Orders are asked about in other words on each: see the test of the landings' questions.
+      .filter(
+        (question) => question.id !== 'encargos' && faq.some((entry) => entry.id === question.id)
+      );
 
     expect(asked.map((question) => question.id)).toEqual([
       'diferencia',
@@ -614,10 +617,13 @@ describe('the help page holds every question the marketing pages ask', () => {
         .flatMap(([, page]) => page[lang].questions),
     ].filter((question) => !question.front);
 
-    expect(asked).toHaveLength(12);
+    expect(asked).toHaveLength(13);
     for (const { id, q, a } of asked) {
       const entry = entries.find((candidate) => candidate.id === id);
-      expect(entry?.q, id).toBe(q);
+      // /faq asks about orders in its own words, so only that it is there is pinned.
+      expect(entry, id).toBeDefined();
+      if (id === 'encargos') continue;
+      expect(entry.q, id).toBe(q);
       // The price has been its own answer in /faq since before the front page had one.
       if (id !== 'precio') expect(entry.a, id).toBe(a);
     }

@@ -85,7 +85,9 @@
           "One tap to ask. You say yes or no, and if you don't reply, the request expires on its own.",
           "A community stall, where every member adds their own things.",
           "Photos, tags, condition and where to collect it. Got loads? Add them all at once from a CSV or a ZIP of photos.",
-          "Rather keep money out of it? Try a swap."
+          "Rather keep money out of it? Try a swap.",
+          "Moving house, a full storage room or the school fair? Set up a stall and share the link on WhatsApp or with a QR code.",
+          "Private, just for the people you invite, or public for anyone with the link."
         ],
         "questions": [
           {
@@ -99,7 +101,7 @@
           {
             "id": "vender-o-regalar",
             "q": "Can I sell things, or only give them away?",
-            "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut."
+            "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut. If you sell as a business, taxes and consumer rules are your responsibility."
           }
         ]
       },
@@ -114,7 +116,9 @@
           "Un toque para pedir. Tú dices sí o no y, si no respondes, la solicitud caduca sola.",
           "Un rastrillo comunitario, donde cada miembro sube sus cosas.",
           "Fotos, etiquetas, estado y dónde recogerlo. ¿Tienes un montón? Súbelo todo de golpe con un CSV o un ZIP de fotos.",
-          "¿Prefieres que no haya dinero de por medio? Prueba un trueque."
+          "¿Prefieres que no haya dinero de por medio? Prueba un trueque.",
+          "¿Mudanza, trastero lleno o mercadillo de la AFA? Monta un rastrillo y comparte el enlace por WhatsApp o con un código QR.",
+          "Privado, solo para quien invites, o público para quien tenga el enlace."
         ],
         "questions": [
           {
@@ -128,7 +132,7 @@
           {
             "id": "vender-o-regalar",
             "q": "¿Puedo vender cosas o solo regalarlas?",
-            "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada."
+            "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada. Si vendes como actividad profesional, los impuestos y las normas de consumo son cosa tuya."
           }
         ]
       },
@@ -143,7 +147,9 @@
           "Un toc per demanar. Tu dius que sí o que no i, si no respons, la sol·licitud caduca sola.",
           "Una paradeta comunitària, on cada membre puja les seves coses.",
           "Fotos, etiquetes, estat i on recollir-ho. En tens un munt? Puja-ho tot de cop amb un CSV o un ZIP de fotos.",
-          "Prefereixes que no hi hagi diners pel mig? Prova un bescanvi."
+          "Prefereixes que no hi hagi diners pel mig? Prova un bescanvi.",
+          "Mudança, traster ple o mercat de l'AFA? Munta una paradeta i comparteix l'enllaç per WhatsApp o amb un codi QR.",
+          "Privat, només per a qui convidis, o públic per a qui tingui l'enllaç."
         ],
         "questions": [
           {
@@ -157,7 +163,7 @@
           {
             "id": "vender-o-regalar",
             "q": "Puc vendre coses o només regalar-les?",
-            "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res."
+            "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res. Si vens com a activitat professional, els impostos i les normes de consum són cosa teva."
           }
         ]
       }
@@ -330,6 +336,11 @@
             "id": "trueque",
             "q": "How does a swap work?",
             "a": "Everyone puts their things into the swap. You ask for one, its owner picks one to three of yours, and you take turns making offers until one of you says yes. Then each thing belongs to the other person."
+          },
+          {
+            "id": "encargos",
+            "q": "How do orders work?",
+            "a": "In a studio you put up your catalogue and, for each thing, how much notice it needs and the most someone can order. Whoever orders picks the day and the quantity and can leave a note; you accept or turn it down. Payment is sorted out outside OIUEEI, with no fees. If you take orders as a business, taxes and consumer rules (and food safety, if it is food) are your responsibility."
           }
         ]
       },
@@ -365,6 +376,11 @@
             "id": "trueque",
             "q": "¿Cómo funciona el trueque?",
             "a": "Cada persona pone sus cosas en el trueque. Pides una, su dueño elige entre una y tres de las tuyas, y os hacéis propuestas por turnos hasta que una de las dos partes acepta. Entonces cada cosa pasa a ser de la otra persona."
+          },
+          {
+            "id": "encargos",
+            "q": "¿Cómo funcionan los encargos?",
+            "a": "En un obrador pones tu catálogo y, para cada cosa, con cuánta antelación se pide y cuánto como máximo. Quien encarga elige día y cantidad y puede dejar una nota; tú aceptas o rechazas. El pago se arregla fuera de OIUEEI, sin comisiones. Si aceptas encargos como actividad, los impuestos y las normas de consumo —y de alimentación, si es comida— son cosa tuya."
           }
         ]
       },
@@ -400,6 +416,11 @@
             "id": "trueque",
             "q": "Com funciona un bescanvi?",
             "a": "Cadascú puja les seves coses al bescanvi. En demanes una, qui la té en tria d'una a tres de les teves, i us aneu tornant fent ofertes fins que un dels dos diu que sí. Llavors cada cosa passa a ser de l'altra persona."
+          },
+          {
+            "id": "encargos",
+            "q": "Com funcionen els encàrrecs?",
+            "a": "En un obrador hi poses el teu catàleg i, per a cada cosa, amb quanta antelació s'encarrega i quant com a màxim. Qui encarrega tria el dia i la quantitat i pot deixar una nota; tu acceptes o rebutges. El pagament s'arregla fora d'OIUEEI, sense comissions. Si acceptes encàrrecs com a activitat, els impostos i les normes de consum —i d'alimentació, si és menjar— són cosa teva."
           }
         ]
       }

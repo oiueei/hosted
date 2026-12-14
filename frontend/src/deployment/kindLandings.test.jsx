@@ -14,7 +14,7 @@ window.scrollTo = vi.fn();
 
 // The addresses are written out: they are the decision, and the search results hold them.
 const LANDINGS = [
-  ['give', 6, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
+  ['give', 8, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
   ['lend', 10, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
   [
     'other',
@@ -37,7 +37,7 @@ const QUESTIONS = {
     ca: 'Preguntes freqüents',
   },
   other: {
-    count: 3,
+    count: 4,
     en: 'Frequently asked questions',
     es: 'Preguntas frecuentes',
     ca: 'Preguntes freqüents',
@@ -236,12 +236,12 @@ describe('what the landings promise is what the app does', () => {
   const NEVER = {
     en: [/how far ahead/i, /how many at once/i, /to your own calendar/i, /go (straight )?into/i],
     es: [/antelación, cuántos/i, /a tu propio calendario/i, /máximo por pedido/i],
-    // Lending is "prestar" in the app and in what a search reads; "deixar que" (let) stays.
+    // Lending is "prestar" in the app and in what a search reads; "deixar que" (let) and "deixar una nota" stay.
     ca: [
-      /amb quanta antelació/i,
+      /amb quanta antelació, quants/i,
       /al teu calendari/i,
       /per comanda/i,
-      /\bdeix(a|es|o|en|ar)\b(?! que)/i,
+      /\bdeix(a|es|o|en|ar)\b(?! que| una nota)/i,
     ],
   };
 

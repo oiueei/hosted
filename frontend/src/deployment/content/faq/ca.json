@@ -42,7 +42,7 @@
   {
     "id": "encargos",
     "q": "Puc acceptar encàrrecs, com un obrador?",
-    "a": "Sí: en un obrador, cada cosa s'encarrega per a un dia i una quantitat, amb l'antelació que tu fixis. Tu acceptes o rebutges cada encàrrec, i el pagament s'arregla fora d'OIUEEI."
+    "a": "Sí: en un obrador, cada cosa s'encarrega per a un dia i una quantitat, amb l'antelació que tu fixis. Tu acceptes o rebutges cada encàrrec, i el pagament s'arregla fora d'OIUEEI. Si acceptes encàrrecs com a activitat, els impostos i les normes de consum —i d'alimentació, si és menjar— són cosa teva."
   },
   {
     "id": "trueque",
@@ -57,7 +57,7 @@
   {
     "id": "vender-o-regalar",
     "q": "Puc vendre coses o només regalar-les?",
-    "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res."
+    "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res. Si vens com a activitat professional, els impostos i les normes de consum són cosa teva."
   },
   {
     "id": "varias-entidades",

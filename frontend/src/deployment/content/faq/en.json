@@ -42,7 +42,7 @@
   {
     "id": "encargos",
     "q": "Can I take orders, like a bakery?",
-    "a": "Yes: in a studio, each thing is ordered for a day and a quantity, with whatever notice you set. You accept or turn down each order, and payment is sorted out outside OIUEEI."
+    "a": "Yes: in a studio, each thing is ordered for a day and a quantity, with whatever notice you set. You accept or turn down each order, and payment is sorted out outside OIUEEI. If you take orders as a business, taxes and consumer rules (and food safety, if it is food) are your responsibility."
   },
   {
     "id": "trueque",
@@ -57,7 +57,7 @@
   {
     "id": "vender-o-regalar",
     "q": "Can I sell things, or only give them away?",
-    "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut."
+    "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut. If you sell as a business, taxes and consumer rules are your responsibility."
   },
   {
     "id": "varias-entidades",

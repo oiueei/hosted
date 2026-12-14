@@ -42,7 +42,7 @@
   {
     "id": "encargos",
     "q": "¿Puedo aceptar encargos, como un obrador?",
-    "a": "Sí: en un obrador, cada cosa se encarga para un día y una cantidad, con la antelación que tú fijes. Tú aceptas o rechazas cada encargo, y el pago se arregla fuera de OIUEEI."
+    "a": "Sí: en un obrador, cada cosa se encarga para un día y una cantidad, con la antelación que tú fijes. Tú aceptas o rechazas cada encargo, y el pago se arregla fuera de OIUEEI. Si aceptas encargos como actividad, los impuestos y las normas de consumo —y de alimentación, si es comida— son cosa tuya."
   },
   {
     "id": "trueque",
@@ -57,7 +57,7 @@
   {
     "id": "vender-o-regalar",
     "q": "¿Puedo vender cosas o solo regalarlas?",
-    "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada."
+    "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada. Si vendes como actividad profesional, los impuestos y las normas de consumo son cosa tuya."
   },
   {
     "id": "varias-entidades",
