@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import i18n from 'i18next';
@@ -226,6 +226,25 @@ describe('what the page says', () => {
     visit('/about');
     await title();
     expect(await axe(document.body)).toHaveNoViolations();
+  });
+});
+
+describe('the screens', () => {
+  test.each([
+    ['/about', 'en'],
+    ['/es', 'es'],
+    ['/ca', 'ca'],
+  ])('%s shows the picture and the words of its language', async (path, lang) => {
+    visit(path);
+    await title();
+
+    const screens = await screen.findByRole('img', { name: content[lang].screensAlt });
+    expect(screens.getAttribute('src')).toContain(`landing-screens-${lang}`);
+  });
+
+  // The picture they replaced was taken from a mock-up with real people's data in it.
+  test('the mock-up picture is not in the repository', () => {
+    expect(existsSync('src/deployment/assets/landing-screens.jpg')).toBe(false);
   });
 });
 

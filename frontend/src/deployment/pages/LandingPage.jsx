@@ -7,11 +7,16 @@ import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { externalFormUrl } from '../../utils/externalForms';
 import content from '../content/landing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
-import screens from '../assets/landing-screens.jpg';
+import screensCa from '../assets/landing-screens-ca.png';
+import screensEn from '../assets/landing-screens-en.png';
+import screensEs from '../assets/landing-screens-es.png';
 import usePageLang from './usePageLang';
 import './landing.css';
 
 const ROTATION_MS = 3000;
+
+// The app's own screens, one picture per language.
+const SCREENS = { en: screensEn, es: screensEs, ca: screensCa };
 
 const reducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -108,10 +113,11 @@ export default function LandingPage() {
         <div className="landing-col">
           <img
             className="landing-screens"
-            src={screens}
+            src={SCREENS[lang]}
             alt={copy.screensAlt}
-            width="1400"
-            height="1050"
+            // The shape to keep free while it loads; the file's own takes over after.
+            width="880"
+            height="600"
           />
         </div>
         <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
