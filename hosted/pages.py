@@ -14,7 +14,7 @@ from pathlib import Path
 
 from django.conf import settings
 
-from core.services.link_preview import site_json_ld
+from core.services.link_preview import SITE_NAME
 
 CONTENT = Path(__file__).resolve().parents[1] / "frontend/src/deployment/content"
 COPY_FILE = CONTENT / "landing.json"
@@ -120,6 +120,21 @@ def _demos_list(blocks, copy, root, lang):
     }
 
 
+def _app(url, copy, lang):
+    """The front page as a schema.org ``WebApplication``. Not the product's own card
+    (``site_json_ld``), which names the licence and the repository: what is offered here is the
+    service."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": SITE_NAME,
+        "url": url,
+        "description": copy["description"],
+        "inLanguage": lang,
+        "applicationCategory": "LifestyleApplication",
+    }
+
+
 def _page(copy, lang, paths, body_html, json_ld):
     return {
         "title": copy["title"],
@@ -139,12 +154,13 @@ def pages(_instance_lang):
     result = {}
     for lang, path in PATHS.items():
         copy = _read(COPY_FILE)[lang]
-        app = {
-            **site_json_ld(f"{root}{path}"),
-            "description": copy["description"],
-            "inLanguage": lang,
-        }
-        result[path] = _page(copy, lang, PATHS, _body(copy, DEMOS_PATHS[lang]), app)
+        result[path] = _page(
+            copy,
+            lang,
+            PATHS,
+            _body(copy, DEMOS_PATHS[lang]),
+            _app(f"{root}{path}", copy, lang),
+        )
 
     demos = _read(DEMOS_FILE)
     for lang, path in DEMOS_PATHS.items():

@@ -1,7 +1,7 @@
 {
   "en": {
-    "title": "OIUEEI — library of things and sharing app for your neighbourhood",
-    "description": "Start a library of things, lend or rent out tools, book rooms and machines, take orders or swap with your people. No ads.",
+    "title": "Library of things and lending among friends · OIUEEI",
+    "description": "A website to share things with your people: a library of things, give away, sell, lend, book or swap. For friends, neighbours and co-ops.",
     "beta": "OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.",
     "buttons": {
       "login": "Have an account? Log in →",
@@ -23,11 +23,11 @@
     "pause": "Pause",
     "play": "Play",
     "screensAlt": "Screens of OIUEEI: a library of things, a bakery, a makerspace and a group's appearance settings.",
-    "waysHeading": "Six ways to share, one for each need",
+    "waysHeading": "Six ways to share: from a library of things to second-hand",
     "ways": [
       {
         "kind": "STALL",
-        "title": "Give away or sell",
+        "title": "Give away or sell second-hand",
         "text": "Things to sell or give away: whoever takes one keeps it."
       },
       {
@@ -102,8 +102,8 @@
     }
   },
   "es": {
-    "title": "OIUEEI — biblioteca de cosas y app para prestar, compartir y reservar entre vecinos",
-    "description": "Monta una biblioteca de cosas, presta o alquila herramientas, reserva salas y máquinas, acepta encargos o haz trueques con tu gente. Sin anuncios.",
+    "title": "Biblioteca de cosas y préstamos entre amigos · OIUEEI",
+    "description": "Una web para compartir cosas con tu gente: biblioteca de cosas, regalar, vender, prestar, reservar o intercambiar. Para amigos, vecinos y cooperativas.",
     "beta": "OIUEEI está en beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.",
     "buttons": {
       "login": "¿Tienes cuenta? Entra →",
@@ -125,11 +125,11 @@
     "pause": "Pausa",
     "play": "Reproducir",
     "screensAlt": "Pantallas de OIUEEI: una biblioteca de cosas, un obrador, un taller y los ajustes de apariencia de un grupo.",
-    "waysHeading": "Seis maneras de compartir, una para cada necesidad",
+    "waysHeading": "Seis maneras de compartir: de la biblioteca de cosas a la segunda mano",
     "ways": [
       {
         "kind": "STALL",
-        "title": "Regalar o vender",
+        "title": "Regalar o vender de segunda mano",
         "text": "Cosas para vender o regalar: quien se la lleva, se la queda."
       },
       {
@@ -204,8 +204,8 @@
     }
   },
   "ca": {
-    "title": "OIUEEI — biblioteca d'objectes i app per prestar, compartir i reservar entre veïns",
-    "description": "Munta una biblioteca de coses, presta o lloga eines, reserva sales i màquines, accepta encàrrecs o fes bescanvis amb la teva gent. Sense anuncis.",
+    "title": "Biblioteca de coses i préstecs entre amics · OIUEEI",
+    "description": "Una web per compartir coses amb la teva gent: biblioteca de coses, regalar, vendre, prestar, reservar o intercanviar. Per a amics, veïns i cooperatives.",
     "beta": "OIUEEI és en beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.",
     "buttons": {
       "login": "Tens compte? Entra →",
@@ -227,11 +227,11 @@
     "pause": "Pausa",
     "play": "Reprodueix",
     "screensAlt": "Pantalles d'OIUEEI: una biblioteca de coses, un obrador, un taller i els ajustos d'aparença d'un grup.",
-    "waysHeading": "Sis maneres de compartir, una per a cada necessitat",
+    "waysHeading": "Sis maneres de compartir: de la biblioteca de coses a la segona mà",
     "ways": [
       {
         "kind": "STALL",
-        "title": "Regalar o vendre",
+        "title": "Regalar o vendre de segona mà",
         "text": "Coses per vendre o regalar: qui se l'emporta, se la queda."
       },
       {

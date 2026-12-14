@@ -162,6 +162,106 @@ class TestEachDemosAddress:
         assert items[-1]["url"] == "https://your-domain.test/swap/l1l1Sw"
 
 
+# What a search engine lists each address under, written out: these words are the decision.
+SEARCH_RESULTS = [
+    (
+        "/",
+        "Library of things and lending among friends · OIUEEI",
+        (
+            "A website to share things with your people: a library of things, give away, "
+            "sell, lend, book or swap. For friends, neighbours and co-ops."
+        ),
+    ),
+    (
+        "/es",
+        "Biblioteca de cosas y préstamos entre amigos · OIUEEI",
+        (
+            "Una web para compartir cosas con tu gente: biblioteca de cosas, regalar, vender,"
+            " prestar, reservar o intercambiar. Para amigos, vecinos y cooperativas."
+        ),
+    ),
+    (
+        "/ca",
+        "Biblioteca de coses i préstecs entre amics · OIUEEI",
+        (
+            "Una web per compartir coses amb la teva gent: biblioteca de coses, regalar, "
+            "vendre, prestar, reservar o intercanviar. Per a amics, veïns i cooperatives."
+        ),
+    ),
+    (
+        "/demos",
+        "Examples: library of things, stall and swap · OIUEEI",
+        (
+            "Ten example groups to try without an account: a library of things, a stall, a "
+            "swap, a shared van, a bakery taking orders and more."
+        ),
+    ),
+    (
+        "/es/demos",
+        "Ejemplos: biblioteca de cosas, rastrillo y trueque · OIUEEI",
+        (
+            "Diez grupos de ejemplo para probar sin cuenta: una biblioteca de cosas, un "
+            "rastrillo, un trueque, una furgoneta compartida, un obrador y más."
+        ),
+    ),
+    (
+        "/ca/demos",
+        "Exemples: biblioteca de coses, paradeta i bescanvi · OIUEEI",
+        (
+            "Deu grups d'exemple per provar sense compte: una biblioteca de coses, una "
+            "paradeta, un bescanvi, una furgoneta compartida, un obrador i més."
+        ),
+    ),
+]
+
+
+@pytest.mark.parametrize(("path", "title", "description"), SEARCH_RESULTS)
+def test_each_address_is_listed_under_what_the_service_does(built, path, title, description):
+    body = _get(path)
+
+    assert f"<title>{escape(title)}</title>" in body
+    assert f'<meta name="description" content="{escape(description)}">' in body
+    assert len(title) <= 60 and len(description) <= 160
+
+
+@pytest.mark.parametrize(
+    ("path", "heading", "first_card"),
+    [
+        (
+            "/",
+            "Six ways to share: from a library of things to second-hand",
+            "Give away or sell second-hand",
+        ),
+        (
+            "/es",
+            "Seis maneras de compartir: de la biblioteca de cosas a la segunda mano",
+            "Regalar o vender de segunda mano",
+        ),
+        (
+            "/ca",
+            "Sis maneres de compartir: de la biblioteca de coses a la segona mà",
+            "Regalar o vendre de segona mà",
+        ),
+    ],
+)
+def test_the_six_ways_lead_with_the_library_and_second_hand(built, path, heading, first_card):
+    text = _root(_get(path))
+
+    assert f"<h2>{escape(heading)}</h2><h3>{escape(first_card)}</h3>" in text
+
+
+@pytest.mark.parametrize(("path", "lang"), ADDRESSES + DEMOS_ADDRESSES)
+def test_the_structured_data_offers_the_service_and_not_the_code(built, path, lang):
+    scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>', _get(path))
+
+    assert scripts
+    for script in scripts:
+        data = json.loads(script)
+        assert not {"license", "isBasedOn"} & set(data)
+        for word in ("github", "eupl", "licen"):
+            assert word not in script.lower()
+
+
 def test_the_sitemap_lists_each_with_its_versions(built):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
