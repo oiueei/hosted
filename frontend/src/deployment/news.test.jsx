@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import i18n from 'i18next';
-import { vi, describe, test, expect, beforeEach } from 'vitest';
+import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
 
 import './testI18n';
 import App from '../App';
@@ -28,6 +28,9 @@ const visit = (path) => {
 };
 
 beforeEach(async () => {
+  // The front page's title rotates on an interval: left to the clock, a slow axe run in the CI
+  // lets it fire outside `act`.
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
   localStorage.clear();
   await i18n.changeLanguage('en');
   globalThis.fetch = vi.fn(() =>
@@ -38,6 +41,10 @@ beforeEach(async () => {
       json: async () => ({}),
     })
   );
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('the news block at the end of the front page', () => {
