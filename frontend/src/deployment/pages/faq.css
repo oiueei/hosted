@@ -67,3 +67,10 @@
 .faq-list .faq-answer > div > * + * {
   margin-top: 12px;
 }
+
+/* The link that ends an answer follows its last paragraph on the same line, not under it. */
+.faq-list .faq-answer .markdown-text:has(+ .faq-answer-link),
+.faq-list .faq-answer .markdown-text:has(+ .faq-answer-link) > p:last-child,
+.faq-list .faq-answer-link {
+  display: inline;
+}

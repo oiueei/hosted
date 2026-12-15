@@ -169,6 +169,25 @@ describe('the app serves the help page', () => {
     expect(sheet).not.toMatch(/flex:\s*[^;]*px|[^-]width:/);
   });
 
+  test("the link that ends an answer sits on the answer's own line", async () => {
+    window.history.pushState({}, '', '/faq');
+    render(<App />);
+    await screen.findByRole('heading', { name: faqEn[0].q, level: 2 });
+    await settle(globalThis.fetch);
+
+    const sheet = readFileSync('src/deployment/pages/faq.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const links = document.querySelectorAll('.faq-answer-link');
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link.previousElementSibling.classList.contains('markdown-text')).toBe(true);
+    }
+    expect(rulesIn(sheet, '.faq-list .faq-answer-link').join('')).toMatch(/display:\s*inline/);
+    expect(sheet).toMatch(/\.markdown-text:has\(\+ \.faq-answer-link\)/);
+  });
+
   test('its styles stay on the page: every rule hangs from the list', () => {
     const sheet = readFileSync('src/deployment/pages/faq.css', 'utf8')
       .replace(/\/\*[\s\S]*?\*\//g, '')

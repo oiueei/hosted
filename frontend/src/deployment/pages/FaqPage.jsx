@@ -75,12 +75,15 @@ export default function FaqPage() {
                   for an outside link and wrong for /legal. That component is
                   shared with upstream, so this deployment does not get to change it. */}
               {link && (
-                <p>
-                  {/* The open door has an address per language; /legal has one only. */}
-                  <Link to={link.to === '/popin' ? `${prefix}${link.to}` : link.to}>
-                    {link.label} →
-                  </Link>
-                </p>
+                <>
+                  {' '}
+                  <p className="faq-answer-link">
+                    {/* The open door has an address per language; /legal has one only. */}
+                    <Link to={link.to === '/popin' ? `${prefix}${link.to}` : link.to}>
+                      {link.label} →
+                    </Link>
+                  </p>
+                </>
               )}
             </div>
           </details>
