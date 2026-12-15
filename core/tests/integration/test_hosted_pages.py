@@ -323,17 +323,17 @@ class TestEachKindAddress:
         (
             "/for-organisations",
             "Library of things for co-ops and associations · OIUEEI",
-            "Designed especially for co-ops, associations,",
+            "For co-ops, associations, parents' associations,",
         ),
         (
             "/es/para-entidades",
             "Biblioteca de cosas y recursos para entidades · OIUEEI",
-            "Diseñada especialmente para cooperativas, asociaciones, AFA,",
+            "Para cooperativas, asociaciones, AFA,",
         ),
         (
             "/ca/per-a-entitats",
             "Biblioteca de coses i recursos per a entitats · OIUEEI",
-            "Dissenyada especialment per a cooperatives, associacions, AFA,",
+            "Per a cooperatives, associacions, AFA,",
         ),
     ],
 )
