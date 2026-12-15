@@ -98,7 +98,7 @@ describe('the landing of each kind of group', () => {
 
       const common = page.querySelectorAll('.kind-common li');
       expect([...common].map((item) => item.textContent)).toEqual(content.common[lang].items);
-      expect(common).toHaveLength(17);
+      expect(common).toHaveLength(16);
 
       const questions = [...page.querySelectorAll('details')];
       expect(questions.map((d) => d.open)).toEqual(
