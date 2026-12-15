@@ -1,68 +1,70 @@
+import { Koros, Link as HdsLink } from 'hds-react';
 import { useTranslation } from 'react-i18next';
-import { Link as HdsLink } from 'hds-react';
-import PageLayout from '../../components/PageLayout';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
-import useTheeeme from '../../hooks/useTheeeme';
 import { externalFormUrl } from '../../utils/externalForms';
+import front from '../content/landing.json';
 import content from '../content/contributing.json';
+import { LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
-import './contributing.css';
-
-/** `**bold**` at the start of a point, the only mark the text carries. */
-function Point({ text }) {
-  const [, lead, rest] = text.match(/^\*\*(.+?)\*\*(.*)$/s);
-  return (
-    <li>
-      <strong>{lead}</strong>
-      {rest}
-    </li>
-  );
-}
+import './landing.css';
 
 /**
- * "Contribute to OIUEEI": who can help and how, in one address per language. A page of this
- * deployment's own, not linked from anywhere but the end of the front page's commitment. Writing
- * to the team is the contact form on Tally, as in the footer.
+ * "Contribute to OIUEEI": who can help and how, in one address per language. It is built
+ * from the landings' own pieces (top, title, cards, `landing.css`), and no page links to it
+ * but the end of the front page's commitment. Writing to the team is the contact form on
+ * Tally, as in the footer.
  */
 export default function ContributingPage() {
   const { t } = useTranslation();
-  const { lang } = usePageLang();
-  const { btnStyle } = useTheeeme();
+  const { lang, prefix } = usePageLang();
   const copy = content[lang];
-  const isLoggedIn = !!localStorage.getItem('userCode');
   useDocumentTitle(copy.title);
 
   return (
-    <PageLayout
-      title={copy.heading}
-      backTo={isLoggedIn ? '/' : '/login'}
-      backLabel={isLoggedIn ? t('common.home') : t('verify.goToLogin')}
-    >
-      <div className="measure contributing">
-        <p>{copy.intro}</p>
-        <h2>{copy.helpHeading}</h2>
-        <ul>
-          {copy.help.map((text) => (
-            <Point key={text} text={text} />
-          ))}
-        </ul>
-        <h2>{copy.codeHeading}</h2>
-        <p>{copy.code}</p>
-        <h2>{copy.writeHeading}</h2>
-        <p>{copy.writeIntro}</p>
-        <div className="button-row-wide">
+    <div className="landing" lang={lang}>
+      <p className="landing-beta">{front[lang].beta}</p>
+
+      <div className="landing-hero">
+        <LandingTop front={front[lang]} prefix={prefix} />
+        <div className="landing-col kind-title">
+          <h1>{copy.heading}</h1>
+          <p className="kind-intro">{copy.intro}</p>
+        </div>
+        <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
+      </div>
+
+      <div className="landing-col landing-content kind-content contributing-content">
+        <section>
+          <h2>{copy.helpHeading}</h2>
+          <ul className="landing-cards kind-cards">
+            {copy.help.map((point) => (
+              <li key={point} className="landing-card">
+                <p>{point}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="contributing-text">
+          <h2>{copy.codeHeading}</h2>
+          <p>{copy.code}</p>
+        </section>
+
+        <section className="contributing-text">
+          <h2>{copy.writeHeading}</h2>
+          <p>{copy.writeIntro}</p>
           <HdsLink
             href={externalFormUrl('contact', lang)}
             target="_blank"
             rel="noopener noreferrer"
             useButtonStyles
-            style={btnStyle}
+            className="landing-btn landing-btn--primary contributing-btn"
             aria-label={`${copy.button}. ${t('common.opensInNewTab')}`}
           >
             {copy.button}
           </HdsLink>
-        </div>
+        </section>
       </div>
-    </PageLayout>
+    </div>
   );
 }

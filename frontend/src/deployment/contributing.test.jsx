@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { render, screen, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import i18n from 'i18next';
@@ -74,6 +75,36 @@ describe('the page to contribute', () => {
       expect(screen.queryByRole('textbox')).toBeNull();
     }
   );
+
+  test.each(ADDRESSES)(
+    '%s: the five points are cards, without bold, and there is no way back arrow',
+    async (path, lang) => {
+      const { container } = visit(path);
+      await screen.findByRole('heading', { level: 1, name: content[lang].heading });
+
+      const cards = [...container.querySelectorAll('.kind-cards .landing-card')];
+      expect(cards.map((card) => card.textContent)).toEqual(content[lang].help);
+      expect(container.querySelector('strong')).toBeNull();
+      expect(container.querySelector('.back-link')).toBeNull();
+      expect(container.querySelector('.landing-beta')).not.toBeNull();
+    }
+  );
+
+  test('the button is as wide as its box below 992px, not only on a phone', () => {
+    const css = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const media = css.match(/@media \(max-width: 991px\) \{([\s\S]*?\n\})\n/g) ?? [];
+
+    expect(
+      media.some((block) =>
+        /\.landing \.contributing-text \.contributing-btn\s*\{[^}]*align-self:\s*stretch/.test(
+          block
+        )
+      )
+    ).toBe(true);
+  });
 
   test('it has no accessibility violations', async () => {
     const { container } = visit('/contributing');

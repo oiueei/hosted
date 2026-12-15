@@ -680,8 +680,7 @@ class TestContributing:
             assert f"<h2>{escape(copy[heading])}</h2>" in text
         assert len(copy["help"]) == 5
         for point in copy["help"]:
-            lead, rest = point[2:].split("**", 1)
-            assert f"<li><strong>{escape(lead)}</strong>{escape(rest)}</li>" in text
+            assert f"<li>{escape(point)}</li>" in text
         for key in ("intro", "code", "writeIntro"):
             assert f"<p>{escape(copy[key])}</p>" in text
 

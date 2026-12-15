@@ -12,14 +12,14 @@
     "intro": "OIUEEI is open source: the code is public, under the EUPL-1.2 licence, and anyone can read it, install it on their own server or improve it. It comes from the same idea as libraries of things and the social and solidarity economy: what is shared goes further. If you would like it to work better, there is room for you.",
     "helpHeading": "How to help without writing code",
     "help": [
-      "**Try it with your group** and tell us what breaks or what is unclear. What teaches us most is a real group.",
-      "**Accessibility:** if you use a screen reader or get around with the keyboard, everything that does not work is a problem we want to fix.",
-      "**Languages:** correcting the Catalan, Spanish or English, or bringing a new language.",
-      "**Design:** proposals to make a screen easier to understand.",
-      "**Tell us your case:** if you are setting up a library of things, a workshop or a swap, how it goes for you is the best guide."
+      "Try it with your group and tell us what breaks or what is unclear. What teaches us most is a real group.",
+      "Accessibility: if you use a screen reader or get around with the keyboard, everything that does not work is a problem we want to fix.",
+      "Languages: correcting the Catalan, Spanish or English, or bringing a new language.",
+      "Design: proposals to make a screen easier to understand.",
+      "Tell us your case: if you are setting up a library of things, a studio or a swap, how it goes for you is the best guide."
     ],
     "codeHeading": "How to propose a change to the code",
-    "code": "We don't accept pull requests yet. If you want to suggest an improvement, open an issue on the oiueei/standalone repository and link your fork, on a branch of its own. If we adopt it as you wrote it, you sign the contribution agreement (CLA 1.1) for that change; if not, we may redo it our own way, and we will always tell you.",
+    "code": "We don't accept pull requests yet. If you want to suggest an improvement, open an issue on the oiueei/standalone repository and link your fork, on a branch of its own. If we adopt it as you wrote it, you sign the contributor licence agreement (CLA 1.1) for that change; if not, we may redo it our own way, and we will always tell you.",
     "writeHeading": "Write to us",
     "writeIntro": "Don't use GitHub? Write to us here: we'll answer you ourselves.",
     "button": "Write to us →"
@@ -32,11 +32,11 @@
     "intro": "OIUEEI es de código abierto: el código es público, con licencia EUPL-1.2, y cualquiera puede leerlo, instalarlo en su servidor o mejorarlo. Nace de la misma idea que las bibliotecas de cosas y la economía social y solidaria: lo que se comparte rinde más. Si te apetece que funcione mejor, hay sitio para ti.",
     "helpHeading": "Cómo ayudar sin escribir código",
     "help": [
-      "**Pruébalo con tu grupo** y cuéntanos qué falla o qué se entiende mal. Lo que más nos enseña es un grupo de verdad.",
-      "**Accesibilidad:** si usas un lector de pantalla o navegas con el teclado, cada cosa que no funcione es un fallo que queremos arreglar.",
-      "**Idiomas:** corregir el catalán, el castellano o el inglés, o traer un idioma nuevo.",
-      "**Diseño:** propuestas para que una pantalla se entienda mejor.",
-      "**Cuéntanos tu caso:** si montas una biblioteca de cosas, un obrador o un trueque, cómo te va es la mejor guía."
+      "Pruébalo con tu grupo y cuéntanos qué falla o qué se entiende mal. Lo que más nos enseña es un grupo de verdad.",
+      "Accesibilidad: si usas un lector de pantalla o navegas con el teclado, cada cosa que no funcione es un fallo que queremos arreglar.",
+      "Idiomas: corregir el catalán, el castellano o el inglés, o traer un idioma nuevo.",
+      "Diseño: propuestas para que una pantalla se entienda mejor.",
+      "Cuéntanos tu caso: si montas una biblioteca de cosas, un obrador o un trueque, cómo te va es la mejor guía."
     ],
     "codeHeading": "Cómo proponer un cambio en el código",
     "code": "Todavía no aceptamos pull requests. Si quieres proponer una mejora, abre un issue en el repositorio oiueei/standalone y enlaza tu fork, en una rama propia. Si la adoptamos tal como la escribiste, firmas el acuerdo de contribución (CLA 1.1) para ese cambio; si no, puede que la rehagamos a nuestra manera, y siempre te lo contamos.",
@@ -52,11 +52,11 @@
     "intro": "OIUEEI és de codi obert: el codi és públic, amb llicència EUPL-1.2, i qualsevol pot llegir-lo, instal·lar-lo al seu servidor o millorar-lo. Neix de la mateixa idea que les biblioteques de coses i l'economia social i solidària: el que es comparteix rendeix més. Si vols que funcioni millor, hi ha lloc per a tu.",
     "helpHeading": "Com ajudar sense escriure codi",
     "help": [
-      "**Prova-ho amb el teu grup** i explica'ns què falla o què no s'entén. El que més ens ensenya és un grup de veritat.",
-      "**Accessibilitat:** si fas servir un lector de pantalla o navegues amb el teclat, cada cosa que no funcioni és un error que volem arreglar.",
-      "**Idiomes:** corregir el català, el castellà o l'anglès, o aportar un idioma nou.",
-      "**Disseny:** propostes perquè una pantalla s'entengui millor.",
-      "**Explica'ns el teu cas:** si muntes una biblioteca de coses, un obrador o un intercanvi, com et va és la millor guia."
+      "Prova'l amb el teu grup i explica'ns què falla o què no s'entén. El que més ens ensenya és un grup de veritat.",
+      "Accessibilitat: si fas servir un lector de pantalla o navegues amb el teclat, cada cosa que no funcioni és un error que volem arreglar.",
+      "Idiomes: corregir el català, el castellà o l'anglès, o aportar un idioma nou.",
+      "Disseny: propostes perquè una pantalla s'entengui millor.",
+      "Explica'ns el teu cas: si muntes una biblioteca de coses, un obrador o un intercanvi, com et va és la millor guia."
     ],
     "codeHeading": "Com proposar un canvi al codi",
     "code": "Encara no acceptem pull requests. Si vols proposar una millora, obre un issue al repositori oiueei/standalone i enllaça el teu fork, en una branca pròpia. Si l'adoptem tal com la vas escriure, signes l'acord de contribució (CLA 1.1) per a aquest canvi; si no, potser la refarem a la nostra manera, i sempre t'ho expliquem.",
