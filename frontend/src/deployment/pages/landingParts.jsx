@@ -30,18 +30,19 @@ export function LandingTop({ front, prefix }) {
 
 /**
  * The questions that close a page, with the first one open, and where the rest are. A page
- * that does not ask three of them names its own `heading`.
+ * that does not ask three of them names its own `heading`, and one whose questions are not all
+ * in the help page says its own `more` line under them.
  */
 export function LandingQuestions({
   front,
   heading = front.questionsHeading,
+  more = front.more,
   questions,
   lang,
   prefix,
 }) {
   const { t } = useTranslation();
   const contact = externalFormUrl('contact', lang);
-  const { more } = front;
 
   return (
     <section>

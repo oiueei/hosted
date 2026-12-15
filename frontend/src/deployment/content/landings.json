@@ -484,7 +484,14 @@
               "label": "Look at the examples"
             }
           }
-        ]
+        ],
+        "more": {
+          "before": "There are more answers in the ",
+          "faq": "FAQ",
+          "between": ". Still unsure? ",
+          "write": "Write to us",
+          "after": " and we'll answer."
+        }
       },
       "es": {
         "title": "Para entidades: biblioteca de cosas y recursos en común · OIUEEI",
@@ -539,7 +546,14 @@
               "label": "Mira los ejemplos"
             }
           }
-        ]
+        ],
+        "more": {
+          "before": "Hay más respuestas en las ",
+          "faq": "preguntas frecuentes",
+          "between": ". ¿Todavía con dudas? ",
+          "write": "Escribidnos",
+          "after": " y os respondemos."
+        }
       },
       "ca": {
         "title": "Per a entitats: biblioteca de coses i recursos en comú · OIUEEI",
@@ -594,7 +608,14 @@
               "label": "Mira els exemples"
             }
           }
-        ]
+        ],
+        "more": {
+          "before": "Hi ha més respostes a les ",
+          "faq": "preguntes freqüents",
+          "between": ". Encara teniu dubtes? ",
+          "write": "Escriviu-nos",
+          "after": " i us responem."
+        }
       }
     }
   }

@@ -71,6 +71,7 @@ export default function KindLandingPage() {
         <LandingQuestions
           front={front[lang]}
           heading={copy.questionsHeading}
+          more={copy.more}
           questions={questions}
           lang={lang}
           prefix={prefix}

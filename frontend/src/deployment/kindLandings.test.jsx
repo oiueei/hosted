@@ -154,6 +154,42 @@ describe('the landing of each kind of group', () => {
     );
   });
 
+  test.each([
+    [
+      '/for-organisations',
+      'en',
+      "There are more answers in the FAQ. Still unsure? Write to us and we'll answer.",
+    ],
+    [
+      '/es/para-entidades',
+      'es',
+      'Hay más respuestas en las preguntas frecuentes. ¿Todavía con dudas? Escribidnos y os respondemos.',
+    ],
+    [
+      '/ca/per-a-entitats',
+      'ca',
+      'Hi ha més respostes a les preguntes freqüents. Encara teniu dubtes? Escriviu-nos i us responem.',
+    ],
+  ])('%s closes with its own line, with the same two links', async (path, lang, line) => {
+    const page = await visit(path);
+    const paragraph = [...page.querySelectorAll('.landing-prose')].at(-1);
+
+    expect(paragraph).toHaveTextContent(line);
+    const links = within(paragraph).getAllByRole('link');
+    expect(links.map((a) => a.textContent.replace(/ ?\(.*\)$/, ''))).toEqual([
+      content.pages.orgs[lang].more.faq,
+      content.pages.orgs[lang].more.write,
+    ]);
+    expect(links[0]).toHaveAttribute('href', lang === 'en' ? '/faq' : `/${lang}/faq`);
+  });
+
+  test("the other kinds of group close with the front page's line", async () => {
+    const page = await visit('/library-of-things');
+    const paragraph = [...page.querySelectorAll('.landing-prose')].at(-1);
+
+    expect(paragraph).toHaveTextContent(front.en.more.before);
+  });
+
   test('the other kinds of group have no paragraph under their title', async () => {
     const page = await visit('/library-of-things');
 

@@ -634,14 +634,25 @@ describe('one address per language', () => {
 // Every question a landing or the front page asks is in /faq: each says that the rest are
 // there, and a reader who goes looking for one of them finds it.
 describe('the help page holds every question the marketing pages ask', () => {
+  test('only the page for organisations has a line of its own, and it does not say they all are', () => {
+    const own = Object.entries(landings.pages).filter(([, page]) => page.en.more);
+
+    expect(own.map(([id]) => id)).toEqual(['orgs']);
+    for (const lang of ['es', 'ca', 'en']) {
+      const { more } = landings.pages.orgs[lang];
+      expect(more.before + more.faq + more.between + more.write + more.after).not.toMatch(
+        /todas|totes|all/i
+      );
+    }
+  });
+
   test.each(LANGUAGES)('%s', (lang, entries) => {
     const asked = [
       ...front[lang].questions,
-      // The page for organisations is left out: it speaks to an organisation, and /faq answers
-      // one person.
-      ...Object.entries(landings.pages)
-        .filter(([id]) => id !== 'orgs')
-        .flatMap(([, page]) => page[lang].questions),
+      // A page whose questions are not all there says so under them, in a `more` line of its own.
+      ...Object.values(landings.pages)
+        .filter((page) => !page[lang].more)
+        .flatMap((page) => page[lang].questions),
     ].filter((question) => !question.front);
 
     expect(asked).toHaveLength(13);
