@@ -79,7 +79,7 @@
       },
       {
         "id": "orgs",
-        "text": "Are you a co-op, an association or a parents' association? Set it up for your people.",
+        "text": "Are you a co-op, an association or a parents' association?",
         "button": "For organisations"
       }
     ],
@@ -204,7 +204,7 @@
       },
       {
         "id": "orgs",
-        "text": "¿Sois una cooperativa, una asociación o una AFA? Montadlo para vuestra gente.",
+        "text": "¿Sois una cooperativa, una asociación o una AFA?",
         "button": "Para entidades"
       }
     ],
@@ -329,7 +329,7 @@
       },
       {
         "id": "orgs",
-        "text": "Sou una cooperativa, una associació o una AFA? Munteu-ho per a la vostra gent.",
+        "text": "Sou una cooperativa, una associació o una AFA?",
         "button": "Per a entitats"
       }
     ],
