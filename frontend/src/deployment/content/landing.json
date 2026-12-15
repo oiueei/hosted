@@ -48,7 +48,7 @@
       {
         "kind": "POOL",
         "title": "Share in your group",
-        "text": "Things like a car or a drone are booked, and if two bookings overlap, one person can ask the other to give theirs up."
+        "text": "Things like a car or a drone are shared, and their bookings are managed with a calendar."
       },
       {
         "kind": "SWAP",
@@ -173,7 +173,7 @@
       {
         "kind": "POOL",
         "title": "Compartir en el grupo",
-        "text": "Cosas como un coche o un dron se reservan y, si dos reservas coinciden, una persona puede pedir a la otra que se la ceda."
+        "text": "Cosas como un coche o un dron se comparten y sus reservas se gestionan con un calendario."
       },
       {
         "kind": "SWAP",
@@ -298,7 +298,7 @@
       {
         "kind": "POOL",
         "title": "Compartir en el grup",
-        "text": "Coses com un cotxe o un dron es reserven i, si dues reserves coincideixen, una persona pot demanar a l'altra que li la cedeixi."
+        "text": "Coses com un cotxe o un dron es comparteixen i les seves reserves es gestionen amb un calendari."
       },
       {
         "kind": "SWAP",
