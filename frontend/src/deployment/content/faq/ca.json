@@ -119,7 +119,16 @@
   {
     "id": "probar",
     "q": "M'he de registrar per provar-ho?",
-    "a": "No hi ha formulari de registre: escrius el teu correu a la porta d'entrada i t'arriba un enllaç per entrar. El compte que es crea és **real i permanent** —el que facis a dins és teu i no ho toca ningú—, mentre que les col·leccions d'exemple on aterres són un aparador compartit que es reinicia cada cert temps. En elles coincideixes amb totes les persones que han entrat a mirar, així que veuen el teu nom públic i el teu perfil: si no vols, deixa aquests camps buits fins que tinguis el teu propi grup. Des del primer minut pots crear qualsevol col·lecció: per regalar, vendre, deixar, llogar o gestionar un espai que es reserva, pel teu compte o amb el teu grup.",
+    "a": "No hi ha formulari de registre: escrius el teu correu a la porta d'entrada i t'arriba un enllaç per entrar. El compte que es crea és real i permanent. Des del primer minut pots crear qualsevol col·lecció: per regalar, vendre, deixar, llogar o gestionar un espai que es reserva, pel teu compte o amb el teu grup.",
+    "link": {
+      "to": "/popin",
+      "label": "Entrar i mirar"
+    }
+  },
+  {
+    "id": "colecciones-demo",
+    "q": "Què són les col·leccions d'exemple?",
+    "a": "Són grups de mostra on aterres en entrar: un aparador compartit que es reinicia cada cert temps, amb coses i persones inventades. Hi coincideixes amb totes les persones que han entrat a mirar, així que veuen el teu nom públic i el teu perfil: si no vols, deixa aquests camps buits fins que tinguis el teu propi grup. El que facis al teu compte i als teus propis grups és teu i no ho toca ningú.",
     "link": {
       "to": "/popin",
       "label": "Entrar i mirar"

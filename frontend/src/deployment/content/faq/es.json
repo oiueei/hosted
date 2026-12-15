@@ -119,7 +119,16 @@
   {
     "id": "probar",
     "q": "¿Tengo que registrarme para probarlo?",
-    "a": "No hay formulario de registro: escribes tu correo en la puerta de entrada y te llega un enlace para entrar. La cuenta que se crea es **real y permanente** —lo que hagas dentro es tuyo y no lo toca nadie—, mientras que las colecciones de ejemplo en las que aterrizas son un escaparate compartido que se reinicia cada cierto tiempo. En ellas coincides con todas las personas que han entrado a mirar, así que ven tu nombre público y tu perfil: si no quieres, deja esos campos vacíos hasta tener tu propio grupo. Desde el primer minuto puedes crear cualquier colección: para regalar, vender, prestar, alquilar o gestionar un espacio que se reserva, por tu cuenta o con tu grupo.",
+    "a": "No hay formulario de registro: escribes tu correo en la puerta de entrada y te llega un enlace para entrar. La cuenta que se crea es real y permanente. Desde el primer minuto puedes crear cualquier colección: para regalar, vender, prestar, alquilar o gestionar un espacio que se reserva, por tu cuenta o con tu grupo.",
+    "link": {
+      "to": "/popin",
+      "label": "Entrar y mirar"
+    }
+  },
+  {
+    "id": "colecciones-demo",
+    "q": "¿Qué son las colecciones de ejemplo?",
+    "a": "Son grupos de muestra en los que aterrizas al entrar: un escaparate compartido que se reinicia cada cierto tiempo, con cosas y personas inventadas. Coincides en ellos con todas las personas que han entrado a mirar, así que ven tu nombre público y tu perfil: si no quieres, deja esos campos vacíos hasta tener tu propio grupo. Lo que hagas en tu cuenta y en tus propios grupos es tuyo y no lo toca nadie.",
     "link": {
       "to": "/popin",
       "label": "Entrar y mirar"
