@@ -152,7 +152,7 @@
   {
     "id": "invitar",
     "q": "Com convido el meu grup?",
-    "a": "Des de la col·lecció, de tres maneres que pots barrejar:\n\n- Per **correu**, una persona cada vegada.\n- Amb un **enllaç per compartir**, que enganxes on ja parleu i pots revocar quan vulguis.\n- Amb un **codi QR** d'aquest mateix enllaç, per quan sou a la mateixa sala.\n\nI si et va bé, els membres et poden proposar a qui convidar: la decisió continua sent teva, una per una."
+    "a": "Des de la col·lecció, de tres maneres que pots barrejar:\n- Per **correu**, una persona cada vegada.\n- Amb un **enllaç per compartir**, que enganxes on ja parleu i pots revocar quan vulguis.\n- Amb un **codi QR** d'aquest mateix enllaç, per quan sou a la mateixa sala.\nI si et va bé, els membres et poden proposar a qui convidar: la decisió continua sent teva, una per una."
   },
   {
     "id": "reservas",

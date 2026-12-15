@@ -191,14 +191,31 @@ def _bold(text):
 
 def _answer(markdown):
     """The Markdown an answer of ``/faq`` is written in, which is this little: paragraphs, ``-``
-    lists and ``**bold**``."""
+    lists and ``**bold**``. As in the app, a line that starts with ``- `` is an item wherever it
+    stands in a block, so a list may follow its introduction with no blank line between."""
     blocks = []
     for block in markdown.split("\n\n"):
-        lines = block.split("\n")
-        if all(line.startswith("- ") for line in lines):
-            blocks.append(f"<ul>{''.join(f'<li>{_bold(line[2:])}</li>' for line in lines)}</ul>")
-        else:
-            blocks.append(f"<p>{_bold(block)}</p>")
+        text, items = [], []
+
+        def close_text():
+            if text:
+                blocks.append(f"<p>{_bold(chr(10).join(text))}</p>")
+                text.clear()
+
+        def close_items():
+            if items:
+                blocks.append(f"<ul>{''.join(f'<li>{_bold(item)}</li>' for item in items)}</ul>")
+                items.clear()
+
+        for line in block.split("\n"):
+            if line.startswith("- "):
+                close_text()
+                items.append(line[2:])
+            else:
+                close_items()
+                text.append(line)
+        close_text()
+        close_items()
     return "".join(blocks)
 
 

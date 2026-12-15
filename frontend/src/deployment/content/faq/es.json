@@ -152,7 +152,7 @@
   {
     "id": "invitar",
     "q": "¿Cómo invito a mi grupo?",
-    "a": "Desde la colección, de tres maneras que puedes mezclar:\n\n- Por **correo**, una persona cada vez.\n- Con un **enlace para compartir**, que pegas donde ya habléis y puedes revocar cuando quieras.\n- Con un **código QR** de ese mismo enlace, para cuando estáis en la misma sala.\n\nY si te viene bien, los miembros pueden proponerte a quién invitar: la decisión sigue siendo tuya, una por una."
+    "a": "Desde la colección, de tres maneras que puedes mezclar:\n- Por **correo**, una persona cada vez.\n- Con un **enlace para compartir**, que pegas donde ya habléis y puedes revocar cuando quieras.\n- Con un **código QR** de ese mismo enlace, para cuando estáis en la misma sala.\nY si te viene bien, los miembros pueden proponerte a quién invitar: la decisión sigue siendo tuya, una por una."
   },
   {
     "id": "reservas",

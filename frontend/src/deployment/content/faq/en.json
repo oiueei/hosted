@@ -152,7 +152,7 @@
   {
     "id": "invitar",
     "q": "How do I invite my group?",
-    "a": "From the collection, in three ways you can mix:\n\n- By **email**, one person at a time.\n- With a **shareable link** you paste wherever you already talk, and can revoke whenever you like.\n- With a **QR code** of that same link, for when you are all in the same room.\n\nAnd if it suits you, members can suggest who to invite: the decision stays yours, one by one."
+    "a": "From the collection, in three ways you can mix:\n- By **email**, one person at a time.\n- With a **shareable link** you paste wherever you already talk, and can revoke whenever you like.\n- With a **QR code** of that same link, for when you are all in the same room.\nAnd if it suits you, members can suggest who to invite: the decision stays yours, one by one."
   },
   {
     "id": "reservas",
