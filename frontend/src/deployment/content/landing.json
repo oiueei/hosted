@@ -75,7 +75,7 @@
       {
         "id": "other",
         "text": "Book machines, take orders, share or swap things.",
-        "button": "Book and share"
+        "button": "Share"
       },
       {
         "id": "orgs",
@@ -200,7 +200,7 @@
       {
         "id": "other",
         "text": "Reserva máquinas, acepta encargos, comparte o intercambia cosas.",
-        "button": "Reservar y compartir"
+        "button": "Compartir"
       },
       {
         "id": "orgs",
@@ -325,7 +325,7 @@
       {
         "id": "other",
         "text": "Reserva màquines, accepta encàrrecs, comparteix o bescanvia coses.",
-        "button": "Reservar i compartir"
+        "button": "Compartir"
       },
       {
         "id": "orgs",
