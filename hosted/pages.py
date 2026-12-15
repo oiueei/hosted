@@ -147,6 +147,9 @@ def _body(copy, demos_path, details, lang):
             *(_paragraph(text) for text in founder["paragraphs"]),
             _paragraph(founder["closing"]),
             _paragraph(founder["signature"]),
+            f"<h2>{escape(copy['news']['heading'])}</h2>",
+            _paragraph(copy["news"]["text"]),
+            f"<p>{_link(copy['news']['form'], copy['news']['button'])}</p>",
             "</main>",
         ]
     )

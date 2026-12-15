@@ -416,3 +416,33 @@
     margin: 0;
   }
 }
+
+/* ── The news list ────────────────────────────────────────────────────────── */
+.landing .landing-news {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--landing-card);
+}
+
+@media (min-width: 768px) {
+  .landing .landing-news {
+    padding: 48px;
+  }
+}
+
+.landing .landing-news h2,
+.landing .landing-news p {
+  margin: 0;
+  text-align: left;
+}
+
+/* The button is as wide as its box up to the desktop breakpoint (xs and m), not only on a phone. */
+@media (max-width: 991px) {
+  .landing .landing-news .landing-news-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

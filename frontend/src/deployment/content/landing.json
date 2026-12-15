@@ -122,6 +122,12 @@
       "closing": "You don't need to own a drill. You need to know who has one.",
       "signature": "— Carlos Alberto, designer and maintainer of OIUEEI",
       "photoAlt": "Carlos Alberto, in a woolly hat and sunglasses, in a snowy forest"
+    },
+    "news": {
+      "heading": "Want to hear what's new?",
+      "text": "Only news about OIUEEI, a few times a year. One click to leave.",
+      "button": "Sign me up →",
+      "form": "https://tally.so/r/WJAx2L"
     }
   },
   "es": {
@@ -247,6 +253,12 @@
       "closing": "No necesitas tener un taladro. Necesitas saber quién tiene uno.",
       "signature": "— Carlos Alberto, diseñador y mantenedor de OIUEEI",
       "photoAlt": "Carlos Alberto, con gorro y gafas de sol, en un bosque nevado"
+    },
+    "news": {
+      "heading": "¿Quieres enterarte de las novedades?",
+      "text": "Solo novedades de OIUEEI, unas pocas veces al año. Te das de baja con un clic.",
+      "button": "Apúntame →",
+      "form": "https://tally.so/r/gb52KN"
     }
   },
   "ca": {
@@ -372,6 +384,12 @@
       "closing": "No et cal tenir un trepant. Et cal saber qui en té un.",
       "signature": "— Carlos Alberto, dissenyador i mantenidor d'OIUEEI",
       "photoAlt": "Carlos Alberto, amb gorra de llana i ulleres de sol, en un bosc nevat"
+    },
+    "news": {
+      "heading": "Vols assabentar-te de les novetats?",
+      "text": "Només novetats d'OIUEEI, unes poques vegades l'any. Et dones de baixa amb un clic.",
+      "button": "Apunta'm →",
+      "form": "https://tally.so/r/RWzEWv"
     }
   }
 }

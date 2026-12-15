@@ -7,6 +7,7 @@ page from; ``core.services.link_preview`` serves them.
 import json
 import re
 from html import escape
+from pathlib import Path
 from xml.etree import ElementTree
 
 import pytest
@@ -694,6 +695,34 @@ def test_the_front_page_links_to_contributing_at_the_end_of_its_commitment(built
         f'{escape(COPY[lang]["commitment"])} <a href="{target}">{escape(label)}</a></p>'
         in _root(_get(path))
     )
+
+
+NEWS_FORMS = {
+    "en": "https://tally.so/r/WJAx2L",
+    "es": "https://tally.so/r/gb52KN",
+    "ca": "https://tally.so/r/RWzEWv",
+}
+
+
+@pytest.mark.parametrize(("path", "lang"), ADDRESSES)
+def test_the_front_page_ends_with_the_news_form_on_tally(built, path, lang):
+    news = COPY[lang]["news"]
+    text = _root(_get(path))
+
+    assert news["form"] == NEWS_FORMS[lang]
+    assert (
+        f"<h2>{escape(news['heading'])}</h2><p>{escape(news['text'])}</p>"
+        f'<p><a href="{news["form"]}">{escape(news["button"])}</a></p></main>'
+    ) in text
+    # After the founder's note.
+    assert text.index(escape(COPY[lang]["founder"]["signature"])) < text.index(news["form"])
+
+
+def test_the_news_list_lives_on_tally_not_in_this_deployment():
+    import hosted.models
+
+    assert not hasattr(hosted.models, "NewsSubscriber")
+    assert not list((Path(hosted_pages.__file__).parent / "migrations").glob("*news*"))
 
 
 def test_contributing_is_in_the_sitemap_but_not_promoted(built):

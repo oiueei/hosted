@@ -18,17 +18,17 @@ import { externalForms } from './index';
 const APPROVED = {
   es: [
     es,
-    'Tally (los formularios de contacto, de sugerencias y de solicitud de acceso, Bélgica — solo recibe lo que escribes en ellos, y los envíos se borran a los 12 meses; si pides acceso, tus respuestas y la decisión se guardan también con tu cuenta)',
+    'Tally (los formularios de contacto, de sugerencias, de solicitud de acceso y de novedades, Bélgica — solo recibe lo que escribes en ellos, y los envíos se borran a los 12 meses, salvo el correo de la lista de novedades, que se guarda hasta que te das de baja; si pides acceso, tus respuestas y la decisión se guardan también con tu cuenta)',
     'Tally (el formulario de sugerencias, Bélgica — solo recibe algo si escribes en él)',
   ],
   ca: [
     ca,
-    "Tally (els formularis de contacte, de suggeriments i de sol·licitud d'accés, Bèlgica — només rep el que hi escrius, i els enviaments s'esborren als 12 mesos; si demanes accés, les teves respostes i la decisió es guarden també amb el teu compte)",
+    "Tally (els formularis de contacte, de suggeriments, de sol·licitud d'accés i de novetats, Bèlgica — només rep el que hi escrius, i els enviaments s'esborren als 12 mesos, tret del correu de la llista de novetats, que es guarda fins que et dones de baixa; si demanes accés, les teves respostes i la decisió es guarden també amb el teu compte)",
     'Tally (el formulari de suggeriments, Bèlgica — només rep res si hi escrius)',
   ],
   en: [
     en,
-    'Tally (the contact, feedback and access-request forms, Belgium — it only receives what you write in them, and submissions are deleted after 12 months; if you ask for access, your answers and the decision are also kept with your account)',
+    'Tally (the contact, feedback, access-request and news forms, Belgium — it only receives what you write in them, and submissions are deleted after 12 months, except the address on the news list, which is kept until you unsubscribe; if you ask for access, your answers and the decision are also kept with your account)',
     'Tally (the feedback form, Belgium — it receives nothing unless you write in it)',
   ],
 };
