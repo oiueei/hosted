@@ -203,9 +203,7 @@ describe('the landing of each kind of group', () => {
     const page = await visit('/es/biblioteca-de-cosas');
     const answers = page.querySelector('.landing-faq').textContent;
 
-    expect(answers).toContain(
-      'Es como una biblioteca de libros pero en vez de libros se prestan cosas:'
-    );
+    expect(answers).toContain('Es como una biblioteca, pero en vez de libros se prestan cosas:');
     expect(answers).not.toContain('**');
   });
 
