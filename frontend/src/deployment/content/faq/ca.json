@@ -2,7 +2,7 @@
   {
     "id": "que-es",
     "q": "Què és OIUEEI?",
-    "a": "Una aplicació per compartir coses entre persones que es coneixen: una família, una cooperativa, una escola, un ateneu, un grup de veïnes. Qui gestiona el grup crea una col·lecció, hi apunta el que hi ha i decideix a qui convida; la resta mira, demana i reserva. També es pot configurar perquè tothom pugi coses, o perquè el grup sigui obert o tancat. Qui l'organitza decideix l'abast i l'obertura del grup."
+    "a": "**Una aplicació per compartir coses entre persones que es coneixen: una família, una cooperativa, una escola, un ateneu, un grup de veïnes.** Qui gestiona el grup crea una col·lecció, hi apunta el que hi ha i decideix a qui convida; la resta mira, demana i reserva. També es pot configurar perquè tothom pugi coses, o perquè el grup sigui obert o tancat. Qui l'organitza decideix l'abast i l'obertura del grup."
   },
   {
     "id": "biblioteca-de-cosas",
@@ -27,7 +27,7 @@
   {
     "id": "amigos-primero",
     "q": "Per què compartir amb la meva gent abans que comprar?",
-    "a": "Perquè gairebé sempre algú proper té el que necessites i no ho està fent servir: un trepant, una tenda de campanya, una cadireta de cotxe. Demanar-li-ho és més ràpid, més barat i allarga la vida de les coses."
+    "a": "Perquè gairebé sempre algú proper té el que necessites i no ho està fent servir: un trepant, una tenda de campanya, una cadireta de cotxe. **Demanar-li-ho és més ràpid, més barat i allarga la vida de les coses.**"
   },
   {
     "id": "cooperativas",
@@ -41,7 +41,7 @@
   {
     "id": "afa",
     "q": "Serveix per a una AFA, un ateneu o un casal?",
-    "a": "Sí. Una AFA pot muntar una biblioteca de material i disfresses o una paradeta entre famílies; un ateneu o un casal, prestar equips, reservar sales o compartir el que té. Cada grup decideix qui hi entra."
+    "a": "Sí. Una AFA pot muntar una biblioteca de material i disfresses o una paradeta entre famílies; un ateneu o un casal, prestar equips, reservar sales o compartir el que té. **Cada grup decideix qui hi entra.**"
   },
   {
     "id": "entidad-datos",
@@ -75,7 +75,7 @@
   {
     "id": "distinto",
     "q": "Què fa diferent OIUEEI?",
-    "a": "Sis maneres de compartir en un sol lloc: regalar o vendre, prestar o llogar, reservar sales i màquines, acceptar encàrrecs, compartir coses en grup i bescanviar. Està pensat per a grups que es coneixen, no per a un mercat obert. Les reserves es poden cedir entre persones, els bescanvis van per torns i diverses entitats poden prestar des d'un mateix prestatge. Cada cosa es pot escriure en tres idiomes alhora. I no hi ha contrasenyes, ni anuncis, ni rastreig."
+    "a": "Sis maneres de compartir en un sol lloc: regalar o vendre, prestar o llogar, reservar sales i màquines, acceptar encàrrecs, compartir coses en grup i bescanviar. **Està pensat per a grups que es coneixen, no per a un mercat obert.** Les reserves es poden cedir entre persones, els bescanvis van per torns i diverses entitats poden prestar des d'un mateix prestatge. Cada cosa es pot escriure en tres idiomes alhora. I no hi ha contrasenyes, ni anuncis, ni rastreig."
   },
   {
     "id": "vender-o-regalar",
@@ -110,7 +110,7 @@
   {
     "id": "precio",
     "q": "Quant costa?",
-    "a": "Res mentre OIUEEI és en beta. Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.",
+    "a": "**Res mentre OIUEEI és en beta.** Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.",
     "link": {
       "to": "/legal",
       "label": "Llegir les condicions"
@@ -191,7 +191,7 @@
   {
     "id": "privacidad",
     "q": "Què feu amb les meves dades?",
-    "a": "El just perquè l'aplicació funcioni, i és explicat sencer a l'avís de privacitat: què es guarda, quant de temps, qui més ho tracta i com s'esborra. No hi ha publicitat, ni galetes de tercers, ni perfils per vendre a ningú. Si en llegir-ho hi ha res que no s'entén, digues-ho: s'arregla l'avís, no la resposta.",
+    "a": "El just perquè l'aplicació funcioni, i és explicat sencer a l'avís de privacitat: què es guarda, quant de temps, qui més ho tracta i com s'esborra. **No hi ha publicitat, ni galetes de tercers, ni perfils per vendre a ningú.** Si en llegir-ho hi ha res que no s'entén, digues-ho: s'arregla l'avís, no la resposta.",
     "link": {
       "to": "/legal",
       "label": "Llegir l'avís de privacitat"

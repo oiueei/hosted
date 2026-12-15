@@ -23,9 +23,9 @@ const TERM_3 = {
   en: '3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on. Accounts with the "Early adopter" mark will not pay for as long as oiueei.com exists.',
 };
 const PRICE = {
-  es: 'Nada mientras OIUEEI está en beta. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.',
-  ca: "Res mentre OIUEEI és en beta. Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.",
-  en: 'Nothing while OIUEEI is in beta. Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.',
+  es: '**Nada mientras OIUEEI está en beta.** Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.',
+  ca: "**Res mentre OIUEEI és en beta.** Més endavant passarà a ser de pagament: ho anunciarem aquí i a les condicions amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.",
+  en: '**Nothing while OIUEEI is in beta.** Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.',
 };
 const UPDATED = {
   es: '*Última actualización: 15 de diciembre de 2026.*',

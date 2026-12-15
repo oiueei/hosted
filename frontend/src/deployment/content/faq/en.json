@@ -2,7 +2,7 @@
   {
     "id": "que-es",
     "q": "What is OIUEEI?",
-    "a": "An app for sharing things among people who know each other: a family, a co-op, a school, a community centre, a group of neighbours. Whoever runs the group creates a collection, lists what there is and decides who gets invited; everyone else browses, asks and books. It can also be set up so that everyone adds things, or so that the group is open or closed. Whoever organises it decides how far the group reaches and how open it is."
+    "a": "**An app for sharing things among people who know each other: a family, a co-op, a school, a community centre, a group of neighbours.** Whoever runs the group creates a collection, lists what there is and decides who gets invited; everyone else browses, asks and books. It can also be set up so that everyone adds things, or so that the group is open or closed. Whoever organises it decides how far the group reaches and how open it is."
   },
   {
     "id": "biblioteca-de-cosas",
@@ -27,7 +27,7 @@
   {
     "id": "amigos-primero",
     "q": "Why share with my own people before buying?",
-    "a": "Because someone close to you very often has what you need and isn't using it: a drill, a tent, a car seat. Asking them is quicker, cheaper and makes things last longer."
+    "a": "Because someone close to you very often has what you need and isn't using it: a drill, a tent, a car seat. **Asking them is quicker, cheaper and makes things last longer.**"
   },
   {
     "id": "cooperativas",
@@ -41,7 +41,7 @@
   {
     "id": "afa",
     "q": "Does it work for a parents' association, a community centre or a social club?",
-    "a": "Yes. A parents' association can set up a library of materials and costumes or a stall between families; a community centre or a social club can lend equipment, book rooms or share what it has. Each group decides who gets in."
+    "a": "Yes. A parents' association can set up a library of materials and costumes or a stall between families; a community centre or a social club can lend equipment, book rooms or share what it has. **Each group decides who gets in.**"
   },
   {
     "id": "entidad-datos",
@@ -75,7 +75,7 @@
   {
     "id": "distinto",
     "q": "What makes OIUEEI different?",
-    "a": "Six ways to share in one place: give away or sell, lend or rent out, book rooms and machines, take orders, share things as a group and swap. It's built for groups that know each other, not for an open market. Bookings can be handed over between people, swaps go back and forth in turns, and several organisations can lend from one shelf. Every item can be written in three languages at once. And there are no passwords, no ads and no tracking."
+    "a": "Six ways to share in one place: give away or sell, lend or rent out, book rooms and machines, take orders, share things as a group and swap. **It's built for groups that know each other, not for an open market.** Bookings can be handed over between people, swaps go back and forth in turns, and several organisations can lend from one shelf. Every item can be written in three languages at once. And there are no passwords, no ads and no tracking."
   },
   {
     "id": "vender-o-regalar",
@@ -110,7 +110,7 @@
   {
     "id": "precio",
     "q": "What does it cost?",
-    "a": "Nothing while OIUEEI is in beta. Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.",
+    "a": "**Nothing while OIUEEI is in beta.** Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.",
     "link": {
       "to": "/legal",
       "label": "Read the conditions"
@@ -191,7 +191,7 @@
   {
     "id": "privacidad",
     "q": "What do you do with my data?",
-    "a": "Only what the app needs in order to work, and it is set out in full in the privacy notice: what is kept, for how long, who else processes it and how it is deleted. There are no ads, no third-party cookies and no profiles to sell to anybody. If something in there does not make sense when you read it, say so: the notice gets fixed, not the answer.",
+    "a": "Only what the app needs in order to work, and it is set out in full in the privacy notice: what is kept, for how long, who else processes it and how it is deleted. **There are no ads, no third-party cookies and no profiles to sell to anybody.** If something in there does not make sense when you read it, say so: the notice gets fixed, not the answer.",
     "link": {
       "to": "/legal",
       "label": "Read the privacy notice"

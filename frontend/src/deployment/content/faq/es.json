@@ -2,7 +2,7 @@
   {
     "id": "que-es",
     "q": "¿Qué es OIUEEI?",
-    "a": "Una aplicación para compartir cosas entre personas que se conocen: una familia, una cooperativa, una escuela, un ateneo, un grupo de vecinas. Quien gestiona el grupo crea una colección, apunta lo que hay y decide a quién invita; el resto mira, pide y reserva. También se puede configurar para que todos suban cosas, o para que el grupo sea abierto o cerrado. Quien lo organiza decide el alcance y la apertura del grupo."
+    "a": "**Una aplicación para compartir cosas entre personas que se conocen: una familia, una cooperativa, una escuela, un ateneo, un grupo de vecinas.** Quien gestiona el grupo crea una colección, apunta lo que hay y decide a quién invita; el resto mira, pide y reserva. También se puede configurar para que todos suban cosas, o para que el grupo sea abierto o cerrado. Quien lo organiza decide el alcance y la apertura del grupo."
   },
   {
     "id": "biblioteca-de-cosas",
@@ -27,7 +27,7 @@
   {
     "id": "amigos-primero",
     "q": "¿Por qué compartir con mi gente antes que comprar?",
-    "a": "Porque casi siempre alguien cercano tiene lo que necesitas y no lo está usando: un taladro, una tienda de campaña, una sillita de coche. Pedírselo es más rápido, más barato y alarga la vida de las cosas."
+    "a": "Porque casi siempre alguien cercano tiene lo que necesitas y no lo está usando: un taladro, una tienda de campaña, una sillita de coche. **Pedírselo es más rápido, más barato y alarga la vida de las cosas.**"
   },
   {
     "id": "cooperativas",
@@ -41,7 +41,7 @@
   {
     "id": "afa",
     "q": "¿Sirve para una AFA, un ateneo o un casal?",
-    "a": "Sí. Una AFA puede montar una biblioteca de material y disfraces o un mercadillo entre familias; un ateneo o un casal, prestar equipos, reservar salas o compartir lo que tiene. Cada grupo decide quién entra."
+    "a": "Sí. Una AFA puede montar una biblioteca de material y disfraces o un mercadillo entre familias; un ateneo o un casal, prestar equipos, reservar salas o compartir lo que tiene. **Cada grupo decide quién entra.**"
   },
   {
     "id": "entidad-datos",
@@ -75,7 +75,7 @@
   {
     "id": "distinto",
     "q": "¿Qué hace distinto a OIUEEI?",
-    "a": "Seis maneras de compartir en un solo sitio: regalar o vender, prestar o alquilar, reservar salas y máquinas, aceptar encargos, compartir cosas en grupo e intercambiar. Está pensado para grupos que se conocen, no para un mercado abierto. Las reservas se pueden ceder entre personas, los trueques van por turnos y varias entidades pueden prestar desde una misma estantería. Cada cosa se puede escribir en tres idiomas a la vez. Y no hay contraseñas, ni anuncios, ni rastreo."
+    "a": "Seis maneras de compartir en un solo sitio: regalar o vender, prestar o alquilar, reservar salas y máquinas, aceptar encargos, compartir cosas en grupo e intercambiar. **Está pensado para grupos que se conocen, no para un mercado abierto.** Las reservas se pueden ceder entre personas, los trueques van por turnos y varias entidades pueden prestar desde una misma estantería. Cada cosa se puede escribir en tres idiomas a la vez. Y no hay contraseñas, ni anuncios, ni rastreo."
   },
   {
     "id": "vender-o-regalar",
@@ -110,7 +110,7 @@
   {
     "id": "precio",
     "q": "¿Cuánto cuesta?",
-    "a": "Nada mientras OIUEEI está en beta. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.",
+    "a": "**Nada mientras OIUEEI está en beta.** Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.",
     "link": {
       "to": "/legal",
       "label": "Leer las condiciones"
@@ -191,7 +191,7 @@
   {
     "id": "privacidad",
     "q": "¿Qué hacéis con mis datos?",
-    "a": "Lo justo para que la aplicación funcione, y está contado entero en el aviso de privacidad: qué se guarda, cuánto tiempo, quién más lo trata y cómo se borra. No hay publicidad, ni cookies de terceros, ni perfiles para vender a nadie. Si al leerlo hay algo que no se entiende, dilo: se arregla el aviso, no la respuesta.",
+    "a": "Lo justo para que la aplicación funcione, y está contado entero en el aviso de privacidad: qué se guarda, cuánto tiempo, quién más lo trata y cómo se borra. **No hay publicidad, ni cookies de terceros, ni perfiles para vender a nadie.** Si al leerlo hay algo que no se entiende, dilo: se arregla el aviso, no la respuesta.",
     "link": {
       "to": "/legal",
       "label": "Leer el aviso de privacidad"
