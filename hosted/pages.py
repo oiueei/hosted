@@ -27,6 +27,31 @@ FAQ_DIR = CONTENT / "faq"
 
 # The address of each language; the English one is also what a reader of any other is given.
 PATHS = {"en": "/", "es": "/es", "ca": "/ca"}
+
+# The picture a chat app or a search result shows for any of these pages, one per language
+# (``frontend/public/share-images``, served under ``/static/``), with what it shows for whoever
+# cannot see it.
+SHARE_IMAGE_SIZE = (1200, 630)
+SHARE_ALT = {
+    "en": "OIUEEI: the headline and screens of a library of things, a bakery's orders, a booking "
+    "page and a group's appearance settings.",
+    "es": "OIUEEI: el titular y pantallas de una biblioteca de cosas, los encargos de un obrador, "
+    "una página de reservas y los ajustes de apariencia de un grupo.",
+    "ca": "OIUEEI: el titular i pantalles d'una biblioteca de coses, els encàrrecs d'un obrador, "
+    "una pàgina de reserves i els ajustos d'aparença d'un grup.",
+}
+
+
+def _share_image(lang):
+    width, height = SHARE_IMAGE_SIZE
+    return {
+        "url": f"/static/share-images/oiueei-share-{lang}.png",
+        "width": width,
+        "height": height,
+        "alt": SHARE_ALT[lang],
+    }
+
+
 DEMOS_PATHS = {"en": "/demos", "es": "/es/demos", "ca": "/ca/demos"}
 
 
@@ -298,6 +323,7 @@ def _page(copy, lang, paths, body_html, json_ld):
         "description": copy["description"],
         "lang": lang,
         "alternates": {**paths, "x-default": paths["en"]},
+        "image": _share_image(lang),
         "body_html": body_html,
         "json_ld": json_ld,
     }

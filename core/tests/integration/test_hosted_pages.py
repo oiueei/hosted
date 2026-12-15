@@ -580,6 +580,39 @@ def test_no_page_in_spanish_or_catalan_links_to_the_plain_help_page_or_door(buil
         assert 'href="/popin"' not in text
 
 
+ALL_PAGES = [
+    *ADDRESSES,
+    *DEMOS_ADDRESSES,
+    *[(path, lang) for path, lang, _kind in KIND_ADDRESSES],
+    *FAQ_ADDRESSES,
+    *POPIN_ADDRESSES,
+]
+
+
+@pytest.mark.parametrize(("path", "lang"), ALL_PAGES)
+def test_every_page_shows_the_share_image_of_its_language(built, path, lang):
+    body = _get(path)
+    image = f"http://testserver/static/share-images/oiueei-share-{lang}.png"
+
+    assert f'<meta property="og:image" content="{image}">' in body
+    assert '<meta property="og:image:width" content="1200">' in body
+    assert '<meta property="og:image:height" content="630">' in body
+    assert (
+        f'<meta property="og:image:alt" content="{escape(hosted_pages.SHARE_ALT[lang])}">' in body
+    )
+    assert '<meta name="twitter:card" content="summary_large_image">' in body
+
+
+@pytest.mark.parametrize("lang", ["en", "es", "ca"])
+def test_the_share_image_exists_and_is_a_1200_by_630_png(lang):
+    file = hosted_pages.CONTENT.parents[2] / "public" / "share-images" / f"oiueei-share-{lang}.png"
+    header = file.read_bytes()[:24]
+
+    assert header[:8] == b"\x89PNG\r\n\x1a\n"
+    assert int.from_bytes(header[16:20], "big") == 1200
+    assert int.from_bytes(header[20:24], "big") == 630
+
+
 def test_the_sitemap_lists_each_with_its_versions(built):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
