@@ -137,7 +137,7 @@
   {
     "id": "sin-contrasena",
     "q": "Per què no hi ha contrasenya?",
-    "a": "Perquè una contrasenya més és una contrasenya més per perdre, repetir o que et filtrin. Cada vegada que entres demanes un enllaç al teu correu, i aquest enllaç caduca al cap de **24 hores**. Fes servir una adreça que puguis llegir de debò: és l'única clau del compte."
+    "a": "Perquè una contrasenya més és una contrasenya més per perdre, repetir o que et filtrin. Cada vegada que entres demanes un enllaç al teu correu, i aquest enllaç caduca al cap de 24 hores. Fes servir una adreça que puguis llegir de debò: és l'única clau del compte."
   },
   {
     "id": "terminado",

@@ -137,7 +137,7 @@
   {
     "id": "sin-contrasena",
     "q": "Why is there no password?",
-    "a": "Because one more password is one more password to lose, to reuse, or to have leaked. Every time you sign in you ask for a link by email, and that link expires after **24 hours**. Use an address you can genuinely read: it is the only key to the account."
+    "a": "Because one more password is one more password to lose, to reuse, or to have leaked. Every time you sign in you ask for a link by email, and that link expires after 24 hours. Use an address you can genuinely read: it is the only key to the account."
   },
   {
     "id": "terminado",
