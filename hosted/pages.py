@@ -23,6 +23,7 @@ COPY_FILE = CONTENT / "landing.json"
 DEMOS_FILE = CONTENT / "demos.json"
 LANDINGS_FILE = CONTENT / "landings.json"
 DOORS_FILE = CONTENT / "doors.json"
+CONTRIBUTING_FILE = CONTENT / "contributing.json"
 FAQ_DIR = CONTENT / "faq"
 
 # The address of each language; the English one is also what a reader of any other is given.
@@ -137,7 +138,7 @@ def _body(copy, demos_path, details, lang):
             f"<h2>{escape(copy['waysHeading'])}</h2>",
             ways,
             f"<h2>{escape(copy['commitmentHeading'])}</h2>",
-            _paragraph(copy["commitment"]),
+            f"<p>{escape(copy['commitment'])} {_contributing_link(lang)}</p>",
             f"<h2>{escape(copy['howHeading'])}</h2>",
             _paragraph(copy["how"]),
             details,
@@ -146,6 +147,31 @@ def _body(copy, demos_path, details, lang):
             *(_paragraph(text) for text in founder["paragraphs"]),
             _paragraph(founder["closing"]),
             _paragraph(founder["signature"]),
+            "</main>",
+        ]
+    )
+
+
+def _contributing_link(lang):
+    """The link at the end of the front page's commitment, to the page for contributing."""
+    contributing = read_content(CONTRIBUTING_FILE)
+    return _link(contributing["paths"][lang], f"{contributing[lang]['link']} →")
+
+
+def _contributing_body(copy):
+    """The text of "Contribute to OIUEEI", in the order the SPA paints it (the form is the
+    SPA's alone)."""
+    return "".join(
+        [
+            "<main>",
+            f"<h1>{escape(copy['heading'])}</h1>",
+            _paragraph(copy["intro"]),
+            f"<h2>{escape(copy['helpHeading'])}</h2>",
+            f"<ul>{''.join(f'<li>{_bold(item)}</li>' for item in copy['help'])}</ul>",
+            f"<h2>{escape(copy['codeHeading'])}</h2>",
+            _paragraph(copy["code"]),
+            f"<h2>{escape(copy['writeHeading'])}</h2>",
+            _paragraph(copy["writeIntro"]),
             "</main>",
         ]
     )
@@ -407,4 +433,11 @@ def pages(_instance_lang):
         data = _web_page(f"{root}{path}", copy, lang)
         body = _with_home(_popin_body(copy["form"], lang), lang)
         result[path] = _page(copy, lang, doors["popin"]["paths"], body, data)
+
+    contributing = read_content(CONTRIBUTING_FILE)
+    for lang, path in contributing["paths"].items():
+        copy = contributing[lang]
+        body = _with_home(_contributing_body(copy), lang)
+        data = _web_page(f"{root}{path}", copy, lang)
+        result[path] = _page(copy, lang, contributing["paths"], body, data)
     return result

@@ -55,6 +55,13 @@ KIND_ADDRESSES = [
 DOORS = json.loads(hosted_pages.DOORS_FILE.read_text(encoding="utf-8"))
 FAQ_ADDRESSES = [("/faq", "en"), ("/es/faq", "es"), ("/ca/faq", "ca")]
 POPIN_ADDRESSES = [("/popin", "en"), ("/es/popin", "es"), ("/ca/popin", "ca")]
+# The addresses are written out: they are the decision, and the search results hold them.
+CONTRIBUTING_ADDRESSES = [
+    ("/contributing", "en"),
+    ("/es/colabora", "es"),
+    ("/ca/col-labora", "ca"),
+]
+CONTRIBUTING = json.loads(hosted_pages.CONTRIBUTING_FILE.read_text(encoding="utf-8"))
 # The titles and descriptions are written out: they are the decision.
 HEADS = {
     "faq": {
@@ -586,6 +593,7 @@ ALL_PAGES = [
     *[(path, lang) for path, lang, _kind in KIND_ADDRESSES],
     *FAQ_ADDRESSES,
     *POPIN_ADDRESSES,
+    *CONTRIBUTING_ADDRESSES,
 ]
 
 
@@ -618,6 +626,7 @@ NOT_THE_FRONT = [
     *[(path, lang) for path, lang, _kind in KIND_ADDRESSES],
     *FAQ_ADDRESSES,
     *POPIN_ADDRESSES,
+    *CONTRIBUTING_ADDRESSES,
 ]
 
 
@@ -639,6 +648,68 @@ def test_about_serves_the_front_page_and_names_it_as_its_canonical(built):
     assert '<meta property="og:image" content="http://testserver/static/share-images/' in body
 
 
+@pytest.mark.parametrize(("path", "lang"), CONTRIBUTING_ADDRESSES)
+class TestContributing:
+    def test_has_the_head_of_its_language(self, built, path, lang):
+        body = _get(path)
+        title = {
+            "en": "Contribute to OIUEEI · open source",
+            "es": "Colabora con OIUEEI · código abierto",
+            "ca": "Col·labora amb OIUEEI · codi obert",
+        }[lang]
+
+        assert f"<title>{escape(title)}</title>" in body
+        assert f'<html lang="{lang}">' in body
+        assert f'<link rel="canonical" href="http://testserver{path}">' in body
+        assert _alternates(body) == {
+            "en": "http://testserver/contributing",
+            "es": "http://testserver/es/colabora",
+            "ca": "http://testserver/ca/col-labora",
+            "x-default": "http://testserver/contributing",
+        }
+
+    def test_says_its_text_in_the_page_with_one_h1_and_three_h2(self, built, path, lang):
+        text = _root(_get(path))
+        copy = CONTRIBUTING[lang]
+
+        assert text.count("<h1>") == 1
+        assert f"<h1>{escape(copy['heading'])}</h1>" in text
+        assert text.count("<h2>") == 3
+        for heading in ("helpHeading", "codeHeading", "writeHeading"):
+            assert f"<h2>{escape(copy[heading])}</h2>" in text
+        assert len(copy["help"]) == 5
+        for point in copy["help"]:
+            lead, rest = point[2:].split("**", 1)
+            assert f"<li><strong>{escape(lead)}</strong>{escape(rest)}</li>" in text
+        for key in ("intro", "code", "writeIntro"):
+            assert f"<p>{escape(copy[key])}</p>" in text
+
+
+@pytest.mark.parametrize(("path", "lang"), ADDRESSES)
+def test_the_front_page_links_to_contributing_at_the_end_of_its_commitment(built, path, lang):
+    target = dict(map(reversed, CONTRIBUTING_ADDRESSES))[lang]
+    label = f"{CONTRIBUTING[lang]['link']} →"
+
+    assert (
+        f'{escape(COPY[lang]["commitment"])} <a href="{target}">{escape(label)}</a></p>'
+        in _root(_get(path))
+    )
+
+
+def test_contributing_is_in_the_sitemap_but_not_promoted(built):
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
+    locations = [url.find("s:loc", ns).text for url in tree]
+    llms = Client().get("/llms.txt", HTTP_HOST="testserver").content.decode()
+
+    for path, _lang in CONTRIBUTING_ADDRESSES:
+        assert f"http://testserver{path}" in locations
+        assert path not in llms
+        # No other page of the site names it: the front page's commitment is the one link.
+        for other, _ in [*FAQ_ADDRESSES, *POPIN_ADDRESSES, *DEMOS_ADDRESSES]:
+            assert f'href="{path}"' not in _root(_get(other))
+
+
 def test_about_is_not_in_the_sitemap(built):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
@@ -656,7 +727,13 @@ def test_the_sitemap_lists_each_with_its_versions(built):
     kinds = [landing["paths"] for landing in LANDINGS["pages"].values()]
     assert len(kinds) == 4
     doors = [door["paths"] for door in DOORS.values()]
-    for paths in (hosted_pages.PATHS, hosted_pages.DEMOS_PATHS, *kinds, *doors):
+    for paths in (
+        hosted_pages.PATHS,
+        hosted_pages.DEMOS_PATHS,
+        *kinds,
+        *doors,
+        CONTRIBUTING["paths"],
+    ):
         for path in paths.values():
             links = urls[f"http://testserver{path}"]
             assert {link.get("hreflang"): link.get("href") for link in links} == {

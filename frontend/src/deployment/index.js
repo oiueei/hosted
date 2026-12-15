@@ -26,6 +26,7 @@ const WelcomeRedirect = lazy(() => import('./pages/WelcomeRedirect'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const KindLandingPage = lazy(() => import('./pages/KindLandingPage'));
+const ContributingPage = lazy(() => import('./pages/ContributingPage'));
 
 export const deploymentRoutes = [
   // The open door: enter an email, get a magic link, land in the demo
@@ -52,6 +53,10 @@ export const deploymentRoutes = [
   { path: '/ca', Component: LandingPage },
   // The same page for someone with a session too, to whom `/` is their own home.
   { path: '/about', Component: LandingPage },
+  // "Contribute to OIUEEI", in one address per language; the front page's commitment links it.
+  { path: '/contributing', Component: ContributingPage },
+  { path: '/es/colabora', Component: ContributingPage },
+  { path: '/ca/col-labora', Component: ContributingPage },
   // The page of each kind of group, in one address per language: what a search for it
   // lands on. Their words are in `content/landings.json`, which the server reads too.
   { path: '/give-away-or-sell', Component: KindLandingPage },

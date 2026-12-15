@@ -1,0 +1,99 @@
+import { render, screen, within } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import i18n from 'i18next';
+import { vi, describe, test, expect, beforeEach } from 'vitest';
+
+import './testI18n';
+import App from '../App';
+import en from '../i18n/locales/en.json';
+import es from '../i18n/locales/es.json';
+import ca from '../i18n/locales/ca.json';
+import content from './content/contributing.json';
+import { externalForms } from './index';
+
+expect.extend(toHaveNoViolations);
+window.scrollTo = vi.fn();
+
+const LOCALES = { en, es, ca };
+// The addresses are written out: they are the decision, and the search results hold them.
+const ADDRESSES = [
+  ['/contributing', 'en'],
+  ['/es/colabora', 'es'],
+  ['/ca/col-labora', 'ca'],
+];
+
+const reply = (status = 200, body = {}) =>
+  Promise.resolve({
+    ok: status < 400,
+    status,
+    headers: { get: () => null },
+    json: () => Promise.resolve(body),
+  });
+
+const visit = (path) => {
+  window.history.pushState({}, '', path);
+  return render(<App />);
+};
+
+beforeEach(async () => {
+  localStorage.clear();
+  await i18n.changeLanguage('en');
+  globalThis.fetch = vi.fn((url) => reply(String(url).includes('/contact/') ? 200 : 401));
+});
+
+describe('the page to contribute', () => {
+  test.each(ADDRESSES)('%s is the page in %s, with its h1 and its three h2', async (path, lang) => {
+    const copy = content[lang];
+    const { container } = visit(path);
+
+    expect(await screen.findByRole('heading', { level: 1, name: copy.heading })).toBeVisible();
+    const h2 = within(container).getAllByRole('heading', { level: 2 });
+    expect(h2.map((node) => node.textContent)).toEqual([
+      copy.helpHeading,
+      copy.codeHeading,
+      copy.writeHeading,
+    ]);
+    expect(screen.getAllByRole('listitem')).toHaveLength(copy.help.length);
+    expect(document.title).toBe(copy.title);
+  });
+
+  test.each(ADDRESSES)(
+    '%s: the way to write is the contact form on Tally, in a new tab',
+    async (path, lang) => {
+      visit(path);
+
+      const link = await screen.findByRole('link', {
+        name: new RegExp(`^${content[lang].button}`),
+      });
+      expect(link).toHaveAttribute('href', externalForms.contact[lang]);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+      expect(link).toHaveAccessibleName(
+        `${content[lang].button}. ${LOCALES[lang].common.opensInNewTab}`
+      );
+      expect(screen.queryByRole('textbox')).toBeNull();
+    }
+  );
+
+  test('it has no accessibility violations', async () => {
+    const { container } = visit('/contributing');
+    await screen.findByRole('heading', { level: 1, name: content.en.heading });
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('the front page links to it', () => {
+  test.each([
+    ['/', 'en', '/contributing'],
+    ['/es', 'es', '/es/colabora'],
+    ['/ca', 'ca', '/ca/col-labora'],
+  ])('%s: the last words of the commitment lead to %s', async (path, lang, target) => {
+    visit(path);
+
+    const link = await screen.findByRole('link', { name: `${content[lang].link} →` });
+    expect(link).toHaveAttribute('href', target);
+    expect(link.parentElement.tagName).toBe('P');
+    expect(link.parentElement.lastElementChild).toBe(link);
+  });
+});

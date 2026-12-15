@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Button, IconPlaybackPause, IconPlaybackPlay, Koros } from 'hds-react';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import content from '../content/landing.json';
 import landings from '../content/landings.json';
+import contributing from '../content/contributing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
 import screensCa from '../assets/landing-screens-ca.webp';
 import screensCa2x from '../assets/landing-screens-ca@2x.webp';
@@ -130,7 +132,9 @@ export default function LandingPage() {
 
         <section>
           <h2>{copy.commitmentHeading}</h2>
-          <p className="landing-prose">{copy.commitment}</p>
+          <p className="landing-prose">
+            {copy.commitment} <Link to={contributing.paths[lang]}>{contributing[lang].link} →</Link>
+          </p>
         </section>
 
         <section>
