@@ -67,7 +67,7 @@ def _questions(front, questions, lang, heading=None, more=None):
     the help page its own ``more`` line."""
     parts = [f"<h2>{escape(heading or front['questionsHeading'])}</h2>"]
     for question in questions:
-        answer = escape(question["a"])
+        answer = escape(_plain(question["a"]))
         if link := question.get("link"):
             answer += f" {_link(link['to'], link['label'])}"
         parts.append(f"<h3>{escape(question['q'])}</h3><p>{answer}</p>")

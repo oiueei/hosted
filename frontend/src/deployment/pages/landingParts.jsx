@@ -56,7 +56,7 @@ export function LandingQuestions({
               <h3>{question.q}</h3>
             </summary>
             <p>
-              {question.a}
+              {question.a.replaceAll('**', '')}
               {question.link && (
                 <>
                   {' '}

@@ -198,6 +198,17 @@ describe('the landing of each kind of group', () => {
     expect(page.querySelector('.kind-title p')).toBeNull();
   });
 
+  // An answer is the same words here as in /faq, where `**` is bold; here it is a plain paragraph.
+  test('an answer written with bold shows no asterisks on the landing', async () => {
+    const page = await visit('/es/biblioteca-de-cosas');
+    const answers = page.querySelector('.landing-faq').textContent;
+
+    expect(answers).toContain(
+      'Es como una biblioteca de libros pero en vez de libros se prestan cosas:'
+    );
+    expect(answers).not.toContain('**');
+  });
+
   // As on the front page at `/`: the address with no language in it follows the reader's.
   test('the English address follows the language already in use', async () => {
     await i18n.changeLanguage('ca');

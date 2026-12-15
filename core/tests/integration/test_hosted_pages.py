@@ -173,7 +173,8 @@ class TestEachAddress:
         for way in copy["ways"]:
             assert f"<h3>{escape(way['title'])}</h3><p>{escape(way['text'])}</p>" in text
         for question in copy["questions"]:
-            assert f"<h3>{escape(question['q'])}</h3><p>{escape(question['a'])}" in text
+            said = escape(question["a"].replace("**", ""))
+            assert f"<h3>{escape(question['q'])}</h3><p>{said}" in text
         for paragraph in (copy["commitment"], copy["how"], *copy["founder"]["paragraphs"]):
             assert escape(paragraph) in text
         demos = hosted_pages.DEMOS_PATHS[lang]
@@ -301,7 +302,8 @@ class TestEachKindAddress:
         assert f"<h2>{escape(title)}</h2>" in text
         for question in copy["questions"]:
             question = asked[question["front"]] if "front" in question else question
-            assert f"<h3>{escape(question['q'])}</h3><p>{escape(question['a'])}" in text
+            said = escape(question["a"].replace("**", ""))
+            assert f"<h3>{escape(question['q'])}</h3><p>{said}" in text
         for href in ("/login", hosted_pages.DEMOS_PATHS[lang], DOOR[lang], HELP[lang]):
             assert f'<a href="{href}">' in text
 
