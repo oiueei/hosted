@@ -17,8 +17,8 @@
         "Organisers can download every date to their own calendar.",
         "You can sync it automatically with your Google Calendar if you want.",
         "No ads, no tracking, European servers, and the contact details a group asks for, stored encrypted.",
-        "Download all your data in one click, and leave in one click too: your data is yours alone.",
-        "Designed to meet WCAG 2.1 AA. Accessibility and inclusion are fundamental to us."
+        "Download all your data in one click, and leave in one click too: your data is yours.",
+        "We want everyone to be able to use it: with a screen reader, with the keyboard alone or with large text (WCAG 2.1 AA)."
       ]
     },
     "es": {
@@ -38,8 +38,8 @@
         "Quien dinamiza puede descargar todas las fechas a su propio calendario.",
         "Puedes sincronizarlo automáticamente con tu Google Calendar si quieres.",
         "Sin anuncios, sin rastreo, con servidores europeos, y los datos de contacto que pida un grupo, guardados cifrados.",
-        "Descarga todos tus datos con un clic, y márchate también con un clic: los datos son exclusivamente tuyos.",
-        "Diseñada para cumplir WCAG 2.1 AA. La accesibilidad y la inclusividad son fundamentales para nosotros."
+        "Descarga todos tus datos con un clic, y márchate también con un clic: tus datos son tuyos.",
+        "Queremos que la pueda usar todo el mundo: con lector de pantalla, solo con el teclado o con la letra grande (WCAG 2.1 AA)."
       ]
     },
     "ca": {
@@ -59,8 +59,8 @@
         "Qui dinamitza pot descarregar totes les dates al seu propi calendari.",
         "Pots sincronitzar-lo automàticament amb el teu Google Calendar si vols.",
         "Sense anuncis, sense rastreig, amb servidors europeus, i les dades de contacte que demani un grup, desats xifrats.",
-        "Descarrega totes les teves dades amb un clic, i marxa també amb un clic: les dades són exclusivament teves.",
-        "Dissenyada per complir les WCAG 2.1 AA. L'accessibilitat i la inclusivitat són fonamentals per a nosaltres."
+        "Descarrega totes les teves dades amb un clic, i marxa també amb un clic: les teves dades són teves.",
+        "Volem que la pugui fer servir tothom: amb lector de pantalla, només amb el teclat o amb la lletra grossa (WCAG 2.1 AA)."
       ]
     }
   },
