@@ -14,7 +14,7 @@ window.scrollTo = vi.fn();
 
 // The addresses are written out: they are the decision, and the search results hold them.
 const LANDINGS = [
-  ['give', 8, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
+  ['give', 9, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
   ['lend', 10, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
   [
     'other',
