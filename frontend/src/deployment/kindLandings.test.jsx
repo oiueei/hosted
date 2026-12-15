@@ -303,3 +303,16 @@ describe('who can run a group, said to an organisation', () => {
     expect(a).toMatch(NETWORK[lang]);
   });
 });
+
+// A room or a machine refuses a clash; only a shared thing asks its holder to give the stretch up.
+describe('the card about internal resources', () => {
+  const ONLY_SHARED = {
+    es: /cosas en común, como una furgoneta o un dron, en las que, si dos reservas chocan/,
+    ca: /coses en comú, com una furgoneta o un dron, en què, si dues reserves xoquen/,
+    en: /shared things such as a van or a drone, where, if two bookings clash/,
+  };
+
+  test.each(['es', 'ca', 'en'])('%s attaches the clash to the shared things', (lang) => {
+    expect(content.pages.orgs[lang].cards[2]).toMatch(ONLY_SHARED[lang]);
+  });
+});
