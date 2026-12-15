@@ -18,9 +18,9 @@ const term3 = (lang) => LEGAL[lang].split('\n').find((line) => line.startsWith('
 const price = (lang) => FAQ[lang].find((entry) => entry.id === 'precio').a;
 
 const TERM_3 = {
-  es: '3. **Precio.** Mientras OIUEEI esté en pruebas (alfa y beta), crear colecciones es **gratuito**. Más adelante pasará a ser de pago; lo anunciaremos aquí y en estos términos con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.',
-  ca: "3. **Preu.** Mentre OIUEEI sigui en proves (alfa i beta), crear col·leccions és **gratuït**. Més endavant passarà a ser de pagament; ho anunciarem aquí i en aquests termes amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.",
-  en: '3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on.',
+  es: '3. **Precio.** Mientras OIUEEI esté en pruebas (alfa y beta), crear colecciones es **gratuito**. Más adelante pasará a ser de pago; lo anunciaremos aquí y en estos términos con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces. Las cuentas con la marca «Early adopter», que se dio a quien llegó primero, no pagarán mientras exista oiueei.com.',
+  ca: "3. **Preu.** Mentre OIUEEI sigui en proves (alfa i beta), crear col·leccions és **gratuït**. Més endavant passarà a ser de pagament; ho anunciarem aquí i en aquests termes amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores. Els comptes amb la marca «Early adopter», que es va donar a qui va arribar primer, no pagaran mentre existeixi oiueei.com.",
+  en: '3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on. Accounts with the "Early adopter" mark, given to whoever came first, will not pay for as long as oiueei.com exists.',
 };
 const PRICE = {
   es: 'Nada mientras OIUEEI está en beta. Más adelante pasará a ser de pago: lo anunciaremos aquí y en las condiciones con antelación, y quien tenga cuenta en ese momento tendrá un año gratis desde entonces.',
@@ -28,9 +28,9 @@ const PRICE = {
   en: 'Nothing while OIUEEI is in beta. Later it will become paid: we will announce it here and in the conditions in advance, and anyone with an account at that point will get a year free from then on.',
 };
 const UPDATED = {
-  es: '*Última actualización: 14 de diciembre de 2026.*',
-  ca: '*Darrera actualització: 14 de desembre de 2026.*',
-  en: '*Last updated: 14 December 2026.*',
+  es: '*Última actualización: 15 de diciembre de 2026.*',
+  ca: '*Darrera actualització: 15 de desembre de 2026.*',
+  en: '*Last updated: 15 December 2026.*',
 };
 
 describe.each(['es', 'ca', 'en'])('in %s', (lang) => {

@@ -54,7 +54,7 @@ OIUEEI és un projecte personal: no hi ha cap societat al darrere. En soc el cre
 
 1. **Què és.** OIUEEI és una plataforma per compartir coses entre persones que es coneixen. És en fase **beta**: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.
 2. **El teu compte.** S'hi accedeix amb enllaços màgics per correu; fes servir un email que puguis llegir. Pots esborrar el teu compte quan vulguis, des del teu perfil.
-3. **Preu.** Mentre OIUEEI sigui en proves (alfa i beta), crear col·leccions és **gratuït**. Més endavant passarà a ser de pagament; ho anunciarem aquí i en aquests termes amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores.
+3. **Preu.** Mentre OIUEEI sigui en proves (alfa i beta), crear col·leccions és **gratuït**. Més endavant passarà a ser de pagament; ho anunciarem aquí i en aquests termes amb antelació, i qui tingui compte en aquell moment tindrà un any gratis des d'aleshores. Els comptes amb la marca «Early adopter», que es va donar a qui va arribar primer, no pagaran mentre existeixi oiueei.com.
 4. **Continuïtat.** Les eines per exportar les teves dades ja existeixen: des del teu perfil, quan vulguis, les teves en un fitxer i —si gestiones un grup— el grup sencer (les seves coses, els seus membres, l'historial). Si algun dia OIUEEI tanqués, avisaré amb un **mínim de 90 dies**, temps de sobra per emportar-t'ho a una altra plataforma o auto-hospedar l'aplicació des de GitHub (la llicència ho permet).
 5. **El teu contingut.** És teu i n'ets responsable. No publiquis res il·legal, nociu o que no et pertanyi. Hi ha un botó per denunciar contingut i puc retirar el que incompleixi aquestes normes.
 6. **Entre persones.** Els intercanvis (regals, vendes, bescanvis, préstecs, lloguers, reserves, encàrrecs i coses en comú) són acords entre qui hi participa: OIUEEI no n'és part, no processa pagaments i no garanteix les transaccions. Qui ven o accepta encàrrecs com a activitat professional respon de les seves obligacions fiscals, de consum i, si és menjar, de seguretat alimentària. Una **fiança** anotada en una fitxa és informació que acorden les dues persones entre elles: OIUEEI no la cobra, no la reté, no la mou i no en garanteix la devolució.
@@ -69,5 +69,5 @@ OIUEEI és programari de codi obert sota la llicència **EUPL-1.2**, un copyleft
 
 ---
 
-*Darrera actualització: 14 de desembre de 2026.*
+*Darrera actualització: 15 de desembre de 2026.*
 `;

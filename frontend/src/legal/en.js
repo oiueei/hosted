@@ -53,7 +53,7 @@ OIUEEI is a personal project: there is no company behind it. I am its creator, m
 
 1. **What it is.** OIUEEI is a platform for sharing things between people who know each other. It is in **beta**: it works and groups use it, but we are still polishing it and you will find rough edges.
 2. **Your account.** You sign in with magic links by email; use an address you can read. You can delete your account at any time, from your profile.
-3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on.
+3. **Price.** While OIUEEI is in testing (alpha and beta), creating collections is **free**. Later it will become paid; we will announce it here and in these terms in advance, and anyone with an account at that point will get a year free from then on. Accounts with the "Early adopter" mark, given to whoever came first, will not pay for as long as oiueei.com exists.
 4. **Continuity.** The tools to export your data already exist: from your profile, whenever you like, yours in one file and — if you run a group — the whole group (its things, its members, the history). If OIUEEI were ever to close, I will give at least **90 days' notice**, ample time to move it to another platform or self-host the application from GitHub (the licence allows it).
 5. **Your content.** It is yours and you are responsible for it. Don't publish anything illegal, harmful or that isn't yours to publish. There is a report button, and I may remove content that breaks these rules.
 6. **Between people.** Exchanges (gifts, sales, swaps, loans, rentals, bookings, orders and shared things) are agreements between the people taking part: OIUEEI is not a party to them, processes no payments and does not guarantee transactions. Anyone who sells or takes orders as a business is responsible for their tax, consumer and, if it is food, food-safety obligations. A **deposit** written on a listing is information the two people agree between themselves: OIUEEI does not charge it, hold it, move it, or guarantee that it comes back.
@@ -68,5 +68,5 @@ OIUEEI is open source software under the **EUPL-1.2**, a strong copyleft licence
 
 ---
 
-*Last updated: 14 December 2026.*
+*Last updated: 15 December 2026.*
 `;
