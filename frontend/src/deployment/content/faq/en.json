@@ -65,7 +65,7 @@
   {
     "id": "encargos",
     "q": "Can I take orders, like a bakery?",
-    "a": "Yes: in a studio, each thing is ordered for a day and a quantity, with whatever notice you set. You accept or turn down each order, and payment is sorted out outside OIUEEI. If you take orders as a business, taxes and consumer rules (and food safety, if it is food) are your responsibility."
+    "a": "Yes: in a studio, each thing is ordered for a day and a quantity, with whatever notice you set. You accept or turn down each order, and payment is sorted out outside OIUEEI and we never charge fees. If you take orders as a business, taxes and consumer rules (and food safety, if it is food) are your responsibility."
   },
   {
     "id": "trueque",
