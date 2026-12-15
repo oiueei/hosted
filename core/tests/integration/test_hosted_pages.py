@@ -613,6 +613,26 @@ def test_the_share_image_exists_and_is_a_1200_by_630_png(lang):
     assert int.from_bytes(header[20:24], "big") == 630
 
 
+def test_about_serves_the_front_page_and_names_it_as_its_canonical(built):
+    body = _get("/about")
+    front = _get("/")
+
+    assert '<link rel="canonical" href="http://testserver/">' in body
+    assert "hreflang" not in body
+    assert _root(body) == _root(front)
+    assert f"<title>{escape(COPY['en']['title'])}</title>" in body
+    assert '<meta property="og:image" content="http://testserver/static/share-images/' in body
+
+
+def test_about_is_not_in_the_sitemap(built):
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)
+    locations = [url.find("s:loc", ns).text for url in tree]
+
+    assert "http://testserver/" in locations
+    assert "http://testserver/about" not in locations
+
+
 def test_the_sitemap_lists_each_with_its_versions(built):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
     tree = ElementTree.fromstring(Client().get("/sitemap.xml", HTTP_HOST="testserver").content)

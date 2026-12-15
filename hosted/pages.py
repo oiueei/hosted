@@ -53,6 +53,9 @@ def _share_image(lang):
 
 
 DEMOS_PATHS = {"en": "/demos", "es": "/es/demos", "ca": "/ca/demos"}
+# The address the app's footer gives for "what OIUEEI is" in English: the front page under a
+# second address, so it names the front page's own as its canonical and is not in the sitemap.
+ABOUT_PATH = "/about"
 
 
 @cache
@@ -350,6 +353,11 @@ def pages(_instance_lang):
             _body(copy, DEMOS_PATHS[lang], _details(copy, landings, lang), lang),
             _app(f"{root}{path}", copy, lang),
         )
+    # The same words and no versions of its own: the front page is the one to index.
+    result[ABOUT_PATH] = {
+        **{key: value for key, value in result[PATHS["en"]].items() if key != "alternates"},
+        "canonical": PATHS["en"],
+    }
 
     demos = read_content(DEMOS_FILE)
     for lang, path in DEMOS_PATHS.items():
