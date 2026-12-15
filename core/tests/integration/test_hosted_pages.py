@@ -320,17 +320,17 @@ class TestEachKindAddress:
     [
         (
             "/for-organisations",
-            "For organisations: a library of things and shared resources · OIUEEI",
+            "Library of things for co-ops and associations · OIUEEI",
             "For co-ops, associations,",
         ),
         (
             "/es/para-entidades",
-            "Para entidades: biblioteca de cosas y recursos en común · OIUEEI",
+            "Biblioteca de cosas y recursos para entidades · OIUEEI",
             "Para cooperativas, asociaciones, AFA,",
         ),
         (
             "/ca/per-a-entitats",
-            "Per a entitats: biblioteca de coses i recursos en comú · OIUEEI",
+            "Biblioteca de coses i recursos per a entitats · OIUEEI",
             "Per a cooperatives, associacions, AFA,",
         ),
     ],
@@ -344,6 +344,31 @@ def test_the_page_for_organisations_says_who_it_is_for_under_its_title(built, pa
 
 # What a search engine lists each address under, written out: these words are the decision.
 SEARCH_RESULTS = [
+    (
+        "/for-organisations",
+        "Library of things for co-ops and associations · OIUEEI",
+        (
+            "Co-ops, associations and community centres: share things and "
+            "resources with your members, other organisations and the neighbourhood. "
+            "No ads, no fees."
+        ),
+    ),
+    (
+        "/es/para-entidades",
+        "Biblioteca de cosas y recursos para entidades · OIUEEI",
+        (
+            "Cooperativas, asociaciones, AFA y ateneos: compartid cosas y recursos "
+            "con vuestros miembros, otras entidades y el barrio. Sin anuncios ni comisiones."
+        ),
+    ),
+    (
+        "/ca/per-a-entitats",
+        "Biblioteca de coses i recursos per a entitats · OIUEEI",
+        (
+            "Cooperatives, associacions, AFA i ateneus: compartiu coses i recursos "
+            "amb els vostres membres, altres entitats i el barri. Sense anuncis ni comissions."
+        ),
+    ),
     (
         "/",
         "Library of things to share among friends · OIUEEI",
