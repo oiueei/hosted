@@ -451,7 +451,7 @@
           {
             "id": "equipo",
             "q": "Who can run it?",
-            "a": "Several people at once, each with full control of the group. In a library or a stall you can also let every member add their own things. There are no passwords: everyone signs in with a link sent to their email."
+            "a": "Several people at once, each with full control of the group (in a lending network, each organisation runs its own and only whoever founded it changes the settings). In a library or a stall you can also let every member add their own things. There are no passwords: everyone signs in with a link sent to their email."
           },
           {
             "id": "entidad-datos",
@@ -513,7 +513,7 @@
           {
             "id": "equipo",
             "q": "¿Quién puede llevarlo?",
-            "a": "Varias personas a la vez, cada una con control total del grupo. En una biblioteca o un rastrillo también podéis dejar que cada miembro añada sus cosas. No hay contraseñas: cada cual entra con un enlace que le llega al correo."
+            "a": "Varias personas a la vez, cada una con control total del grupo (en una red de préstamo, cada entidad gestiona lo suyo y los ajustes los cambia quien la fundó). En una biblioteca o un rastrillo también podéis dejar que cada miembro añada sus cosas. No hay contraseñas: cada cual entra con un enlace que le llega al correo."
           },
           {
             "id": "entidad-datos",
@@ -575,7 +575,7 @@
           {
             "id": "equipo",
             "q": "Qui el pot portar?",
-            "a": "Diverses persones alhora, cadascuna amb control total del grup. En una biblioteca o una paradeta també podeu deixar que cada membre hi afegeixi les seves coses. No hi ha contrasenyes: cadascú entra amb un enllaç que li arriba al correu."
+            "a": "Diverses persones alhora, cadascuna amb control total del grup (en una xarxa de préstec, cada entitat gestiona el seu i els ajustos els canvia qui la va fundar). En una biblioteca o una paradeta també podeu deixar que cada membre hi afegeixi les seves coses. No hi ha contrasenyes: cadascú entra amb un enllaç que li arriba al correu."
           },
           {
             "id": "entidad-datos",

@@ -287,3 +287,19 @@ describe('what the landings promise is what the app does', () => {
     for (const claim of NEVER[lang]) expect(text).not.toMatch(claim);
   });
 });
+
+// In a lending network the settings are the founder's alone and each organisation runs its own
+// things, so "full control" is not said of the team without that.
+describe('who can run a group, said to an organisation', () => {
+  const NETWORK = {
+    es: /en una red de préstamo, cada entidad gestiona lo suyo y los ajustes los cambia quien la fundó/,
+    ca: /en una xarxa de préstec, cada entitat gestiona el seu i els ajustos els canvia qui la va fundar/,
+    en: /in a lending network, each organisation runs its own and only whoever founded it changes the settings/,
+  };
+
+  test.each(['es', 'ca', 'en'])('%s says what a network changes', (lang) => {
+    const { a } = content.pages.orgs[lang].questions.find((question) => question.id === 'equipo');
+
+    expect(a).toMatch(NETWORK[lang]);
+  });
+});
