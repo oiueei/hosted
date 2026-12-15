@@ -97,7 +97,7 @@
       {
         "id": "red-social",
         "q": "Is it a social network?",
-        "a": "No. There are no feeds, no likes, no ads and no algorithm deciding what you see. A group is a list of things and the people who share them, and in a private group who gets in is always decided by a real person."
+        "a": "No. There are no feeds, no likes, no ads, no infinite scroll and no algorithm deciding what you see. A group is a list of things and the people who share them, and in a private group who gets in is always decided by a real person."
       },
       {
         "id": "compras",
@@ -222,7 +222,7 @@
       {
         "id": "red-social",
         "q": "¿Es una red social?",
-        "a": "No. No hay muro, ni «me gusta», ni anuncios, ni un algoritmo que decida lo que ves. Un grupo es una lista de cosas y de las personas que las comparten, y en un grupo privado quién entra lo decide siempre una persona."
+        "a": "No. No hay muro, ni «me gusta», ni anuncios, ni scroll infinito, ni un algoritmo que decida lo que ves. Un grupo es una lista de cosas y de las personas que las comparten, y en un grupo privado quién entra lo decide siempre una persona."
       },
       {
         "id": "compras",
@@ -347,7 +347,7 @@
       {
         "id": "red-social",
         "q": "És una xarxa social?",
-        "a": "No. No hi ha mur, ni «m'agrada», ni anuncis, ni cap algorisme que decideixi què veus. Un grup és una llista de coses i de les persones que les comparteixen, i en un grup privat qui hi entra ho decideix sempre una persona."
+        "a": "No. No hi ha mur, ni «m'agrada», ni anuncis, ni scroll infinit, ni cap algorisme que decideixi què veus. Un grup és una llista de coses i de les persones que les comparteixen, i en un grup privat qui hi entra ho decideix sempre una persona."
       },
       {
         "id": "compras",
