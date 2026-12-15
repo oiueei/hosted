@@ -321,25 +321,27 @@ class TestEachKindAddress:
         (
             "/for-organisations",
             "Library of things for co-ops and associations · OIUEEI",
-            "For co-ops, associations,",
+            "Designed especially for co-ops, associations,",
         ),
         (
             "/es/para-entidades",
             "Biblioteca de cosas y recursos para entidades · OIUEEI",
-            "Para cooperativas, asociaciones, AFA,",
+            "Diseñada especialmente para cooperativas, asociaciones, AFA,",
         ),
         (
             "/ca/per-a-entitats",
             "Biblioteca de coses i recursos per a entitats · OIUEEI",
-            "Per a cooperatives, associacions, AFA,",
+            "Dissenyada especialment per a cooperatives, associacions, AFA,",
         ),
     ],
 )
-def test_the_page_for_organisations_says_who_it_is_for_under_its_title(built, path, title, intro):
+def test_the_page_for_organisations_opens_its_cards_with_who_it_is_for(built, path, title, intro):
     body = _get(path)
 
     assert f"<title>{escape(title)}</title>" in body
-    assert re.search(f"</h1><p>{re.escape(escape(intro))}", _root(body))
+    root = _root(body)
+    assert re.search(f"</h2><ul><li>{re.escape(escape(intro))}", root)
+    assert not re.search(f"</h1><p>{re.escape(escape(intro))}", root)
 
 
 # What a search engine lists each address under, written out: these words are the decision.

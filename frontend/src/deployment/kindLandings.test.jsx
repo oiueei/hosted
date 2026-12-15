@@ -23,7 +23,7 @@ const LANDINGS = [
     '/es/reservar-encargar-compartir',
     '/ca/reservar-encarregar-compartir',
   ],
-  ['orgs', 7, '/for-organisations', '/es/para-entidades', '/ca/per-a-entitats'],
+  ['orgs', 9, '/for-organisations', '/es/para-entidades', '/ca/per-a-entitats'],
 ];
 
 // How many questions each page asks, and the title over them: a page that does not ask three
@@ -138,12 +138,14 @@ describe('the landing of each kind of group', () => {
     ['/for-organisations', 'en', 'Read the privacy notice', 'Look at the examples', '/demos'],
     ['/es/para-entidades', 'es', 'Leer el aviso de privacidad', 'Mira los ejemplos', '/es/demos'],
     ['/ca/per-a-entitats', 'ca', 'Llegir l’avís de privacitat', 'Mira els exemples', '/ca/demos'],
-  ])('%s says who it is for under its title, and links from its answers', async (...row) => {
+  ])('%s opens with who it is for, and links from its answers', async (...row) => {
     const [path, lang, privacy, examples, demos] = row;
     const page = await visit(path);
 
-    const intro = content.pages.orgs[lang].intro;
-    expect(page.querySelector('.kind-title h1 + p')).toHaveTextContent(intro);
+    const [who, forWhom] = content.pages.orgs[lang].cards;
+    const tiles = [...page.querySelectorAll('.kind-cards li')].map((tile) => tile.textContent);
+    expect(tiles.slice(0, 2)).toEqual([who, forWhom]);
+    expect(page.querySelector('.kind-intro')).toBeNull();
     const answers = within(page.querySelector('.landing-faq'));
     expect(
       answers.getByRole('link', { name: new RegExp(privacy.replace('’', "'")) })
@@ -313,6 +315,6 @@ describe('the card about internal resources', () => {
   };
 
   test.each(['es', 'ca', 'en'])('%s attaches the clash to the shared things', (lang) => {
-    expect(content.pages.orgs[lang].cards[2]).toMatch(ONLY_SHARED[lang]);
+    expect(content.pages.orgs[lang].cards[4]).toMatch(ONLY_SHARED[lang]);
   });
 });
