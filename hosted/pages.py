@@ -76,6 +76,14 @@ def _door(page, lang):
     return read_content(DOORS_FILE)[page]["paths"][lang]
 
 
+def _with_home(body, lang):
+    """A page's text, closed by a link to the front page in its language (``/``, ``/es``, ``/ca``),
+    named by the site's own name, so a reader or a crawler that has only this page can find the
+    one that says what OIUEEI is."""
+    link = f"<p>{_link(PATHS[lang], SITE_NAME)}</p>"
+    return body[: -len("</main>")] + link + "</main>"
+
+
 def _doors(front, demos_path, lang):
     """The three buttons at the top of a marketing page, as links."""
     links = " · ".join(
@@ -366,18 +374,21 @@ def pages(_instance_lang):
             copy,
             lang,
             DEMOS_PATHS,
-            _demos_body(demos["blocks"], copy, landings, lang),
+            _with_home(_demos_body(demos["blocks"], copy, landings, lang), lang),
             _demos_list(demos["blocks"], copy, root, lang),
         )
 
     for landing in landings["pages"].values():
         for lang, path in landing["paths"].items():
             copy = landing[lang]
-            body = _kind_body(
-                copy,
-                landings["common"][lang],
-                read_content(COPY_FILE)[lang],
-                DEMOS_PATHS[lang],
+            body = _with_home(
+                _kind_body(
+                    copy,
+                    landings["common"][lang],
+                    read_content(COPY_FILE)[lang],
+                    DEMOS_PATHS[lang],
+                    lang,
+                ),
                 lang,
             )
             data = _web_page(f"{root}{path}", copy, lang)
@@ -387,13 +398,13 @@ def pages(_instance_lang):
     for lang, path in doors["faq"]["paths"].items():
         copy = doors["faq"][lang]
         entries = read_content(FAQ_DIR / f"{lang}.json")
-        body = _faq_body(copy, entries, lang)
+        body = _with_home(_faq_body(copy, entries, lang), lang)
         data = _faq_data(entries, lang)
         result[path] = _page(copy, lang, doors["faq"]["paths"], body, data)
 
     for lang, path in doors["popin"]["paths"].items():
         copy = doors["popin"][lang]
         data = _web_page(f"{root}{path}", copy, lang)
-        body = _popin_body(copy["form"], lang)
+        body = _with_home(_popin_body(copy["form"], lang), lang)
         result[path] = _page(copy, lang, doors["popin"]["paths"], body, data)
     return result

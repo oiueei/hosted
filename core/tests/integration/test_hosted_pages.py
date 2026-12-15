@@ -613,6 +613,21 @@ def test_the_share_image_exists_and_is_a_1200_by_630_png(lang):
     assert int.from_bytes(header[20:24], "big") == 630
 
 
+NOT_THE_FRONT = [
+    *DEMOS_ADDRESSES,
+    *[(path, lang) for path, lang, _kind in KIND_ADDRESSES],
+    *FAQ_ADDRESSES,
+    *POPIN_ADDRESSES,
+]
+
+
+@pytest.mark.parametrize(("path", "lang"), NOT_THE_FRONT)
+def test_every_other_page_links_to_the_front_page_of_its_language(built, path, lang):
+    front = hosted_pages.PATHS[lang]
+
+    assert f'<a href="{front}">OIUEEI</a>' in _root(_get(path))
+
+
 def test_about_serves_the_front_page_and_names_it_as_its_canonical(built):
     body = _get("/about")
     front = _get("/")
