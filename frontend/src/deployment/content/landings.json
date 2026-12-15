@@ -186,7 +186,7 @@
           "Closed for the holidays? Close the library, or pause a single item.",
           "Got three drills? Add them as three units and lend all three or just one at a time.",
           "If you ask for name, address, phone and ID on loans, they are stored encrypted and deleted after the return.",
-          "An instructions PDF on every item, sent as soon as the loan is confirmed.",
+          "A welcome PDF for the group, and an instructions PDF on every item, sent as soon as the loan is confirmed.",
           "A community library, where every member lends their own things, and a ‘Donate things’ page so the neighbourhood can give to it.",
           "A lending network: several organisations lend from one shelf, each with its own pick-up point, hours and page.",
           "A CSV summary of things, members and loans over the last 90 days, to show what you do."
@@ -227,7 +227,7 @@
           "¿Cierras por vacaciones? Cierra la biblioteca, o pausa una sola cosa.",
           "¿Tienes tres taladros? Añádelos como tres unidades y presta los tres o uno a la vez.",
           "Si pides nombre, dirección, teléfono y documento en los préstamos, se guardan cifrados y se borran tras la devolución.",
-          "Un PDF de instrucciones en cada cosa, que se envía en cuanto se confirma el préstamo.",
+          "Un PDF de bienvenida para el grupo y otro de instrucciones en cada cosa, que se envía en cuanto se confirma el préstamo.",
           "Una biblioteca comunitaria, donde cada miembro presta sus cosas, y una página «Donar cosas» para que el barrio le done.",
           "Una red de préstamo: varias entidades prestan desde un mismo estante, cada una con su punto de recogida, su horario y su página.",
           "Un resumen en CSV de cosas, miembros y préstamos de los últimos 90 días, para contar lo que hacéis."
@@ -268,7 +268,7 @@
           "Tanques per vacances? Tanca la biblioteca, o posa en pausa una sola cosa.",
           "Tens tres trepants? Afegeix-los com a tres unitats i presta els tres o un alhora.",
           "Si als préstecs demanes nom, adreça, telèfon i document, es desen xifrats i s'esborren després de la devolució.",
-          "Un PDF d'instruccions a cada cosa, que s'envia tan bon punt es confirma el préstec.",
+          "Un PDF de benvinguda per al grup i un altre d'instruccions a cada cosa, que s'envia tan bon punt es confirma el préstec.",
           "Una biblioteca comunitària, on cada membre presta les seves coses, i una pàgina «Donar coses» perquè el barri li faci donacions.",
           "Una xarxa de préstec: diverses entitats presten des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina.",
           "Un resum en CSV de coses, membres i préstecs dels últims 90 dies, per explicar el que feu."
