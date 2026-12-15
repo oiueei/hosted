@@ -465,7 +465,7 @@
           {
             "id": "sacar-datos",
             "q": "Can we get figures for an annual report or a grant?",
-            "a": "Yes. Whoever runs the group downloads a CSV summary with how many members and things there are, and the bookings, loans and sign-ups of the last 90 days: download it every quarter if you want to cover a whole year. You can also download the calendar and a full copy of the group."
+            "a": "Yes. Whoever runs the group downloads a CSV summary with how many members and things there are, and the bookings, loans, things added and invitations of the last 90 days: download it every quarter if you want to cover a whole year. You can also download the calendar and a full copy of the group."
           },
           {
             "front": "precio"
@@ -520,7 +520,7 @@
           {
             "id": "sacar-datos",
             "q": "¿Podemos sacar datos para una memoria o una subvención?",
-            "a": "Sí. Quien gestiona el grupo descarga un resumen en CSV con cuántos miembros y cosas hay, y las reservas, préstamos y altas de los últimos 90 días: descargadlo cada trimestre si queréis contar un año entero. También podéis bajar el calendario y una copia completa del grupo."
+            "a": "Sí. Quien gestiona el grupo descarga un resumen en CSV con cuántos miembros y cosas hay, y las reservas, los préstamos, las cosas añadidas y las invitaciones de los últimos 90 días: descargadlo cada trimestre si queréis contar un año entero. También podéis bajar el calendario y una copia completa del grupo."
           },
           {
             "front": "precio"
@@ -575,7 +575,7 @@
           {
             "id": "sacar-datos",
             "q": "Podem treure dades per a una memòria o una subvenció?",
-            "a": "Sí. Qui gestiona el grup descarrega un resum en CSV amb quants membres i coses hi ha, i les reserves, els préstecs i les altes dels últims 90 dies: descarregueu-lo cada trimestre si voleu explicar un any sencer. També podeu baixar el calendari i una còpia completa del grup."
+            "a": "Sí. Qui gestiona el grup descarrega un resum en CSV amb quants membres i coses hi ha, i les reserves, els préstecs, les coses afegides i les invitacions dels últims 90 dies: descarregueu-lo cada trimestre si voleu explicar un any sencer. També podeu baixar el calendari i una còpia completa del grup."
           },
           {
             "front": "precio"

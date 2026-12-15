@@ -756,3 +756,21 @@ describe('no page promises that there are no strangers', () => {
     expect(deploymentI18n[lang].demoNotice.realNote).toContain(note);
   });
 });
+
+// The summary downloaded from a group counts bookings, loans, things added and invitations over
+// 90 days, plus how many members and things there are now. It does not count sign-ups.
+describe('what the groups summary is said to hold', () => {
+  const NEVER = { es: /\baltas\b/i, ca: /\baltes\b/i, en: /sign-ups/i };
+
+  test.each(LANGUAGES)('%s: neither answer about it promises sign-ups', (lang, entries) => {
+    const answers = [
+      entries.find((entry) => entry.id === 'memoria').a,
+      landings.pages.orgs[lang].questions.find((question) => question.id === 'sacar-datos').a,
+    ];
+
+    for (const answer of answers) {
+      expect(answer).not.toMatch(NEVER[lang]);
+      expect(answer).toMatch(/90/);
+    }
+  });
+});

@@ -55,7 +55,7 @@
   {
     "id": "memoria",
     "q": "Puc treure dades per a una memòria o una subvenció?",
-    "a": "Sí. Qui gestiona un grup descarrega un resum en CSV amb quants membres i coses hi ha, i les reserves, els préstecs i les altes dels últims 90 dies. Com que la finestra és de 90 dies, descarrega'l cada trimestre si vols explicar un any sencer."
+    "a": "Sí. Qui gestiona un grup descarrega un resum en CSV amb quants membres i coses hi ha, i les reserves, els préstecs, les coses afegides i les invitacions dels últims 90 dies. Com que la finestra és de 90 dies, descarrega'l cada trimestre si vols explicar un any sencer."
   },
   {
     "id": "compartir-coche",

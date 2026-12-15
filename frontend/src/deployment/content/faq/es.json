@@ -55,7 +55,7 @@
   {
     "id": "memoria",
     "q": "¿Puedo sacar datos para una memoria o una subvención?",
-    "a": "Sí. Quien gestiona un grupo descarga un resumen en CSV con cuántos miembros y cosas hay, y las reservas, préstamos y altas de los últimos 90 días. Como la ventana es de 90 días, descárgalo cada trimestre si quieres contar un año entero."
+    "a": "Sí. Quien gestiona un grupo descarga un resumen en CSV con cuántos miembros y cosas hay, y las reservas, los préstamos, las cosas añadidas y las invitaciones de los últimos 90 días. Como la ventana es de 90 días, descárgalo cada trimestre si quieres contar un año entero."
   },
   {
     "id": "compartir-coche",

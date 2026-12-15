@@ -55,7 +55,7 @@
   {
     "id": "memoria",
     "q": "Can I get figures for an annual report or a grant?",
-    "a": "Yes. Whoever runs a group downloads a CSV summary with how many members and things there are, and the bookings, loans and sign-ups of the last 90 days. As the window is 90 days, download it every quarter if you want to cover a whole year."
+    "a": "Yes. Whoever runs a group downloads a CSV summary with how many members and things there are, and the bookings, loans, things added and invitations of the last 90 days. As the window is 90 days, download it every quarter if you want to cover a whole year."
   },
   {
     "id": "compartir-coche",
