@@ -266,14 +266,14 @@ describe('what the landings promise is what the app does', () => {
       'it can show up in the organisers’ Google Calendar.',
     ],
     es: [
-      'cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis.',
+      'cuánto puede durar, qué días se recoge y se devuelve, y los días que cerráis.',
       'Quien dinamiza puede descargar todas las fechas a su propio calendario.',
       'puede aparecer en el Google Calendar de quien dinamiza.',
       'y un máximo por encargo.',
       'invita a tus amigos o vecinos con un enlace o por correo.',
     ],
     ca: [
-      'quant pot durar, quins dies es recull i es torna, els dies que tanqueu.',
+      'quant pot durar, quins dies es recull i es torna, i els dies que tanqueu.',
       'Qui dinamitza pot descarregar totes les dates al seu propi calendari.',
       'pot aparèixer al Google Calendar de qui dinamitza.',
       'i un màxim per encàrrec.',
