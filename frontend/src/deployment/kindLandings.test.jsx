@@ -249,20 +249,20 @@ describe('what the landings promise is what the app does', () => {
 
   const SAID = {
     en: [
-      'how long a loan can be, which days to collect and return, the days you’re closed and the deposit.',
+      'how long a loan can be, which days to collect and return, and the days you’re closed.',
       'Organisers can download every date to their own calendar.',
       'it can land in the organisers’ Google Calendar.',
       'it can show up in the organisers’ Google Calendar.',
     ],
     es: [
-      'cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis y la fianza.',
+      'cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis.',
       'Quien dinamiza puede descargar todas las fechas a su propio calendario.',
       'puede aparecer en el Google Calendar de quien dinamiza.',
       'y un máximo por encargo.',
       'invita a tus amigos o vecinos con un enlace o por correo.',
     ],
     ca: [
-      'quant pot durar, quins dies es recull i es torna, els dies que tanqueu i la fiança.',
+      'quant pot durar, quins dies es recull i es torna, els dies que tanqueu.',
       'Qui dinamitza pot descarregar totes les dates al seu propi calendari.',
       'pot aparèixer al Google Calendar de qui dinamitza.',
       'i un màxim per encàrrec.',

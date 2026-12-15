@@ -182,7 +182,7 @@
         "cards": [
           "Lend for free or rent for a fee, with a deposit if you like and your conditions in writing.",
           "Pick-up and return dates, a reminder the day before, and every loan logged until it comes back.",
-          "Your lending rules: how long a loan can be, which days to collect and return, the days you're closed and the deposit.",
+          "Your lending rules: how long a loan can be, which days to collect and return, and the days you're closed.",
           "Closed for the holidays? Close the library, or pause a single item.",
           "Got three drills? Add them as three units and lend all three at once.",
           "A welcome PDF that people accept when they ask. If you also ask for name, address, phone and ID, they are stored encrypted and deleted after the return.",
@@ -223,7 +223,7 @@
         "cards": [
           "Presta gratis o alquila por un precio, con fianza si quieres y tus condiciones por escrito.",
           "Fechas de recogida y devolución, un recordatorio el día antes y cada préstamo anotado hasta que vuelve.",
-          "Tus reglas de préstamo: cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis y la fianza.",
+          "Tus reglas de préstamo: cuánto puede durar, qué días se recoge y se devuelve, los días que cerráis.",
           "¿Cierras por vacaciones? Cierra la biblioteca, o pausa una sola cosa.",
           "¿Tienes tres taladros? Añádelos como tres unidades y presta los tres a la vez.",
           "Un PDF de bienvenida que se acepta al pedir. Si además pides nombre, dirección, teléfono y documento, se guardan cifrados y se borran tras la devolución.",
@@ -264,7 +264,7 @@
         "cards": [
           "Presta gratis o lloga per un preu, amb fiança si vols i les teves condicions per escrit.",
           "Dates de recollida i devolució, un recordatori el dia abans i cada préstec anotat fins que torna.",
-          "Les teves normes de préstec: quant pot durar, quins dies es recull i es torna, els dies que tanqueu i la fiança.",
+          "Les teves normes de préstec: quant pot durar, quins dies es recull i es torna, els dies que tanqueu.",
           "Tanques per vacances? Tanca la biblioteca, o posa en pausa una sola cosa.",
           "Tens tres trepants? Afegeix-los com a tres unitats i presta els tres alhora.",
           "Un PDF de benvinguda que s'accepta en demanar. Si a més demanes nom, adreça, telèfon i document, es desen xifrats i s'esborren després de la devolució.",
