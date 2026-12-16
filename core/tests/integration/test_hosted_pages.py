@@ -67,34 +67,34 @@ CONTRIBUTING = json.loads(hosted_pages.CONTRIBUTING_FILE.read_text(encoding="utf
 HEADS = {
     "faq": {
         "en": (
-            "Frequently asked questions · OIUEEI",
+            "Frequently asked questions: library of things · OIUEEI",
             "How to share, lend or give away things with your friends on OIUEEI, what it "
             "costs and what happens to your data, in short answers.",
         ),
         "es": (
-            "Preguntas frecuentes · OIUEEI",
+            "Preguntas frecuentes sobre la biblioteca de cosas · OIUEEI",
             "Cómo compartir, prestar o regalar cosas con tus amigos en OIUEEI, cuánto "
             "cuesta y qué pasa con tus datos, en respuestas cortas.",
         ),
         "ca": (
-            "Preguntes freqüents · OIUEEI",
+            "Preguntes freqüents sobre la biblioteca de coses · OIUEEI",
             "Com compartir, prestar o regalar coses amb els teus amics a OIUEEI, quant "
             "costa i què passa amb les teves dades, en respostes curtes.",
         ),
     },
     "popin": {
         "en": (
-            "Try it free · OIUEEI",
+            "Try it free: start a library of things in your group · OIUEEI",
             "Sign in with your email, no password, and start a group to share things with "
             "your friends, family or neighbours. Free during the beta.",
         ),
         "es": (
-            "Pruébalo gratis · OIUEEI",
+            "Pruébalo gratis: monta tu biblioteca de cosas · OIUEEI",
             "Entra con tu email, sin contraseña, y crea tu grupo para compartir cosas con "
             "tus amigos, tu familia o tus vecinos. Gratis durante la beta.",
         ),
         "ca": (
-            "Prova-ho gratis · OIUEEI",
+            "Prova-ho gratis: munta la teva biblioteca de coses · OIUEEI",
             "Entra amb el teu correu, sense contrasenya, i crea el teu grup per compartir "
             "coses amb els teus amics, la família o els veïns. Gratis durant la beta.",
         ),
@@ -441,6 +441,17 @@ def test_each_address_is_listed_under_what_the_service_does(built, path, title, 
     assert len(title) <= 60 and len(description) <= 160
 
 
+def test_no_address_has_a_title_too_short_or_too_long_for_a_search_result():
+    """Every page ``DEPLOYMENT_PAGES`` serves, so a new one is held to the same measure."""
+    outside = {
+        path: page["title"]
+        for path, page in hosted_pages.pages("en").items()
+        if not 40 <= len(page["title"]) <= 65
+    }
+
+    assert outside == {}
+
+
 @pytest.mark.parametrize(
     ("path", "heading", "first_card"),
     [
@@ -654,9 +665,9 @@ class TestContributing:
     def test_has_the_head_of_its_language(self, built, path, lang):
         body = _get(path)
         title = {
-            "en": "Contribute to OIUEEI · open source",
-            "es": "Colabora con OIUEEI · código abierto",
-            "ca": "Col·labora amb OIUEEI · codi obert",
+            "en": "Contribute to OIUEEI: an open-source library of things",
+            "es": "Colabora con OIUEEI: biblioteca de cosas de código abierto",
+            "ca": "Col·labora amb OIUEEI: biblioteca de coses de codi obert",
         }[lang]
 
         assert f"<title>{escape(title)}</title>" in body

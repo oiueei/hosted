@@ -6,17 +6,17 @@
       "ca": "/ca/faq"
     },
     "en": {
-      "title": "Frequently asked questions · OIUEEI",
+      "title": "Frequently asked questions: library of things · OIUEEI",
       "description": "How to share, lend or give away things with your friends on OIUEEI, what it costs and what happens to your data, in short answers.",
       "heading": "Frequently asked questions"
     },
     "es": {
-      "title": "Preguntas frecuentes · OIUEEI",
+      "title": "Preguntas frecuentes sobre la biblioteca de cosas · OIUEEI",
       "description": "Cómo compartir, prestar o regalar cosas con tus amigos en OIUEEI, cuánto cuesta y qué pasa con tus datos, en respuestas cortas.",
       "heading": "Preguntas frecuentes"
     },
     "ca": {
-      "title": "Preguntes freqüents · OIUEEI",
+      "title": "Preguntes freqüents sobre la biblioteca de coses · OIUEEI",
       "description": "Com compartir, prestar o regalar coses amb els teus amics a OIUEEI, quant costa i què passa amb les teves dades, en respostes curtes.",
       "heading": "Preguntes freqüents"
     }
@@ -28,7 +28,7 @@
       "ca": "/ca/popin"
     },
     "en": {
-      "title": "Try it free · OIUEEI",
+      "title": "Try it free: start a library of things in your group · OIUEEI",
       "description": "Sign in with your email, no password, and start a group to share things with your friends, family or neighbours. Free during the beta.",
       "form": {
         "title": "Come meet us!",
@@ -44,7 +44,7 @@
       }
     },
     "es": {
-      "title": "Pruébalo gratis · OIUEEI",
+      "title": "Pruébalo gratis: monta tu biblioteca de cosas · OIUEEI",
       "description": "Entra con tu email, sin contraseña, y crea tu grupo para compartir cosas con tus amigos, tu familia o tus vecinos. Gratis durante la beta.",
       "form": {
         "title": "¡Ven a conocernos!",
@@ -60,7 +60,7 @@
       }
     },
     "ca": {
-      "title": "Prova-ho gratis · OIUEEI",
+      "title": "Prova-ho gratis: munta la teva biblioteca de coses · OIUEEI",
       "description": "Entra amb el teu correu, sense contrasenya, i crea el teu grup per compartir coses amb els teus amics, la família o els veïns. Gratis durant la beta.",
       "form": {
         "title": "Vine a conèixer-nos!",
