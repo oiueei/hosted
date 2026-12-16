@@ -70,5 +70,5 @@ OIUEEI és programari de codi obert sota la llicència **EUPL-1.2**, un copyleft
 
 ---
 
-*Darrera actualització: 15 de desembre de 2026.*
+*Darrera actualització: 16 de desembre de 2026.*
 `;
