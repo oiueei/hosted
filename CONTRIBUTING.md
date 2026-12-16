@@ -1,7 +1,7 @@
 # Contributing
 
 **This repository is not where OIUEEI is developed.** It is the running
-deployment behind [www.oiueei.com](https://www.oiueei.com) — the product from
+deployment behind [oiueei.com](https://oiueei.com) — the product from
 [`oiueei/standalone`](https://github.com/oiueei/standalone) plus the thin
 service layer one operator wraps around it (see [`README.md`](README.md)).
 

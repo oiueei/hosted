@@ -1,6 +1,6 @@
 # OIUEEI hosted - Agent guide
 
-This repository is the **hosted layer**: the "mini SaaS" that runs www.oiueei.com on Heroku, on top of
+This repository is the **hosted layer**: the "mini SaaS" that runs oiueei.com on Heroku, on top of
 `oiueei/standalone`. It only ever **adds** to the product; the product itself (`core/`, the shared
 frontend, `CLAUDE.md`) is standalone's. Read `hosted/README.md` for what this deployment did with the
 extension points described in `SELF_HOSTING.md`.

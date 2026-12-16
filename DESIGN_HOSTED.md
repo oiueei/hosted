@@ -1,6 +1,6 @@
 # OIUEEI — Design Guidelines for the Hosted Service
 
-These are the design rules for the surfaces that exist **only on www.oiueei.com**: the
+These are the design rules for the surfaces that exist **only on oiueei.com**: the
 open sign-up door, the operator's "what is this" page, and what it says about the door being open.
 
 ## How this document relates to `DESIGN.md`

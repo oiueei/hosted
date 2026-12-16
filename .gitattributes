@@ -1,4 +1,4 @@
-# This repo's README and CONTRIBUTING are about this repo (the www.oiueei.com
+# This repo's README and CONTRIBUTING are about this repo (the oiueei.com
 # deployment), not the product. Upstream's are the whole-project documents and
 # these two never track them, so a merge from `oiueei/standalone` should keep
 # ours untouched. Requires `git config merge.ours.driver true` once per clone;
