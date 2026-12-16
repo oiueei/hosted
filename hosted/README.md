@@ -49,7 +49,7 @@ open, and what was decided while it was a vetting gate lives in the table, not i
 |---|---|
 | `views.PopInView` | The **open door**: an email alone gets an account, membership of every `is_onboarding` collection, and a magic link. Served at the historical `/api/v1/auth/pop-in/`. Upstream refuses exactly this. |
 | `tally.py` | Where **"Contact us"** lives: three forms on Tally, one per language (`es`, `ca`, `en`), opened in a new tab. The server needs the addresses for what the SPA does not render: `/contact`, core's own page, typed and bookmarked, which `views.ContactRedirect` sends, with a 302, to the form of the browser's language (`browser_language`: the first language asked for in `Accept-Language` that has a form, else `es`), and the email that tells somebody an old request was not approved (`contact_url(language)`, `es` when blank). The SPA has its own copy (`externalForms.contact`) and a test reads both files so they cannot come apart. The old addresses of "Request access" (`/request-access/`, `/access/library` and `/access/shed`, each with and without the trailing slash) are in emails already sent and in bookmarks: `views.NewCollectionRedirect` sends them, with a 301, to `/new`, where anyone creates. |
-| `models.CreatorValidation` | **Dormant.** One row per person who once asked to run a group, and the answer. Nothing reads it: the door is open (see `policy.HostedCreatorPolicy`), and the table stays with its history and its admin rather than being dropped, so what was decided is not lost and a later gate can start from it. **No column on `core.User`**, so the public schema says nothing about a gate it does not have. |
+| `models.CreatorValidation` | **Dormant.** One row per person who once asked to run a group, and the answer. Nothing decides by it: the door is open (see `policy.HostedCreatorPolicy`) and does not look at it; only the weekly series counts its requests and approvals (`metrics.py`). And the table stays with its history and its admin rather than being dropped, so what was decided is not lost and a later gate can start from it. **No column on `core.User`**, so the public schema says nothing about a gate it does not have. |
 | `policy.HostedCreatorPolicy` | **The door is open**: every account creates every kind of collection (stall, library, shed) in every mode (proprietary, community, network) and offers every verb, with no request and no `request_url`. It is a policy of its own, and not the product's default, so that closing the door again later is a change in this app alone. If it is ever closed, what decides is `CreatorGrant` (who creates for free, and until when) with the subscription, not the old vetting table. |
 | `models.CreatorGrant` | **Who creates for free, and until when**: one row per *person* (not per collection), with a reason (four: `EARLY_ADOPTER` for the early adopters, a list the operator writes by hand of people invited in person, free for ever; `BETA`, `PATRON` and `COMP`, with a last free day or without one) and an optional note. An empty `free_until` is for ever, and the last day itself is still free. It lives here and not on `core.User` for the same reason as `CreatorValidation`. Nothing reads it to decide what an account may create: it is the record the subscription will start from, and what the beta notice on `/new` reads. The admin lists it by person, reason and date, searchable by email. Table `hosted_creator_grants`, migration `0005`. |
 | `management/commands/grant_creator.py` | Gives the mark in bulk: `grant_creator --reason EARLY_ADOPTER (--collection CODE … \| --email ADDRESS …) [--until YYYY-MM-DD] [--note …]`. A collection stands for its **owner**, never for who curates it with them, and two collections of one owner are one mark. **Dry-run unless `--commit`**, idempotent (an existing mark is updated), and the output names people by user code and lists the collections they own, never an address; a code or an address that matches nothing is reported and does not stop the rest. With more than fifty people the output is the summary and the first ten lines. A mark of another reason is **skipped** (and said) unless `--replace` is given. No real code lives in the repository: it is run in production with the codes as arguments. |
@@ -262,21 +262,19 @@ which has already happened once, to another app. Adding a file there conflicts
 with nothing; editing `pytest.ini` here would conflict on every sync.
 
 CI runs them twice, for two different reasons. The shared workflow
-(`pytest --cov=core --cov-fail-under=96`) runs them on PostgreSQL and gates
-their **correctness**, like every other test — but its 96% measures `core`
-only. So a second workflow, which exists only in this repo, gives this app its
-own **floor**:
+(`.github/workflows/tests.yml`) runs them on PostgreSQL and gates their
+**correctness**, like every other test — but its coverage floor (in that file,
+and `fail_under` in `pyproject.toml`) measures `core` only. So a second
+workflow, which exists only in this repo, gives this app its own **floor**:
 
 ```bash
 # .github/workflows/hosted.yml, and what to run before you push
 pytest core/tests -k hosted --cov=hosted --cov-fail-under=97
 ```
 
-Two seconds, 88 tests, and the app sits at 99%.
-
 The floor is not a `--cov=hosted` added to the shared workflow, for two
 reasons worth knowing before somebody "simplifies" this. That file is merged
 unchanged from upstream by design, so an edit made *here* would conflict on
 every future sync. And a combined total would not be a floor anyway: `hosted/`
-is 351 statements inside a 5,126-statement suite, so under a 96% combined gate
-it could quietly rot to about 59% before any build noticed.
+is a small part of the whole, so under one gate for both it could lose much of
+its coverage before any build noticed.
