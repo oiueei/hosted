@@ -24,8 +24,13 @@ const PopInPage = lazy(() => import('./pages/PopInPage'));
 const DemosPage = lazy(() => import('./pages/DemosPage'));
 const WelcomeRedirect = lazy(() => import('./pages/WelcomeRedirect'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
-const LandingPage = lazy(() => import('./pages/LandingPage'));
-const KindLandingPage = lazy(() => import('./pages/KindLandingPage'));
+// The two front-page templates have a named loader, and the `lazy` uses that same
+// function: asking for the chunk early (see `preloadFor`) and React asking for it
+// later are one request for one chunk.
+export const loadLanding = () => import('./pages/LandingPage');
+export const loadKindLanding = () => import('./pages/KindLandingPage');
+const LandingPage = lazy(loadLanding);
+const KindLandingPage = lazy(loadKindLanding);
 const ContributingPage = lazy(() => import('./pages/ContributingPage'));
 
 export const deploymentRoutes = [
@@ -73,6 +78,42 @@ export const deploymentRoutes = [
   { path: '/es/para-entidades', Component: KindLandingPage },
   { path: '/ca/per-a-entitats', Component: KindLandingPage },
 ];
+
+const loaderOf = new Map([
+  [LandingPage, loadLanding],
+  [KindLandingPage, loadKindLanding],
+]);
+
+/**
+ * The loader of the page the visitor is about to be shown, or `null` when it is not
+ * one of the front pages.
+ *
+ * The addresses are read from `deploymentRoutes` (the rows whose page is one of the
+ * two templates), never copied here. `/` is the front page only without a session: with
+ * one it is the app's Home and nothing is asked for. A trailing `/` is accepted, as the
+ * server does.
+ */
+export function preloadFor(pathname, hasSession) {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  if (path === '/') return hasSession ? null : loadLanding;
+  const route = deploymentRoutes.find((r) => r.path === path);
+  return (route && loaderOf.get(route.Component)) || null;
+}
+
+function hasSession() {
+  try {
+    return !!window.localStorage.getItem('userCode');
+  } catch {
+    // Storage can throw in a locked-down context; without a way to know, the page
+    // is asked for: a wrong guess costs one chunk, a missed one costs the head start.
+    return false;
+  }
+}
+
+// Start the front page's chunk with the main script, not once React reaches the route.
+// A failure is swallowed: the `lazy` asks again and its error is the one that counts.
+const early = preloadFor(window.location.pathname, hasSession());
+if (early) early().catch(() => {});
 
 // The front page: what somebody with no session finds at `/` (with one, it is the app's
 // Home, as upstream).
