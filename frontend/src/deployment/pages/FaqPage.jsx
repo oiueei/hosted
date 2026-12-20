@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import PageLayout from '../../components/PageLayout';
 import MarkdownText from '../../components/MarkdownText';
 import { loadFaqEntries } from '../faq';
+import front from '../content/landing.json';
+import { LandingNews, LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
+import './landing.css';
 import './faq.css';
 
 /**
@@ -53,42 +55,49 @@ export default function FaqPage() {
     row.scrollIntoView();
   }, [hash, entries]);
 
-  const isLoggedIn = !!localStorage.getItem('userCode');
-
   return (
-    <PageLayout
-      title={t('faqPage.pageTitle')}
-      backTo={isLoggedIn ? '/' : '/login'}
-      backLabel={isLoggedIn ? t('common.home') : t('verify.goToLogin')}
-    >
-      <div className="faq-list">
-        {entries.map(({ id, q, a, link }, index) => (
-          // With no question named in the address, the first one is open.
-          <details key={id} id={id} open={!hash && index === 0}>
-            <summary>
-              <h2>{q}</h2>
-            </summary>
-            <div className="faq-answer">
-              <MarkdownText text={a} headingBase={2} />
-              {/* Rendered here and not as a Markdown link on purpose:
+    <div className="landing" lang={lang}>
+      <p className="landing-beta">{front[lang].beta}</p>
+
+      <div className="landing-hero">
+        <LandingTop front={front[lang]} prefix={prefix} />
+        <div className="landing-col kind-title">
+          <h1>{t('faqPage.pageTitle')}</h1>
+        </div>
+      </div>
+
+      <div className="landing-col landing-content kind-content">
+        <div className="faq-list">
+          {entries.map(({ id, q, a, link }, index) => (
+            // With no question named in the address, the first one is open.
+            <details key={id} id={id} open={!hash && index === 0}>
+              <summary>
+                <h2>{q}</h2>
+              </summary>
+              <div className="faq-answer">
+                <MarkdownText text={a} headingBase={2} />
+                {/* Rendered here and not as a Markdown link on purpose:
                   `MarkdownText` gives every anchor target="_blank", which is right
                   for an outside link and wrong for /legal. That component is
                   shared with upstream, so this deployment does not get to change it. */}
-              {link && (
-                <>
-                  {' '}
-                  <p className="faq-answer-link">
-                    {/* The open door has an address per language; /legal has one only. */}
-                    <Link to={link.to === '/popin' ? `${prefix}${link.to}` : link.to}>
-                      {link.label} →
-                    </Link>
-                  </p>
-                </>
-              )}
-            </div>
-          </details>
-        ))}
+                {link && (
+                  <>
+                    {' '}
+                    <p className="faq-answer-link">
+                      {/* The open door has an address per language; /legal has one only. */}
+                      <Link to={link.to === '/popin' ? `${prefix}${link.to}` : link.to}>
+                        {link.label} →
+                      </Link>
+                    </p>
+                  </>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <LandingNews front={front[lang]} />
       </div>
-    </PageLayout>
+    </div>
   );
 }

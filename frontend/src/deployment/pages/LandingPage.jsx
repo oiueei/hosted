@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { useTranslation } from 'react-i18next';
-import {
-  Button,
-  Link as HdsLink,
-  IconPlaybackNext,
-  IconPlaybackPause,
-  IconPlaybackPlay,
-} from 'hds-react';
+import { Button, IconPlaybackNext, IconPlaybackPause, IconPlaybackPlay } from 'hds-react';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import content from '../content/landing.json';
 import landings from '../content/landings.json';
 import contributing from '../content/contributing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
-import { LandingQuestions, LandingTop } from './landingParts';
+import { LandingNews, LandingQuestions, LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
 import './landing.css';
 
@@ -172,7 +165,6 @@ function RotatingHero({ copy, lang }) {
  * page adds no style to the app.
  */
 export default function LandingPage() {
-  const { t } = useTranslation();
   const { lang, prefix } = usePageLang();
   const copy = content[lang];
 
@@ -250,21 +242,7 @@ export default function LandingPage() {
           />
         </section>
 
-        <section className="landing-news" aria-labelledby="landing-news-heading">
-          <h2 id="landing-news-heading">{copy.news.heading}</h2>
-          <p>{copy.news.text}</p>
-          {/* The address is typed in a form on another service, so it opens in a new tab. */}
-          <HdsLink
-            href={copy.news.form}
-            target="_blank"
-            rel="noopener noreferrer"
-            useButtonStyles
-            className="landing-btn landing-btn--primary landing-news-btn"
-            aria-label={`${copy.news.button}. ${t('common.opensInNewTab')}`}
-          >
-            {copy.news.button}
-          </HdsLink>
-        </section>
+        <LandingNews front={copy} />
       </div>
     </div>
   );

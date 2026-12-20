@@ -10,6 +10,7 @@ import en from '../i18n/locales/en.json';
 import es from '../i18n/locales/es.json';
 import ca from '../i18n/locales/ca.json';
 import content from './content/demos.json';
+import front from './content/landing.json';
 import { nestedTabStops } from '../test/nestedInteractive';
 import { declared, rulesIn } from '../test/cssRules';
 
@@ -76,7 +77,9 @@ describe.each([
     expect(screen.getByText(copy.intro)).toBeInTheDocument();
 
     // Each block's heading leads to the page of its kinds of group, in the same language.
-    const headings = screen.getAllByRole('heading', { level: 2 });
+    const headings = within(document.querySelector('.demos-content'))
+      .getAllByRole('heading', { level: 2 })
+      .filter((h) => h.closest('.demos-block'));
     const links = headings.map((h) => within(h).getByRole('link'));
     links.forEach((link, i) =>
       expect(link).toHaveAccessibleName([copy.blocks.lend, copy.blocks.give, copy.blocks.other][i])
@@ -104,21 +107,27 @@ describe.each([
     );
   });
 
-  test('a stranger is offered the way to sign in, somebody inside the way home', async () => {
-    const stranger = await visit(path);
-    await waitFor(() =>
-      expect(
-        screen.getByRole('link', { name: new RegExp(LOCALES[lang].verify.goToLogin) })
-      ).toHaveAttribute('href', '/login')
-    );
-    stranger.unmount();
+  test.each([false, true])(
+    'opens with the beta notice and the three doors of the front page, and closes with the news (session: %s)',
+    async (signedIn) => {
+      if (signedIn) localStorage.setItem('userCode', 'ABC123');
+      await visit(path);
 
-    localStorage.setItem('userCode', 'ABC123');
-    await visit(path);
-    await waitFor(() =>
-      expect(document.querySelector('.demos .back-link')).toHaveAttribute('href', '/')
-    );
-  });
+      const page = document.querySelector('.demos');
+      expect(page.querySelector('.landing-beta')).toHaveTextContent(front[lang].beta);
+      const doors = within(page.querySelector('.landing-top-buttons'));
+      expect(doors.getByRole('link', { name: front[lang].buttons.login })).toHaveAttribute(
+        'href',
+        '/login'
+      );
+      expect(doors.getAllByRole('link')).toHaveLength(3);
+      expect(page.querySelector('.back-link')).toBeNull();
+
+      const news = page.querySelector('.landing-news');
+      expect(news).toHaveTextContent(front[lang].news.heading);
+      expect(page.querySelector('.demos-content').lastElementChild).toBe(news);
+    }
+  );
 });
 
 describe('a group closed to visitors', () => {
@@ -193,7 +202,7 @@ describe('the page', () => {
       .filter((list) => !list.startsWith('@'))
       .flatMap((list) => list.split(',').map((s) => s.trim()));
 
-    expect(selectors.length).toBeGreaterThan(10);
+    expect(selectors.length).toBeGreaterThan(5);
     expect(selectors.filter((s) => !/^\.landing(\s|$)/.test(s))).toEqual([]);
   });
 });

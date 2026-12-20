@@ -10,6 +10,7 @@ import en from '../i18n/locales/en.json';
 import es from '../i18n/locales/es.json';
 import ca from '../i18n/locales/ca.json';
 import content from './content/contributing.json';
+import front from './content/landing.json';
 import { externalForms } from './index';
 
 expect.extend(toHaveNoViolations);
@@ -50,20 +51,40 @@ afterEach(() => {
 });
 
 describe('the page to contribute', () => {
-  test.each(ADDRESSES)('%s is the page in %s, with its h1 and its three h2', async (path, lang) => {
-    const copy = content[lang];
-    const { container } = visit(path);
+  test.each(ADDRESSES)(
+    '%s is the page in %s, with its h1 and its h2, the news last',
+    async (path, lang) => {
+      const copy = content[lang];
+      const { container } = visit(path);
 
-    expect(await screen.findByRole('heading', { level: 1, name: copy.heading })).toBeVisible();
-    const h2 = within(container).getAllByRole('heading', { level: 2 });
-    expect(h2.map((node) => node.textContent)).toEqual([
-      copy.helpHeading,
-      copy.codeHeading,
-      copy.writeHeading,
-    ]);
-    expect(screen.getAllByRole('listitem')).toHaveLength(copy.help.length);
-    expect(document.title).toBe(copy.title);
-  });
+      expect(await screen.findByRole('heading', { level: 1, name: copy.heading })).toBeVisible();
+      const h2 = within(container).getAllByRole('heading', { level: 2 });
+      expect(h2.map((node) => node.textContent)).toEqual([
+        copy.helpHeading,
+        copy.codeHeading,
+        copy.writeHeading,
+        front[lang].news.heading,
+      ]);
+      expect(screen.getAllByRole('listitem')).toHaveLength(copy.help.length);
+      expect(document.title).toBe(copy.title);
+    }
+  );
+
+  test.each(ADDRESSES)(
+    '%s: the news come right after the way to write to us',
+    async (path, lang) => {
+      const { container } = visit(path);
+      await screen.findByRole('heading', { level: 1, name: content[lang].heading });
+
+      const sections = [...container.querySelector('.landing-content').children];
+      const write = sections.findIndex(
+        (node) => node.querySelector('h2')?.textContent === content[lang].writeHeading
+      );
+      expect(write).toBeGreaterThan(-1);
+      expect(sections[write + 1]).toHaveClass('landing-news');
+      expect(sections[write + 1]).toBe(sections.at(-1));
+    }
+  );
 
   test.each(ADDRESSES)(
     '%s: the way to write is the contact form on Tally, in a new tab',

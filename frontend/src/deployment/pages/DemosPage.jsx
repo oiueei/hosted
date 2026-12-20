@@ -1,12 +1,11 @@
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import AccountMenu from '../../components/AccountMenu';
-import BackLink from '../../components/BackLink';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { collectionPath } from '../../utils/collectionPath';
+import front from '../content/landing.json';
 import content from '../content/demos.json';
 import landings from '../content/landings.json';
+import { LandingNews, LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
 import './landing.css';
 import './demos.css';
@@ -20,24 +19,17 @@ import './demos.css';
  * whoever comes in to it.
  */
 export default function DemosPage() {
-  const { t } = useTranslation();
   const { lang, prefix } = usePageLang();
   const copy = content[lang];
-  const signedIn = !!localStorage.getItem('userCode');
 
   useDocumentTitle(copy.title);
 
   return (
     <div className="landing demos" lang={lang}>
-      <div className="demos-hero">
-        <div className="landing-col demos-top">
-          {signedIn ? (
-            <BackLink to="/" label={t('common.home')} />
-          ) : (
-            <BackLink to="/login" label={t('verify.goToLogin')} />
-          )}
-          <AccountMenu />
-        </div>
+      <p className="landing-beta">{front[lang].beta}</p>
+
+      <div className="landing-hero demos-hero">
+        <LandingTop front={front[lang]} prefix={prefix} />
         <div className="landing-col">
           <h1>{copy.heading}</h1>
         </div>
@@ -75,6 +67,8 @@ export default function DemosPage() {
             </ul>
           </section>
         ))}
+
+        <LandingNews front={front[lang]} />
       </div>
     </div>
   );

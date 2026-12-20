@@ -4,7 +4,7 @@ import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { externalFormUrl } from '../../utils/externalForms';
 import front from '../content/landing.json';
 import content from '../content/contributing.json';
-import { LandingTop } from './landingParts';
+import { LandingNews, LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
 import './landing.css';
 
@@ -63,6 +63,8 @@ export default function ContributingPage() {
             {copy.button}
           </HdsLink>
         </section>
+
+        <LandingNews front={front[lang]} />
       </div>
     </div>
   );

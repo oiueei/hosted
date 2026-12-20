@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { Link as HdsLink } from 'hds-react';
 import ButtonLink from '../../components/ButtonLink';
 import { externalFormUrl } from '../../utils/externalForms';
 
@@ -85,6 +86,33 @@ export function LandingQuestions({
         )}
         {more.after}
       </p>
+    </section>
+  );
+}
+
+/**
+ * The block that closes the front page, Contribute, the examples and the help page: the list
+ * of news, whose address is typed in a form on another service, so it opens in a new tab.
+ * `front` is the front page's copy in the language on screen.
+ */
+export function LandingNews({ front }) {
+  const { t } = useTranslation();
+  const { news } = front;
+
+  return (
+    <section className="landing-news" aria-labelledby="landing-news-heading">
+      <h2 id="landing-news-heading">{news.heading}</h2>
+      <p>{news.text}</p>
+      <HdsLink
+        href={news.form}
+        target="_blank"
+        rel="noopener noreferrer"
+        useButtonStyles
+        className="landing-btn landing-btn--primary landing-news-btn"
+        aria-label={`${news.button}. ${t('common.opensInNewTab')}`}
+      >
+        {news.button}
+      </HdsLink>
     </section>
   );
 }

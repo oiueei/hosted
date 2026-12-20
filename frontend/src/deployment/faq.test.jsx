@@ -68,13 +68,47 @@ globalThis.fetch = vi.fn(() =>
   Promise.resolve({ ok: false, status: 400, json: () => Promise.resolve({}) })
 );
 
-beforeEach(() => {
+beforeEach(async () => {
   localStorage.clear();
   vi.clearAllMocks();
+  // A page at /es or /ca keeps the app in its language while it is mounted, so what an earlier
+  // test left is put back here, once nothing is mounted.
+  await i18n.changeLanguage('en');
 });
 
 afterEach(async () => {
   await switchLanguage(i18n, 'en');
+});
+
+describe('the help page has the skeleton of the front page', () => {
+  test.each([
+    ['/faq', 'en'],
+    ['/es/faq', 'es'],
+    ['/ca/faq', 'ca'],
+  ])(
+    '%s opens with the beta notice and the three doors, and closes with the news',
+    async (path, lang) => {
+      window.history.pushState({}, '', path);
+      render(<App />);
+      const entries = { en: faqEn, es: faqEs, ca: faqCa }[lang];
+
+      await screen.findByRole('heading', { name: entries[0].q, level: 2 });
+      await settle(globalThis.fetch);
+
+      // The address says the language and the app follows it: let that finish before the test does.
+      await waitFor(() => expect(i18n.language).toBe(lang));
+
+      const page = document.querySelector('.landing');
+      expect(page).toHaveAttribute('lang', lang);
+      expect(page.querySelector('.landing-beta')).toHaveTextContent(front[lang].beta);
+      const doors = page.querySelector('.landing-top-buttons');
+      expect(doors.querySelectorAll('a')).toHaveLength(3);
+      expect(page.querySelector('.landing-hero h1')).toBeInTheDocument();
+      // Its own header, with the way back to the login, is gone: the doors are the front page's.
+      expect(page.querySelector('.back-link')).toBeNull();
+      expect(page.querySelector('.landing-content').lastElementChild).toHaveClass('landing-news');
+    }
+  );
 });
 
 describe('the app serves the help page', () => {

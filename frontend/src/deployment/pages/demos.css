@@ -2,34 +2,9 @@
  * What /demos adds to the front page's stylesheet (`landing.css`), which it wears too.
  * Loaded once, it stays in the document, so every rule hangs from `.landing`.
  */
-.landing .demos-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 80px;
-}
-
-.landing .demos-top .back-link {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 44px;
-  margin: 0;
-  font-size: 16px;
-  text-decoration: none;
-}
-
-/* The account menu's panel hangs from here, as it does from a hero's corner. */
-.landing .demos-top .account-menu {
-  position: relative;
-}
-
-.landing .demos-top .account-menu a {
-  text-decoration: none;
-}
-
+/* The hero is white: the title needs room above and below it, not a wave. */
 .landing .demos-hero h1 {
+  padding-top: 32px;
   padding-bottom: 32px;
 }
 
