@@ -121,7 +121,7 @@ export default function LandingPage() {
       <div className="landing-col landing-content">
         <section>
           <h2>{copy.waysHeading}</h2>
-          <ul className="landing-cards">
+          <ul className="landing-cards landing-cards--ways">
             {copy.ways.map((way) => (
               <li key={way.kind} className="landing-card">
                 <h3>{way.title}</h3>

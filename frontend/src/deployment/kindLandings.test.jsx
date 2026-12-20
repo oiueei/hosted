@@ -119,6 +119,16 @@ describe('the landing of each kind of group', () => {
     }
   );
 
+  test.each(LANDINGS)(
+    'the cards of the %s landing are coloured by their own block',
+    async (id, cards, en) => {
+      const page = await visit(en);
+      const list = page.querySelector('.kind-cards');
+      expect(list).toHaveClass(`kind-cards--${id}`);
+      expect(list.children).toHaveLength(cards);
+    }
+  );
+
   test.each(ADDRESSES)('%s opens the three doors in %s', async (path, lang) => {
     const page = await visit(path);
     const doors = within(page.querySelector('.landing-top-buttons'));

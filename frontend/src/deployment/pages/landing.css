@@ -4,7 +4,16 @@
  * The colours are this page's, not a palette of the app.
  */
 .landing {
-  --landing-card: #f2e3d9;
+  /* One colour per block of cards. */
+  --landing-ways: #f0f0ff;
+  --landing-detail: #dff7eb;
+  --landing-founder: #fff4d4;
+  --landing-give: #f7f2e4;
+  --landing-lend: #ffeee6;
+  --landing-other: #e8f3fc;
+  --landing-orgs: #fff0f7;
+  --landing-contributing: #cffaf1;
+  --landing-demos: #fff9db;
   --landing-engel: #ffe977;
   --landing-tiili: #bd2719;
   --landing-line: #d9d9d9;
@@ -149,7 +158,7 @@
 
 .landing .landing-btn--secondary {
   --background-color: #fff;
-  --background-color-hover: var(--landing-card);
+  --background-color-hover: #eee;
   --background-color-focus: #fff;
   --color: #000;
   --color-hover: #000;
@@ -269,8 +278,37 @@
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  background: var(--landing-card);
+  background: var(--landing-card-color, #fff);
   text-align: center;
+}
+
+/* The colour of each block of cards: the cards read it from their list. */
+.landing .landing-cards--ways {
+  --landing-card-color: var(--landing-ways);
+}
+
+.landing .landing-detail {
+  --landing-card-color: var(--landing-detail);
+}
+
+.landing .kind-cards--give {
+  --landing-card-color: var(--landing-give);
+}
+
+.landing .kind-cards--lend {
+  --landing-card-color: var(--landing-lend);
+}
+
+.landing .kind-cards--other {
+  --landing-card-color: var(--landing-other);
+}
+
+.landing .kind-cards--orgs {
+  --landing-card-color: var(--landing-orgs);
+}
+
+.landing .kind-cards--contributing {
+  --landing-card-color: var(--landing-contributing);
 }
 
 /* The prose and the text of the cards, from the desktop breakpoint. */
@@ -388,7 +426,7 @@
   align-items: flex-start;
   gap: 32px 48px;
   padding: 24px;
-  background: var(--landing-card);
+  background: var(--landing-founder);
 }
 
 @media (min-width: 768px) {
@@ -434,7 +472,7 @@
   align-items: flex-start;
   gap: 16px;
   padding: 24px;
-  background: var(--landing-card);
+  background: var(--landing-founder);
 }
 
 @media (min-width: 768px) {

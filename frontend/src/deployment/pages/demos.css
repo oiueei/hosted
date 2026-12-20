@@ -74,7 +74,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  background: var(--landing-card);
+  background: var(--landing-demos);
 }
 
 .landing .demos-card .landing-btn {
