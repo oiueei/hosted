@@ -154,6 +154,11 @@ describe('the rotating line of the title', () => {
     }
   });
 
+  const mockupShown = () => document.querySelector('img.landing-screens');
+  // The phrases and the mockups of landing.json go in the same order: library, stall, shed,
+  // studio, pool (the van) and swap.
+  const KIND_OF_PHRASE = ['library', 'stall', 'shed', 'studio', 'pool', 'swap'];
+
   test('the title reads the same whatever is shown, and nothing is announced', () => {
     vi.useFakeTimers();
     mount();
@@ -162,28 +167,125 @@ describe('the rotating line of the title', () => {
     advance(3000);
     expect(h1).toHaveAccessibleName(fullName('en'));
     expect(document.querySelector('.landing-rotator')).toHaveAttribute('aria-hidden', 'true');
-    expect(document.querySelector('.landing [aria-live]')).toBeNull();
+    // The turning itself says nothing: the one live region is empty.
+    expect(document.querySelector('.landing [aria-live]').textContent).toBe('');
   });
 
-  test('Pause stops it and shows the six; Play sets it going again', () => {
+  test('the phrase and the mockup change together, in the order of the phrases', () => {
     vi.useFakeTimers();
     mount();
-    const button = screen.getByRole('button', { name: content.en.pause });
-    expect(button).toHaveAttribute('aria-pressed', 'false');
 
-    fireEvent.click(button);
-    expect(button).toHaveAttribute('aria-pressed', 'true');
-    expect(button).toHaveAccessibleName(content.en.play);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('is-paused');
-    advance(9000);
-    expect(shown()).toBe(content.en.phrases[0]);
-
-    fireEvent.click(button);
-    advance(3000);
-    expect(shown()).toBe(content.en.phrases[1]);
+    for (let i = 0; i <= 6; i += 1) {
+      const kind = KIND_OF_PHRASE[i % 6];
+      expect(shown()).toBe(content.en.phrases[i % 6]);
+      expect(mockupShown()).toHaveAccessibleName(content.en.mockups[kind]);
+      expect(mockupShown().getAttribute('src')).toMatch(new RegExp(`${kind}-en\\.webp$`));
+      advance(3000);
+    }
   });
 
-  test('a reader who asked for less motion finds it paused', () => {
+  test('only the mockup on screen has a src', () => {
+    mount();
+
+    expect(
+      document.querySelectorAll('.landing img[src*="mockups"], .landing img[src*=".webp"]')
+    ).toHaveLength(1);
+    expect(document.querySelectorAll('.landing-screens')).toHaveLength(1);
+  });
+
+  test('the next mockup is asked for as soon as the current one shows, not all six at once', () => {
+    vi.useFakeTimers();
+    const asked = [];
+    const RealImage = globalThis.Image;
+    globalThis.Image = class {
+      set src(value) {
+        asked.push(value);
+      }
+    };
+    try {
+      mount();
+      expect(asked).toHaveLength(1);
+      expect(asked[0]).toMatch(/stall-en\.webp$/);
+      advance(3000);
+      expect(asked).toHaveLength(2);
+      expect(asked[1]).toMatch(/shed-en\.webp$/);
+    } finally {
+      globalThis.Image = RealImage;
+    }
+  });
+
+  test('rolling there is only Pause; Pause stops it and offers Next and Play, with one phrase', () => {
+    vi.useFakeTimers();
+    mount();
+    expect(screen.queryByRole('button', { name: content.en.next })).toBeNull();
+    expect(screen.queryByRole('button', { name: content.en.play })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: content.en.pause }));
+
+    expect(screen.queryByRole('button', { name: content.en.pause })).toBeNull();
+    const buttons = screen.getAllByRole('button').map((b) => b.textContent);
+    expect(buttons.indexOf(content.en.next)).toBeGreaterThan(-1);
+    expect(buttons.indexOf(content.en.next)).toBe(buttons.indexOf(content.en.play) - 1);
+    expect(document.querySelectorAll('.landing-phrase.is-current')).toHaveLength(1);
+    advance(9000);
+    expect(shown()).toBe(content.en.phrases[0]);
+  });
+
+  test('Next goes one on, phrase and mockup, stays paused and announces the new phrase', () => {
+    vi.useFakeTimers();
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: content.en.pause }));
+
+    fireEvent.click(screen.getByRole('button', { name: content.en.next }));
+
+    expect(shown()).toBe(content.en.phrases[1]);
+    expect(mockupShown()).toHaveAccessibleName(content.en.mockups.stall);
+    expect(document.querySelector('.landing [aria-live="polite"]').textContent).toBe(
+      content.en.phrases[1]
+    );
+    advance(9000);
+    expect(shown()).toBe(content.en.phrases[1]);
+    expect(screen.getByRole('button', { name: content.en.play })).toBeInTheDocument();
+  });
+
+  test('Next from the last one comes back to the first', () => {
+    vi.useFakeTimers();
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: content.en.pause }));
+    for (let i = 0; i < 6; i += 1)
+      fireEvent.click(screen.getByRole('button', { name: content.en.next }));
+
+    expect(shown()).toBe(content.en.phrases[0]);
+    expect(mockupShown()).toHaveAccessibleName(content.en.mockups.library);
+  });
+
+  test('Play sets it going again, from the phrase it stopped at', () => {
+    vi.useFakeTimers();
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: content.en.pause }));
+    fireEvent.click(screen.getByRole('button', { name: content.en.next }));
+
+    fireEvent.click(screen.getByRole('button', { name: content.en.play }));
+    expect(screen.getByRole('button', { name: content.en.pause })).toBeInTheDocument();
+    expect(document.querySelector('.landing [aria-live]').textContent).toBe('');
+    advance(3000);
+
+    expect(shown()).toBe(content.en.phrases[2]);
+    expect(mockupShown()).toHaveAccessibleName(content.en.mockups.shed);
+  });
+
+  test('the focus follows: Pause to Next, Play to Pause', () => {
+    vi.useFakeTimers();
+    mount();
+
+    fireEvent.click(screen.getByRole('button', { name: content.en.pause }));
+    expect(screen.getByRole('button', { name: content.en.next })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole('button', { name: content.en.play }));
+    expect(screen.getByRole('button', { name: content.en.pause })).toHaveFocus();
+  });
+
+  test('a reader who asked for less motion finds it paused, with Next and Play', () => {
     window.matchMedia = vi.fn((query) => ({
       matches: query === '(prefers-reduced-motion: reduce)',
       addEventListener: () => {},
@@ -192,11 +294,9 @@ describe('the rotating line of the title', () => {
     vi.useFakeTimers();
     mount();
 
-    expect(screen.getByRole('button', { name: content.en.play })).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveClass('is-paused');
+    expect(screen.getByRole('button', { name: content.en.next })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: content.en.play })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: content.en.pause })).toBeNull();
     advance(9000);
     expect(shown()).toBe(content.en.phrases[0]);
   });

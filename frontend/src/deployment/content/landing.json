@@ -21,6 +21,7 @@
     ],
     "pause": "Pause",
     "play": "Play",
+    "next": "Next",
     "mockups": {
       "library": "Lili's library of things: a drill, a steam cleaner and a wooden train set, each with its “Rent” button.",
       "stall": "Lala's stall: a Nordic rug, a tea set and a retro blender at €10, each with its “Buy” button.",
@@ -158,6 +159,7 @@
     ],
     "pause": "Pausa",
     "play": "Reproducir",
+    "next": "Siguiente",
     "mockups": {
       "library": "La biblioteca de cosas de Lili: un taladro, un limpiador de vapor y un circuito de tren de madera, cada uno con su botón «Alquilar».",
       "stall": "El rastrillo de Lala: una alfombra nórdica, un juego de tazas y una batidora retro a 10 €, cada uno con su botón «Comprar».",
@@ -295,6 +297,7 @@
     ],
     "pause": "Pausa",
     "play": "Reprodueix",
+    "next": "Següent",
     "mockups": {
       "library": "La biblioteca de coses de Lili: un trepant, un netejador de vapor i un circuit de tren de fusta, cadascun amb el seu botó «Llogar».",
       "stall": "La paradeta de la Lala: una catifa nòrdica, un joc de tasses i una batedora retro a 10 €, cadascun amb el seu botó «Comprar».",

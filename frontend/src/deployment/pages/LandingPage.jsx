@@ -1,7 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Link as HdsLink, IconPlaybackPause, IconPlaybackPlay } from 'hds-react';
+import {
+  Button,
+  Link as HdsLink,
+  IconPlaybackNext,
+  IconPlaybackPause,
+  IconPlaybackPlay,
+} from 'hds-react';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import content from '../content/landing.json';
@@ -24,21 +30,37 @@ const MOCKUP_SIZE = { width: 976, height: 856 };
 const mockupUrl = (kind, lang, suffix = '') =>
   MOCKUP_FILES[`../assets/mockups/${kind}-${lang}${suffix}.webp`];
 
+// The kind of group each phrase of `phrases` (content/landing.json) talks about, in the order
+// of that list: the phrase and the mockup on screen are always the same index of both. If
+// the phrases are reordered, this list is reordered with them.
+const PHRASE_KINDS = ['library', 'stall', 'shed', 'studio', 'pool', 'swap'];
+
 const reducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
 /**
- * The title, whose middle line goes through the six kinds of group.
+ * The title, whose last line goes through the six kinds of group, and the mockup of the
+ * one it names.
  *
- * The `<h1>` reads as one stable sentence (the first phrase, `sr-only`): the rotating
- * ones are hidden from assistive technology and never announced. All six sit in one grid
- * cell, so the line keeps the height of the longest one of the language on screen and
- * nothing below moves. Paused, they are all shown, one under another; a reader who asked
- * for less motion starts there.
+ * The `<h1>` reads as one stable sentence (the lead and the first phrase, `sr-only`): the
+ * rotating phrases are hidden from assistive technology and never announced by the turning
+ * itself. All six sit in one grid cell, so the line keeps the height of the longest one of
+ * the language on screen and nothing below moves. Rolling, the only button is Pause; paused,
+ * there is one phrase with its mockup, and the buttons are Next (one step on, still paused)
+ * and Play. Going on by hand is announced, in a polite live region, with the new phrase. A
+ * reader who asked for less motion starts paused.
+ *
+ * Only the mockup on screen has a `src`; the next one is fetched when the current one
+ * appears, so it is there before its turn.
  */
-function RotatingTitle({ copy }) {
+function RotatingHero({ copy, lang }) {
   const [paused, setPaused] = useState(reducedMotion);
   const [current, setCurrent] = useState(0);
+  const [announced, setAnnounced] = useState('');
+  const nextButton = useRef(null);
+  const pauseButton = useRef(null);
+  // Where the focus goes once the buttons have changed: the one that was pressed is gone.
+  const focusAfter = useRef(null);
   const count = copy.phrases.length;
 
   useEffect(() => {
@@ -47,35 +69,97 @@ function RotatingTitle({ copy }) {
     return () => clearInterval(timer);
   }, [paused, count]);
 
+  useEffect(() => {
+    const following = PHRASE_KINDS[(current + 1) % count];
+    const image = new Image();
+    image.srcset = `${mockupUrl(following, lang)} 1x, ${mockupUrl(following, lang, '@2x')} 2x`;
+    image.src = mockupUrl(following, lang);
+  }, [current, count, lang]);
+
+  useEffect(() => {
+    const target = focusAfter.current;
+    focusAfter.current = null;
+    (target === 'next' ? nextButton : target === 'pause' ? pauseButton : null)?.current?.focus();
+  }, [paused]);
+
+  const pause = () => {
+    focusAfter.current = 'next';
+    setPaused(true);
+  };
+  const play = () => {
+    focusAfter.current = 'pause';
+    setAnnounced('');
+    setPaused(false);
+  };
+  const next = () => {
+    const following = (current + 1) % count;
+    setCurrent(following);
+    setAnnounced(copy.phrases[following]);
+  };
+
+  const kind = PHRASE_KINDS[current];
+
   return (
-    <div className="landing-col landing-title-wrap">
-      <h1 id="landing-title" className={`landing-title${paused ? ' is-paused' : ''}`}>
-        {copy.h1.lead} <span className="sr-only">{copy.phrases[0]}</span>{' '}
-        <span className="landing-rotator" aria-hidden="true">
-          {copy.phrases.map((phrase, i) => (
-            <span key={phrase} className={`landing-phrase${i === current ? ' is-current' : ''}`}>
-              {phrase}
-            </span>
-          ))}
-        </span>
-      </h1>
-      <Button
-        variant="supplementary"
-        className="landing-pause"
-        iconStart={
-          paused ? (
-            <IconPlaybackPlay aria-hidden="true" />
+    <>
+      <div className="landing-col landing-title-wrap">
+        <h1 id="landing-title" className="landing-title">
+          {copy.h1.lead} <span className="sr-only">{copy.phrases[0]}</span>{' '}
+          <span className="landing-rotator" aria-hidden="true">
+            {copy.phrases.map((phrase, i) => (
+              <span key={phrase} className={`landing-phrase${i === current ? ' is-current' : ''}`}>
+                {phrase}
+              </span>
+            ))}
+          </span>
+        </h1>
+        <div className="landing-controls">
+          {paused ? (
+            <>
+              <Button
+                ref={nextButton}
+                variant="supplementary"
+                className="landing-pause"
+                iconStart={<IconPlaybackNext aria-hidden="true" />}
+                onClick={next}
+              >
+                {copy.next}
+              </Button>
+              <Button
+                variant="supplementary"
+                className="landing-pause"
+                iconStart={<IconPlaybackPlay aria-hidden="true" />}
+                onClick={play}
+              >
+                {copy.play}
+              </Button>
+            </>
           ) : (
-            <IconPlaybackPause aria-hidden="true" />
-          )
-        }
-        aria-controls="landing-title"
-        aria-pressed={paused}
-        onClick={() => setPaused((was) => !was)}
-      >
-        {paused ? copy.play : copy.pause}
-      </Button>
-    </div>
+            <Button
+              ref={pauseButton}
+              variant="supplementary"
+              className="landing-pause"
+              iconStart={<IconPlaybackPause aria-hidden="true" />}
+              onClick={pause}
+            >
+              {copy.pause}
+            </Button>
+          )}
+        </div>
+        <div className="sr-only" aria-live="polite">
+          {announced}
+        </div>
+      </div>
+      <div className="landing-col">
+        <img
+          className="landing-screens"
+          src={mockupUrl(kind, lang)}
+          srcSet={`${mockupUrl(kind, lang)} 1x, ${mockupUrl(kind, lang, '@2x')} 2x`}
+          alt={copy.mockups[kind]}
+          width={MOCKUP_SIZE.width}
+          height={MOCKUP_SIZE.height}
+        />
+      </div>
+    </>
   );
 }
 
@@ -100,17 +184,7 @@ export default function LandingPage() {
 
       <div className="landing-hero">
         <LandingTop front={copy} prefix={prefix} />
-        <RotatingTitle copy={copy} />
-        <div className="landing-col">
-          <img
-            className="landing-screens"
-            src={mockupUrl('library', lang)}
-            srcSet={`${mockupUrl('library', lang)} 1x, ${mockupUrl('library', lang, '@2x')} 2x`}
-            alt={copy.mockups.library}
-            width={MOCKUP_SIZE.width}
-            height={MOCKUP_SIZE.height}
-          />
-        </div>
+        <RotatingHero copy={copy} lang={lang} />
       </div>
 
       <div className="landing-col landing-content">

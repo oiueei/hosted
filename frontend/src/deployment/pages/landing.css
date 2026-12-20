@@ -198,25 +198,22 @@
   opacity: 1;
 }
 
-.landing .landing-title.is-paused .landing-rotator {
-  display: block;
-}
-
-.landing .landing-title.is-paused .landing-phrase {
-  display: block;
-  opacity: 1;
-  transition: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .landing .landing-phrase {
     transition: none;
   }
 }
 
+.landing .landing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
 .landing .landing-pause {
   --color: #000;
-  margin-top: 16px;
 }
 
 .landing .landing-screens {
