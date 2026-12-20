@@ -1,4 +1,4 @@
-import { Koros, Link as HdsLink } from 'hds-react';
+import { Link as HdsLink } from 'hds-react';
 import { useTranslation } from 'react-i18next';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { externalFormUrl } from '../../utils/externalForms';
@@ -30,7 +30,6 @@ export default function ContributingPage() {
           <h1>{copy.heading}</h1>
           <p className="kind-intro">{copy.intro}</p>
         </div>
-        <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
       </div>
 
       <div className="landing-col landing-content kind-content contributing-content">

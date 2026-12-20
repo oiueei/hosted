@@ -1,4 +1,3 @@
-import { Koros } from 'hds-react';
 import { useLocation } from 'react-router';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import front from '../content/landing.json';
@@ -42,7 +41,6 @@ export default function KindLandingPage() {
           <h1>{copy.h1}</h1>
           {copy.intro && <p className="kind-intro">{copy.intro}</p>}
         </div>
-        <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
       </div>
 
       <div className="landing-col landing-content kind-content">

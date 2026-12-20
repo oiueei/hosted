@@ -11,7 +11,7 @@ import { externalFormUrl } from '../../utils/externalForms';
  */
 export function LandingTop({ front, prefix }) {
   return (
-    <div className="landing-col landing-top">
+    <div className="landing-top">
       <span className="landing-logo" role="img" aria-label="OIUEEI" />
       <div className="landing-top-buttons">
         <ButtonLink to="/login" className="landing-btn landing-btn--secondary">

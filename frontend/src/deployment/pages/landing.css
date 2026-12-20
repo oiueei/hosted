@@ -4,7 +4,6 @@
  * The colours are this page's, not a palette of the app.
  */
 .landing {
-  --landing-tan: #d4a27f;
   --landing-card: #f2e3d9;
   --landing-engel: #ffe977;
   --landing-tiili: #bd2719;
@@ -61,21 +60,22 @@
 
 @media (min-width: 1248px) {
   .landing h1 {
-    font-size: 48px;
-    line-height: 1;
+    font-size: 64px;
+    line-height: 1.2;
     letter-spacing: -1px;
   }
 
   .landing h2 {
-    font-size: 32px;
+    font-size: 40px;
     line-height: 1.2;
     letter-spacing: -0.4px;
   }
 
   .landing h3 {
-    font-size: 24px;
+    font-size: 27px;
     line-height: 1.2;
     letter-spacing: -0.2px;
+    font-weight: 700;
   }
 }
 
@@ -100,15 +100,20 @@
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
 .landing .landing-hero {
   padding-top: 24px;
-  background: var(--landing-tan);
+  background: #fff;
 }
 
+/* The top bar runs the whole width of the page: the logo on the left, the doors on the right. */
 .landing .landing-top {
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .landing .landing-logo {
@@ -213,10 +218,6 @@
   margin: 32px auto 0;
 }
 
-.landing .landing-koro {
-  display: block;
-}
-
 /* ── Content ──────────────────────────────────────────────────────────────── */
 .landing .landing-content {
   display: flex;
@@ -272,6 +273,15 @@
   text-align: center;
 }
 
+/* The prose and the text of the cards, from the desktop breakpoint. */
+@media (min-width: 992px) {
+  .landing .landing-prose,
+  .landing .landing-card p {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+}
+
 /* ── The landing of a kind of group ───────────────────────────────────────── */
 .landing .kind-title {
   padding-top: 32px;
@@ -284,7 +294,7 @@
   margin: 16px auto 0;
 }
 
-/* The wave's own height is the space above the first heading. */
+/* The hero's own bottom padding is the space above the first heading. */
 .landing .kind-content {
   padding-top: 0;
 }

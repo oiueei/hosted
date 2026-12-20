@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Link as HdsLink, IconPlaybackPause, IconPlaybackPlay, Koros } from 'hds-react';
+import { Button, Link as HdsLink, IconPlaybackPause, IconPlaybackPlay } from 'hds-react';
 import ButtonLink from '../../components/ButtonLink';
 import useDocumentTitle from '../../hooks/useDocumentTitle';
 import content from '../content/landing.json';
@@ -116,7 +116,6 @@ export default function LandingPage() {
             height={SCREENS[lang].height}
           />
         </div>
-        <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
       </div>
 
       <div className="landing-col landing-content">

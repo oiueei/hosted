@@ -2,10 +2,6 @@
  * What /demos adds to the front page's stylesheet (`landing.css`), which it wears too.
  * Loaded once, it stays in the document, so every rule hangs from `.landing`.
  */
-.landing .demos-hero {
-  background: var(--landing-tan);
-}
-
 .landing .demos-top {
   display: flex;
   align-items: center;
@@ -41,7 +37,7 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  /* The wave's own height is the space above the first line. */
+  /* The hero's own bottom padding is the space above the first line. */
   padding-top: 0;
   padding-bottom: 64px;
 }

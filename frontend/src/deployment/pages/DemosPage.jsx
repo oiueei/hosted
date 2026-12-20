@@ -1,4 +1,3 @@
-import { Koros } from 'hds-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import AccountMenu from '../../components/AccountMenu';
@@ -42,7 +41,6 @@ export default function DemosPage() {
         <div className="landing-col">
           <h1>{copy.heading}</h1>
         </div>
-        <Koros className="landing-koro" type="basic" style={{ fill: '#fff' }} />
       </div>
 
       <div className="landing-col demos-content">
