@@ -78,4 +78,6 @@
 
 .landing .demos-card .landing-btn {
   justify-content: center;
+  /* In a row, every button ends at the same distance from the card's bottom edge. */
+  margin-top: auto;
 }

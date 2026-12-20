@@ -11,6 +11,7 @@ import es from '../i18n/locales/es.json';
 import ca from '../i18n/locales/ca.json';
 import content from './content/demos.json';
 import { nestedTabStops } from '../test/nestedInteractive';
+import { declared, rulesIn } from '../test/cssRules';
 
 expect.extend(toHaveNoViolations);
 window.scrollTo = vi.fn();
@@ -167,6 +168,19 @@ describe('the page', () => {
     expect(shape(content.es)).toEqual(shape(content.en));
     expect(shape(content.ca)).toEqual(shape(content.en));
     expect(Object.keys(content.en.cards)).toHaveLength(10);
+  });
+
+  test('each card is a column that pushes its button to the bottom, 24px from the edge', () => {
+    const sheet = readFileSync('src/deployment/pages/demos.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const card = rulesIn(sheet, '.landing .demos-card')[0];
+    expect(declared(card, 'display')).toBe('flex');
+    expect(declared(card, 'flex-direction')).toBe('column');
+    expect(declared(card, 'padding')).toBe('24px');
+    const button = rulesIn(sheet, '.landing .demos-card .landing-btn')[0];
+    expect(declared(button, 'margin-top')).toBe('auto');
   });
 
   test('its stylesheet hangs every rule from .landing: it stays loaded once the reader moves on', () => {
