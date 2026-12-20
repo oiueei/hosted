@@ -448,3 +448,21 @@ describe('the links of a page in one language stay in it', () => {
     expect(page.querySelector('a[href="/faq"], a[href="/popin"]')).toBeNull();
   });
 });
+
+describe('the rows of cards', () => {
+  const read = (name) =>
+    readFileSync(`src/deployment/pages/${name}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  test.each([
+    ['landing.css', '.landing .landing-cards'],
+    ['landing.css', '.landing .kind-cards'],
+    ['demos.css', '.landing .demos-cards'],
+  ])('%s does not shrink the cards of %s to their own height', (file, selector) => {
+    // A row of the grid is as tall as its tallest card only while the grid does not align
+    // its items to the start.
+    const alignments = rulesIn(read(file), selector)
+      .map((body) => declared(body, 'align-items'))
+      .filter(Boolean);
+    expect(alignments.filter((value) => value !== 'stretch')).toEqual([]);
+  });
+});

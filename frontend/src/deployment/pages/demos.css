@@ -50,7 +50,6 @@
 .landing .demos-cards {
   display: grid;
   grid-template-columns: 1fr;
-  align-items: start;
   gap: 24px;
   margin: 0;
   padding: 0;
