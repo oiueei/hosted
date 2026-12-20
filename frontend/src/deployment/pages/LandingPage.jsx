@@ -8,25 +8,21 @@ import content from '../content/landing.json';
 import landings from '../content/landings.json';
 import contributing from '../content/contributing.json';
 import founderPhoto from '../assets/carlos-alberto.jpg';
-import screensCa from '../assets/landing-screens-ca.webp';
-import screensCa2x from '../assets/landing-screens-ca@2x.webp';
-import screensEn from '../assets/landing-screens-en.webp';
-import screensEn2x from '../assets/landing-screens-en@2x.webp';
-import screensEs from '../assets/landing-screens-es.webp';
-import screensEs2x from '../assets/landing-screens-es@2x.webp';
 import { LandingQuestions, LandingTop } from './landingParts';
 import usePageLang from './usePageLang';
 import './landing.css';
 
 const ROTATION_MS = 3000;
 
-// The app's own screens, one picture per language, at one and two pixels per CSS pixel.
-// The height is the 1x file's, so nothing moves while it loads.
-const SCREENS = {
-  en: { x1: screensEn, x2: screensEn2x, height: 576 },
-  es: { x1: screensEs, x2: screensEs2x, height: 587 },
-  ca: { x1: screensCa, x2: screensCa2x, height: 587 },
-};
+// The mockups of the six kinds of group, as `{kind}-{lang}.webp` and, at two pixels per CSS
+// pixel, `{kind}-{lang}@2x.webp`: 976 by 856 CSS pixels, so nothing moves while one loads.
+const MOCKUP_FILES = import.meta.glob('../assets/mockups/*.webp', {
+  eager: true,
+  import: 'default',
+});
+const MOCKUP_SIZE = { width: 976, height: 856 };
+const mockupUrl = (kind, lang, suffix = '') =>
+  MOCKUP_FILES[`../assets/mockups/${kind}-${lang}${suffix}.webp`];
 
 const reducedMotion = () =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -108,11 +104,11 @@ export default function LandingPage() {
         <div className="landing-col">
           <img
             className="landing-screens"
-            src={SCREENS[lang].x1}
-            srcSet={`${SCREENS[lang].x1} 1x, ${SCREENS[lang].x2} 2x`}
-            alt={copy.screensAlt}
-            width="848"
-            height={SCREENS[lang].height}
+            src={mockupUrl('library', lang)}
+            srcSet={`${mockupUrl('library', lang)} 1x, ${mockupUrl('library', lang, '@2x')} 2x`}
+            alt={copy.mockups.library}
+            width={MOCKUP_SIZE.width}
+            height={MOCKUP_SIZE.height}
           />
         </div>
       </div>

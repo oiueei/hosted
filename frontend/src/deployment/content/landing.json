@@ -21,7 +21,14 @@
     ],
     "pause": "Pause",
     "play": "Play",
-    "screensAlt": "Screens of OIUEEI: a library of things, a bakery, a makerspace and a group's appearance settings.",
+    "mockups": {
+      "library": "Lili's library of things: a drill, a steam cleaner and a wooden train set, each with its “Rent” button.",
+      "stall": "Lala's stall: a Nordic rug, a tea set and a retro blender at €10, each with its “Buy” button.",
+      "shed": "Lulu's space: a meeting room, a 3D printer and a portable CNC router, each with its “Book” button.",
+      "studio": "Lala's bakery: cream and pistachio buns, sugar rosquillas and a lemon cake, each with its “Order” button.",
+      "pool": "The co-op's van and drone: a van, a drone and a set of photography gear, each with its “Book” button.",
+      "swap": "Lili's swap: a folding bike, a denim jacket and a bird board game, each with its “I want to swap” button."
+    },
     "waysHeading": "Six ways to share: from a library of things to second-hand",
     "ways": [
       {
@@ -151,7 +158,14 @@
     ],
     "pause": "Pausa",
     "play": "Reproducir",
-    "screensAlt": "Pantallas de OIUEEI: una biblioteca de cosas, un obrador, un taller y los ajustes de apariencia de un grupo.",
+    "mockups": {
+      "library": "La biblioteca de cosas de Lili: un taladro, un limpiador de vapor y un circuito de tren de madera, cada uno con su botón «Alquilar».",
+      "stall": "El rastrillo de Lala: una alfombra nórdica, un juego de tazas y una batidora retro a 10 €, cada uno con su botón «Comprar».",
+      "shed": "El espacio de Lulu: una sala de reuniones, una impresora 3D y una fresadora CNC portátil, cada uno con su botón «Reservar».",
+      "studio": "El obrador de Lala: bollos de crema y pistacho, rosquillas de azúcar y un bizcocho de limón, cada uno con su botón «Encargar».",
+      "pool": "La furgoneta y el dron de la coopi: una furgoneta, un dron y un equipo de fotografía, cada uno con su botón «Reservar».",
+      "swap": "El trueque de Lili: una bici plegable, una chaqueta vaquera y un juego de mesa de pájaros, cada uno con su botón «Quiero intercambiar»."
+    },
     "waysHeading": "Seis maneras de compartir: de la biblioteca de cosas a la segunda mano",
     "ways": [
       {
@@ -281,7 +295,14 @@
     ],
     "pause": "Pausa",
     "play": "Reprodueix",
-    "screensAlt": "Pantalles d'OIUEEI: una biblioteca de coses, un obrador, un taller i els ajustos d'aparença d'un grup.",
+    "mockups": {
+      "library": "La biblioteca de coses de Lili: un trepant, un netejador de vapor i un circuit de tren de fusta, cadascun amb el seu botó «Llogar».",
+      "stall": "La paradeta de la Lala: una catifa nòrdica, un joc de tasses i una batedora retro a 10 €, cadascun amb el seu botó «Comprar».",
+      "shed": "L'espai de la Lulu: una sala de reunions, una impressora 3D i una fresadora CNC portàtil, cadascun amb el seu botó «Reservar».",
+      "studio": "L'obrador de la Lala: brioixos de crema i pistatx, rosquilles de sucre i un pa de pessic italià de llimona, cadascun amb el seu botó «Encarregar».",
+      "pool": "La furgoneta i el dron de la coope: una furgoneta, un dron i un equip de fotografia, cadascun amb el seu botó «Reservar».",
+      "swap": "El bescanvi de la Lili: una bici plegable, una jaqueta texana i un joc de taula d'ocells, cadascun amb el seu botó «Vull intercanviar»."
+    },
     "waysHeading": "Sis maneres de compartir: de la biblioteca de coses a la segona mà",
     "ways": [
       {

@@ -251,7 +251,7 @@ describe('what the page says', () => {
     expect(write).toHaveAttribute('target', '_blank');
 
     expect(screen.getByRole('img', { name: content.en.founder.photoAlt })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: content.en.screensAlt })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: content.en.mockups.library })).toBeInTheDocument();
   });
 
   // The addresses are written out, as in the test of those pages.
@@ -342,56 +342,70 @@ describe('the grid of the four cards that lead further', () => {
   });
 });
 
-describe('the screens', () => {
+const KINDS = ['library', 'stall', 'shed', 'studio', 'pool', 'swap'];
+
+describe('the mockups', () => {
+  // cwebp writes a picture with transparency as an extended file (`VP8X`), whose header
+  // holds the width and the height, each one less, in three bytes.
+  const size = (name) => {
+    const file = readFileSync(`src/deployment/assets/mockups/${name}.webp`);
+    expect(file.toString('ascii', 12, 16)).toBe('VP8X');
+    return [file.readUIntLE(24, 3) + 1, file.readUIntLE(27, 3) + 1];
+  };
+
+  test.each(['en', 'es', 'ca'])('%s has a description of each of the six mockups', (lang) => {
+    expect(Object.keys(content[lang].mockups)).toEqual(KINDS);
+    for (const kind of KINDS) expect(content[lang].mockups[kind].length).toBeGreaterThan(40);
+  });
+
   test.each([
     ['/about', 'en'],
     ['/es', 'es'],
     ['/ca', 'ca'],
-  ])('%s shows the picture and the words of its language', async (path, lang) => {
-    visit(path);
-    await title();
-
-    const screens = await screen.findByRole('img', { name: content[lang].screensAlt });
-    expect(screens.getAttribute('src')).toMatch(new RegExp(`landing-screens-${lang}\\.webp$`));
-    const set = screens.getAttribute('srcset').split(', ');
-    expect(set).toHaveLength(2);
-    expect(set[0]).toMatch(new RegExp(`landing-screens-${lang}\\.webp 1x$`));
-    expect(set[1]).toMatch(new RegExp(`landing-screens-${lang}(@|%40)2x\\.webp 2x$`));
-  });
-
-  test.each(['en', 'es', 'ca'])(
-    '%s declares the size of its 1x file, so nothing moves while it loads',
-    async (lang) => {
-      // cwebp writes a picture with transparency as an extended file (`VP8X`), whose
-      // header holds the width and the height, each one less, in three bytes.
-      const size = (name) => {
-        const file = readFileSync(`src/deployment/assets/${name}.webp`);
-        expect(file.toString('ascii', 12, 16)).toBe('VP8X');
-        return [file.readUIntLE(24, 3) + 1, file.readUIntLE(27, 3) + 1];
-      };
-      const [width, height] = size(`landing-screens-${lang}`);
-      visit(lang === 'en' ? '/about' : `/${lang}`);
+  ])(
+    '%s shows a mockup of its language, at one and two pixels per CSS pixel',
+    async (path, lang) => {
+      visit(path);
       await title();
 
-      const screens = await screen.findByRole('img', { name: content[lang].screensAlt });
-      expect(screens).toHaveAttribute('width', String(width));
-      expect(screens).toHaveAttribute('height', String(height));
-      expect(size(`landing-screens-${lang}@2x`)[0]).toBe(width * 2);
+      const mockup = await screen.findByRole('img', { name: content[lang].mockups.library });
+      expect(mockup.getAttribute('src')).toMatch(new RegExp(`library-${lang}\\.webp$`));
+      const set = mockup.getAttribute('srcset').split(', ');
+      expect(set).toHaveLength(2);
+      expect(set[0]).toMatch(new RegExp(`library-${lang}\\.webp 1x$`));
+      expect(set[1]).toMatch(new RegExp(`library-${lang}(@|%40)2x\\.webp 2x$`));
     }
   );
 
-  // The first one was taken from a mock-up with real people's data in it, and the PNGs
-  // that followed weigh five times what the WebP files do: neither is kept as a fallback.
-  test('the screens are kept as WebP only', () => {
-    const pictures = readdirSync('src/deployment/assets').filter((name) =>
-      name.startsWith('landing-screens')
-    );
+  test.each(KINDS.flatMap((kind) => ['en', 'es', 'ca'].map((lang) => [kind, lang])))(
+    'the %s mockup in %s is 976 by 856 and its 2x file twice that',
+    (kind, lang) => {
+      expect(size(`${kind}-${lang}`)).toEqual([976, 856]);
+      expect(size(`${kind}-${lang}@2x`)).toEqual([1952, 1712]);
+    }
+  );
 
-    expect(pictures.sort()).toEqual(
-      ['ca', 'en', 'es']
-        .flatMap((lang) => [`landing-screens-${lang}.webp`, `landing-screens-${lang}@2x.webp`])
-        .sort()
+  test('the page declares the size of the 1x file, so nothing moves while it loads', async () => {
+    visit('/about');
+    await title();
+
+    const mockup = await screen.findByRole('img', { name: content.en.mockups.library });
+    expect(mockup).toHaveAttribute('width', '976');
+    expect(mockup).toHaveAttribute('height', '856');
+  });
+
+  // The old pictures of the app's screens were replaced by these, and PNGs weigh five times
+  // what WebP files do: only WebP is kept.
+  test('the mockups are kept as WebP only, and the old screens are gone', () => {
+    const files = readdirSync('src/deployment/assets/mockups').sort();
+    expect(files).toEqual(
+      KINDS.flatMap((kind) =>
+        ['ca', 'en', 'es'].flatMap((lang) => [`${kind}-${lang}.webp`, `${kind}-${lang}@2x.webp`])
+      ).sort()
     );
+    expect(
+      readdirSync('src/deployment/assets').filter((n) => n.startsWith('landing-screens'))
+    ).toEqual([]);
   });
 });
 
