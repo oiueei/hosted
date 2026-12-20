@@ -590,3 +590,40 @@ describe('the rows of cards', () => {
     expect(alignments.filter((value) => value !== 'stretch')).toEqual([]);
   });
 });
+
+describe('the news block', () => {
+  const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    ''
+  );
+  const bodies = (selector) => rulesIn(sheet, selector);
+
+  test('sits on the page itself: no background and no padding, at any width', () => {
+    const box = bodies('.landing .landing-news');
+    expect(box.length).toBeGreaterThan(0);
+    for (const body of box) {
+      expect(declared(body, 'background')).toBeFalsy();
+      expect(declared(body, 'background-color')).toBeFalsy();
+      expect(declared(body, 'padding')).toBeFalsy();
+    }
+  });
+
+  test('centres the title, the text and the button', () => {
+    const box = bodies('.landing .landing-news').map((b) => declared(b, 'align-items'));
+    expect(box).toContain('center');
+    const text = bodies('.landing .landing-news h2').concat(bodies('.landing .landing-news p'));
+    expect(text.map((b) => declared(b, 'text-align')).filter(Boolean)).toEqual(
+      Array(2).fill('center')
+    );
+  });
+
+  test('sizes the title like a card heading on desktop and the text at 18/28', () => {
+    const title = bodies('.landing .landing-news h2').find((b) => declared(b, 'font-size'));
+    expect(declared(title, 'font-size')).toBe('27px');
+    expect(declared(title, 'font-weight')).toBe('700');
+    expect(declared(title, 'line-height')).toBe('1.2');
+    const text = bodies('.landing .landing-news p').find((b) => declared(b, 'font-size'));
+    expect(declared(text, 'font-size')).toBe('18px');
+    expect(declared(text, 'line-height')).toBe('28px');
+  });
+});
