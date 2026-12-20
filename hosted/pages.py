@@ -124,7 +124,7 @@ def _details(copy, landings, lang):
 
 def _body(copy, demos_path, details, lang):
     """The front page's text, in the order the SPA paints it."""
-    title = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
+    title = f"{copy['h1']['lead']} {copy['phrases'][0]}"
     ways = "".join(
         f"<h3>{escape(way['title'])}</h3>{_paragraph(way['text'])}" for way in copy["ways"]
     )

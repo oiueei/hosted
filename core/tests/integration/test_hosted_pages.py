@@ -167,7 +167,7 @@ class TestEachAddress:
         text = _root(_get(path))
         copy = COPY[lang]
 
-        h1 = f"{copy['h1']['lead']} {copy['phrases'][0]} {copy['h1']['tail']}"
+        h1 = f"{copy['h1']['lead']} {copy['phrases'][0]}"
         assert f"<h1>{escape(h1)}</h1>" in text
         for heading in (
             copy["waysHeading"],

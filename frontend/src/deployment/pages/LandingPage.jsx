@@ -61,8 +61,7 @@ function RotatingTitle({ copy }) {
               {phrase}
             </span>
           ))}
-        </span>{' '}
-        {copy.h1.tail}
+        </span>
       </h1>
       <Button
         variant="supplementary"

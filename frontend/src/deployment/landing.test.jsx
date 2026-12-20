@@ -52,8 +52,7 @@ const visit = (path) => {
 };
 
 const title = () => screen.findByRole('heading', { level: 1 });
-const fullName = (lang) =>
-  `${content[lang].h1.lead} ${content[lang].phrases[0]} ${content[lang].h1.tail}`;
+const fullName = (lang) => `${content[lang].h1.lead} ${content[lang].phrases[0]}`;
 
 describe('the front page is at /, /es and /ca, and at /about', () => {
   test('it is what this deployment shows a visitor at /', () => {
@@ -205,14 +204,25 @@ describe('the rotating line of the title', () => {
 
 describe('what the page says', () => {
   test.each([
-    ['es', 'una biblioteca de cosas para prestar o alquilar,'],
-    ['ca', 'una biblioteca de coses per prestar o llogar,'],
-    ['en', 'a library of things to lend or rent out,'],
+    ['es', 'una biblioteca de cosas para prestar o alquilar…'],
+    ['ca', 'una biblioteca de coses per prestar o llogar…'],
+    ['en', 'a library of things to lend or rent out…'],
   ])('the library of things comes first in %s', (lang, phrase) => {
     // The first phrase is the whole title for whoever cannot see it turn.
     expect(content[lang].phrases[0]).toBe(phrase);
     expect(content[lang].ways.map((way) => way.kind).slice(0, 2)).toEqual(['LIBRARY', 'STALL']);
   });
+
+  test.each(['es', 'ca', 'en'])(
+    'the title is one lead and phrases that each end in an ellipsis, in %s',
+    (lang) => {
+      expect(Object.keys(content[lang].h1)).toEqual(['lead']);
+      for (const phrase of content[lang].phrases) {
+        expect(phrase.endsWith('\u2026')).toBe(true);
+        expect(phrase).not.toMatch(/[,.]$/);
+      }
+    }
+  );
 
   test('six ways, three questions with the first open, and who to write to', async () => {
     visit('/about');

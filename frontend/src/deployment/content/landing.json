@@ -9,16 +9,15 @@
       "try": "Try it free →"
     },
     "h1": {
-      "lead": "Share what you have with the people around you:",
-      "tail": "then invite the people you trust."
+      "lead": "Share belongings with the people you trust around you:"
     },
     "phrases": [
-      "a library of things to lend or rent out,",
-      "a stall to give away or sell,",
-      "a shed to book by days or hours,",
-      "a studio that takes orders,",
-      "a van the group shares,",
-      "a swap with no money involved,"
+      "a library of things to lend or rent out…",
+      "a stall to give away or sell…",
+      "a shed to book by days or hours…",
+      "a studio that takes orders…",
+      "a van the group shares…",
+      "a swap with no money involved…"
     ],
     "pause": "Pause",
     "play": "Play",
@@ -140,16 +139,15 @@
       "try": "Pruébalo gratis →"
     },
     "h1": {
-      "lead": "Comparte lo que tienes con la gente que te rodea:",
-      "tail": "y luego invita a la gente de confianza."
+      "lead": "Comparte tus cosas con la gente de confianza que te rodea:"
     },
     "phrases": [
-      "una biblioteca de cosas para prestar o alquilar,",
-      "un rastrillo para regalar o vender,",
-      "un taller para reservar por días u horas,",
-      "un obrador que acepta encargos,",
-      "una furgoneta que comparte el grupo,",
-      "un trueque sin dinero de por medio,"
+      "una biblioteca de cosas para prestar o alquilar…",
+      "un rastrillo para regalar o vender…",
+      "un taller para reservar por días u horas…",
+      "un obrador que acepta encargos…",
+      "una furgoneta que comparte el grupo…",
+      "un trueque sin dinero de por medio…"
     ],
     "pause": "Pausa",
     "play": "Reproducir",
@@ -271,16 +269,15 @@
       "try": "Prova-ho gratis →"
     },
     "h1": {
-      "lead": "Comparteix el que tens amb la gent del teu voltant:",
-      "tail": "i després convida la gent de confiança."
+      "lead": "Comparteix les teves coses amb la gent de confiança que t'envolta:"
     },
     "phrases": [
-      "una biblioteca de coses per prestar o llogar,",
-      "una paradeta per regalar o vendre,",
-      "un taller per reservar per dies o hores,",
-      "un obrador que accepta encàrrecs,",
-      "una furgoneta que comparteix el grup,",
-      "un bescanvi sense diners pel mig,"
+      "una biblioteca de coses per prestar o llogar…",
+      "una paradeta per regalar o vendre…",
+      "un taller per reservar per dies o hores…",
+      "un obrador que accepta encàrrecs…",
+      "una furgoneta que comparteix el grup…",
+      "un bescanvi sense diners pel mig…"
     ],
     "pause": "Pausa",
     "play": "Reprodueix",
