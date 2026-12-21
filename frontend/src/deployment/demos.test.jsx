@@ -116,6 +116,22 @@ describe.each([
     }
   });
 
+  test('only the block with four groups takes the four-column class', async () => {
+    await visit(path);
+
+    const lists = [...document.querySelectorAll('.demos-block')].map((node) =>
+      node.querySelector('ul')
+    );
+    for (const [i, block] of content.blocks.entries()) {
+      const list = lists[i];
+      expect(list).toHaveClass('demos-cards');
+      expect(list.classList.contains('demos-cards--four')).toBe(block.groups.length === 4);
+    }
+    expect(document.querySelectorAll('.demos-cards--four')).toHaveLength(1);
+    expect(document.querySelector('.demos-cards--four li')).not.toBeNull();
+    expect(document.querySelectorAll('.demos-cards--four li')).toHaveLength(4);
+  });
+
   test('each card leads to its group', async () => {
     await visit(path);
 
@@ -223,6 +239,38 @@ describe('the page', () => {
         'center'
       );
     expect(sheet).not.toMatch(/text-align:\s*left/);
+  });
+
+  test('a block of four is two columns from 768px and four from 1248px, and the others keep three', () => {
+    const sheet = readFileSync('src/deployment/pages/demos.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const inMedia = (query) => {
+      const blocks = sheet
+        .split('@media ')
+        .filter((block) => block.startsWith(`${query} {`))
+        .filter((block) => block.split('\n}\n')[0].includes('demos-cards--four'));
+      expect(blocks).toHaveLength(1);
+      return blocks[0].split('\n}\n')[0];
+    };
+    const four = (block) => rulesIn(block, '.landing .demos-cards--four');
+    expect(
+      four(inMedia('(min-width: 768px)')).map((b) => declared(b, 'grid-template-columns'))
+    ).toEqual(['repeat(2, 1fr)']);
+    expect(
+      four(inMedia('(min-width: 1248px)')).map((b) => declared(b, 'grid-template-columns'))
+    ).toEqual(['repeat(4, 1fr)']);
+    // No rule of its own at 992px or at the base: the one of 768px has to win there, so it comes
+    // after the rules of three.
+    expect(four(sheet)).toHaveLength(2);
+    expect(sheet.indexOf('.demos-cards--four')).toBeGreaterThan(
+      sheet.lastIndexOf('repeat(3, 1fr)')
+    );
+    // The rules of three are still the ones of `.demos-cards` alone.
+    expect(
+      rulesIn(sheet, '.landing .demos-cards').map((b) => declared(b, 'grid-template-columns'))
+    ).toEqual(['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']);
   });
 
   test('its stylesheet hangs every rule from .landing: it stays loaded once the reader moves on', () => {

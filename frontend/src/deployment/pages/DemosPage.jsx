@@ -43,7 +43,7 @@ export default function DemosPage() {
             <h2>
               <Link to={landings.pages[block.id].paths[lang]}>{copy.blocks[block.id]}</Link>
             </h2>
-            <ul className="demos-cards">
+            <ul className={`demos-cards${block.groups.length === 4 ? ' demos-cards--four' : ''}`}>
               {block.groups.map(({ code, kind, open }) => {
                 const card = copy.cards[code];
                 const titleId = `demo-${code}`;

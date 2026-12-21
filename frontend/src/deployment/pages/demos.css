@@ -48,6 +48,21 @@
   }
 }
 
+/* A block of four: two and two from 768px, and four in a row from 1248px. In three columns the
+   fourth card would stand alone, and at 992px four would be about 218px wide each. It comes
+   after the rules of three, with the same weight, so from 992px it wins over them. */
+@media (min-width: 768px) {
+  .landing .demos-cards--four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1248px) {
+  .landing .demos-cards--four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 .landing .demos-card {
   display: flex;
   flex-direction: column;
