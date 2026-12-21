@@ -373,6 +373,10 @@
   padding-top: 0;
 }
 
+.landing .kind-cards .landing-card {
+  justify-content: center;
+}
+
 .landing .kind-cards p {
   font-size: 20px;
   line-height: 1.5;

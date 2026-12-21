@@ -134,6 +134,19 @@ describe('the landing of each kind of group', () => {
     }
   );
 
+  test('the text of a box sits in the vertical middle of it, on the kind pages only', () => {
+    const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const [rule] = rulesIn(sheet, '.landing .kind-cards .landing-card');
+    expect(declared(rule, 'justify-content')).toBe('center');
+    // The boxes of the front page keep their text at the top, as in Figma.
+    for (const body of rulesIn(sheet, '.landing .landing-cards--ways .landing-card'))
+      expect(declared(body, 'justify-content')).toBeUndefined();
+    expect(sheet).not.toMatch(/landing-cards--ways[^{}]*\{[^}]*justify-content/);
+  });
+
   test('the lead heading is painted in the red of the rotating phrase', () => {
     const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
       /\/\*[\s\S]*?\*\//g,
