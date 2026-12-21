@@ -67,6 +67,64 @@
     "commitment": "OIUEEI runs without ads and without third-party analytics: nobody tracks you while you use it. Your data is not the product: it is never sold or handed over. When you ask for something, your name and email reach only whoever runs it. You won't see a cookie banner: there is nothing to consent to, and you don't have to take our word for it — you can check. Your data is stored on European servers (Ireland and Germany); who handles it, one by one, is in the privacy notice. OIUEEI's code is open source under the EUPL-1.2, a strong copyleft licence. The project lives on GitHub, where ideas, issues and collaboration are welcome.",
     "howHeading": "How it works",
     "how": "It's simple. Someone starts a group of things or resources, on their own or with a team. They decide whether only they add things or every member can, and whether the group is open to anyone or only to the people they invite. OIUEEI is made for groups of people who trust each other: a co-op, the neighbours, a group of friends. Your people, giving things a second life — sharing them, lending them, making them.",
+    "control": {
+      "heading": "You're in full control of everything in your groups",
+      "alt": "OIUEEI's menus, with thirteen options marked from A to M: A My profile, B My requests, C General, D Appearance, E Notifications, F The group's welcome document (PDF), G Add several at once (CSV), H My organisation, I Invite many at once (CSV), J Google Calendar synch, K Download the stats (CSV), L Download the whole collection (JSON) and M WhatsApp.",
+      "items": [
+        {
+          "letter": "A",
+          "text": "lists your groups and lets you shape your public profile, choose your preferred language and set up the notifications you want to receive."
+        },
+        {
+          "letter": "B",
+          "text": "brings the requests from the members of all your groups together in one place."
+        },
+        {
+          "letter": "C",
+          "text": "sets whether the group is public or private and who can post: just you and your co-organisers, or every member."
+        },
+        {
+          "letter": "D",
+          "text": "customises the group's image, colours and tags, the link to your website and how the group's name appears in its web address."
+        },
+        {
+          "letter": "E",
+          "text": "sets up the notifications the group sends, chooses its languages and customises the emails members receive."
+        },
+        {
+          "letter": "F",
+          "text": "adds a welcome document with the group's rules, emailed automatically to every new member when they join."
+        },
+        {
+          "letter": "G",
+          "text": "besides adding things one by one, lets you upload them in bulk, in several languages and with their photos."
+        },
+        {
+          "letter": "H",
+          "text": "presents your organisation, with contact details, a logo or corporate image, and pickup points."
+        },
+        {
+          "letter": "I",
+          "text": "besides inviting people one by one, lets you invite many members at once in one click."
+        },
+        {
+          "letter": "J",
+          "text": "for groups with calendar bookings, syncs the group's bookings with your Google Calendar automatically."
+        },
+        {
+          "letter": "K",
+          "text": "downloads the data of recent months: how the number of members has changed, the bookings made and the rest of the group's activity."
+        },
+        {
+          "letter": "L",
+          "text": "lets organisers download all their group's data. It's a guarantee that the data belongs to the people who run the group, not to OIUEEI."
+        },
+        {
+          "letter": "M",
+          "text": "one more way to share and promote your groups: sends a cover image and a link on WhatsApp to invite your circle of trust."
+        }
+      ]
+    },
     "detailHeading": "See it in detail",
     "details": [
       {
@@ -204,6 +262,64 @@
     "commitment": "OIUEEI funciona sin anuncios y sin analíticas de terceros: nadie te rastrea mientras la usas. Tus datos no son el producto: no se venden ni se ceden. Cuando pides algo, tu nombre y tu correo llegan solo a quien lo gestiona. No verás un banner de cookies: no hay nada que consentir, y no hace falta que te fíes de nuestra palabra — puedes comprobarlo. Tus datos se guardan en servidores europeos (Irlanda y Alemania); quién los trata, uno por uno, lo tienes en el aviso de privacidad. El código de OIUEEI es abierto, bajo la licencia EUPL-1.2, un copyleft fuerte. El proyecto vive en GitHub: ideas, propuestas y colaboración, allí.",
     "howHeading": "Cómo funciona",
     "how": "Es sencillo. Alguien abre un grupo de cosas o recursos, por su cuenta o con un equipo. Decide si las cosas las añade solo quien lo abre o cualquier miembro, y si el grupo está abierto a todo el mundo o solo a quien invite. OIUEEI está hecho para grupos de confianza: una cooperativa, los vecinos, un grupo de amigos. Tu gente, dando una segunda vida a las cosas — compartiéndolas, prestándolas, haciéndolas.",
+    "control": {
+      "heading": "Tienes total control de todo en tus grupos",
+      "alt": "Los menús de OIUEEI, con trece opciones marcadas de la A a la M: A Mi perfil, B Mis solicitudes, C General, D Apariencia, E Notificaciones, F Documento de bienvenida del grupo (PDF), G Añadir varios a la vez (CSV), H Mi entidad, I Invitar a varios a la vez (CSV), J Conectar con Google Calendar, K Descargar las estadísticas (CSV), L Descargar la colección entera (JSON) y M WhatsApp.",
+      "items": [
+        {
+          "letter": "A",
+          "text": "lista tus grupos y permite personalizar tu presencia pública, elegir tu idioma preferido y configurar las notificaciones que quieres recibir."
+        },
+        {
+          "letter": "B",
+          "text": "centraliza en un solo lugar la gestión de las solicitudes de los miembros de todos tus grupos."
+        },
+        {
+          "letter": "C",
+          "text": "define si el grupo es público o privado y quién puede publicar contenido: solo tú y los colaboradores, o todos los miembros."
+        },
+        {
+          "letter": "D",
+          "text": "personaliza la imagen del grupo, los colores, las etiquetas, el enlace a vuestra página web y cómo aparece el nombre del grupo en la URL."
+        },
+        {
+          "letter": "E",
+          "text": "configura las notificaciones que envía el grupo, define sus idiomas y personaliza los emails que reciben los miembros."
+        },
+        {
+          "letter": "F",
+          "text": "permite una presentación con las normas del grupo que se envía automáticamente por email a cada nuevo miembro cuando se inscribe."
+        },
+        {
+          "letter": "G",
+          "text": "además de subir los contenidos uno a uno, permite cargarlos en bloque, en distintos idiomas y con sus imágenes."
+        },
+        {
+          "letter": "H",
+          "text": "sirve para presentar la organización, con datos de contacto, logotipo o imagen corporativa y puntos de recogida."
+        },
+        {
+          "letter": "I",
+          "text": "además de invitar personas una a una, permite invitar a varios miembros en lote con un solo clic."
+        },
+        {
+          "letter": "J",
+          "text": "para los grupos que tienen reservas con calendario, sincroniza automáticamente las reservas del grupo con tu calendario de Google."
+        },
+        {
+          "letter": "K",
+          "text": "descarga los datos de los últimos meses: evolución del número de miembros, reservas realizadas y el resto de actividad del grupo."
+        },
+        {
+          "letter": "L",
+          "text": "permite a los gestores descargar todos los datos de su grupo. Es una garantía de que los datos pertenecen a los dinamizadores, no a OIUEEI."
+        },
+        {
+          "letter": "M",
+          "text": "una forma más de compartir y promocionar los grupos: envía al WhatsApp una portada y un enlace para invitar a tu círculo de confianza."
+        }
+      ]
+    },
     "detailHeading": "Míralo en detalle",
     "details": [
       {
@@ -341,6 +457,64 @@
     "commitment": "OIUEEI funciona sense anuncis i sense analítiques de tercers: ningú no et rastreja mentre la fas servir. Les teves dades no són el producte: no es venen ni se cedeixen. Quan demanes alguna cosa, el teu nom i el teu correu arriben només a qui la gestiona. No veuràs cap bàner de galetes: no hi ha res a consentir, i no cal que et refiïs de la nostra paraula — ho pots comprovar. Les teves dades es guarden en servidors europeus (Irlanda i Alemanya); qui les tracta, un per un, ho tens a l'avís de privacitat. El codi d'OIUEEI és obert, sota la llicència EUPL-1.2, un copyleft fort. El projecte viu a GitHub: idees, propostes i col·laboració, allà.",
     "howHeading": "Com funciona",
     "how": "És senzill. Algú obre un grup de coses o recursos, pel seu compte o amb un equip. Decideix si les coses les afegeix només qui l'obre o qualsevol membre, i si el grup és obert a tothom o només a qui convidi. OIUEEI està fet per a grups de confiança: una cooperativa, els veïns, una colla d'amics. La teva gent, donant una segona vida a les coses — compartint-les, prestant-les, fent-les.",
+    "control": {
+      "heading": "Tens el control total de tot als teus grups",
+      "alt": "Els menús d'OIUEEI, amb tretze opcions marcades de la A a la M: A El meu perfil, B Les meves sol·licituds, C General, D Aparença, E Notificacions, F Document de benvinguda del grup (PDF), G Afegir-ne uns quants alhora (CSV), H La meva entitat, I Convidar-ne diversos alhora (CSV), J Connectar amb Google Calendar, K Descarregar les estadístiques (CSV), L Descarregar tota la col·lecció (JSON) i M WhatsApp.",
+      "items": [
+        {
+          "letter": "A",
+          "text": "llista els teus grups i permet personalitzar la teva presència pública, triar el teu idioma preferit i configurar les notificacions que vols rebre."
+        },
+        {
+          "letter": "B",
+          "text": "centralitza en un sol lloc la gestió de les sol·licituds dels membres de tots els teus grups."
+        },
+        {
+          "letter": "C",
+          "text": "defineix si el grup és públic o privat i qui pot publicar contingut: només tu i els col·laboradors, o tots els membres."
+        },
+        {
+          "letter": "D",
+          "text": "personalitza la imatge del grup, els colors, les etiquetes, l'enllaç a la vostra pàgina web i com apareix el nom del grup a l'URL."
+        },
+        {
+          "letter": "E",
+          "text": "configura les notificacions que envia el grup, defineix els seus idiomes i personalitza els correus que reben els membres."
+        },
+        {
+          "letter": "F",
+          "text": "permet una presentació amb les normes del grup que s'envia automàticament per correu a cada membre nou quan s'hi inscriu."
+        },
+        {
+          "letter": "G",
+          "text": "a més de pujar els continguts un a un, permet carregar-los en bloc, en diferents idiomes i amb les seves imatges."
+        },
+        {
+          "letter": "H",
+          "text": "serveix per presentar l'organització, amb dades de contacte, logotip o imatge corporativa i punts de recollida."
+        },
+        {
+          "letter": "I",
+          "text": "a més de convidar persones una a una, permet convidar diversos membres alhora amb un sol clic."
+        },
+        {
+          "letter": "J",
+          "text": "per als grups que tenen reserves amb calendari, sincronitza automàticament les reserves del grup amb el teu calendari de Google."
+        },
+        {
+          "letter": "K",
+          "text": "descarrega les dades dels darrers mesos: evolució del nombre de membres, reserves fetes i la resta d'activitat del grup."
+        },
+        {
+          "letter": "L",
+          "text": "permet als gestors descarregar totes les dades del seu grup. És una garantia que les dades pertanyen als dinamitzadors, no a OIUEEI."
+        },
+        {
+          "letter": "M",
+          "text": "una manera més de compartir i promocionar els grups: envia al WhatsApp una portada i un enllaç per convidar el teu cercle de confiança."
+        }
+      ]
+    },
     "detailHeading": "Mira-ho en detall",
     "details": [
       {

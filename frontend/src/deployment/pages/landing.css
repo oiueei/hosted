@@ -317,6 +317,35 @@
   }
 }
 
+/* ── The control block: heading, the menus' picture and the list of what each option does ── */
+.landing .landing-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.landing .landing-control > h2 {
+  margin: 0;
+}
+
+.landing .landing-control-image {
+  display: block;
+  width: 100%;
+  max-width: 976px;
+  height: auto;
+}
+
+.landing .landing-control-list {
+  width: 100%;
+  max-width: 868px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  text-align: left;
+}
+
 /* ── The landing of a kind of group ───────────────────────────────────────── */
 .landing .kind-title {
   padding-top: 32px;

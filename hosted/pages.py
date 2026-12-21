@@ -128,6 +128,11 @@ def _body(copy, demos_path, details, lang):
     ways = "".join(
         f"<h3>{escape(way['title'])}</h3>{_paragraph(way['text'])}" for way in copy["ways"]
     )
+    control = copy["control"]
+    options = "".join(
+        f"<li><strong>{escape(item['letter'])}:</strong> {escape(item['text'])}</li>"
+        for item in control["items"]
+    )
     founder = copy["founder"]
     return "".join(
         [
@@ -141,6 +146,7 @@ def _body(copy, demos_path, details, lang):
             f"<p>{escape(copy['commitment'])} {_contributing_link(lang)}</p>",
             f"<h2>{escape(copy['howHeading'])}</h2>",
             _paragraph(copy["how"]),
+            f"<h2>{escape(control['heading'])}</h2><ul>{options}</ul>",
             details,
             _questions(copy, copy["questions"], lang),
             f"<h2>{escape(founder['heading'])}</h2>",

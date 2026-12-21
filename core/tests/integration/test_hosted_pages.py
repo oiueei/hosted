@@ -189,6 +189,27 @@ class TestEachAddress:
         for href in ("/login", demos, DOOR[lang], HELP[lang], "/legal"):
             assert f'<a href="{href}">' in text
 
+    def test_the_thirteen_options_come_between_how_it_works_and_the_details(
+        self, built, path, lang
+    ):
+        text = _root(_get(path))
+        copy = COPY[lang]
+        control = copy["control"]
+
+        assert [item["letter"] for item in control["items"]] == list("ABCDEFGHIJKLM")
+        options = "".join(
+            f"<li><strong>{item['letter']}:</strong> {escape(item['text'])}</li>"
+            for item in control["items"]
+        )
+        block = f"<h2>{escape(control['heading'])}</h2><ul>{options}</ul>"
+        assert block in text
+        assert (
+            text.index(escape(copy["how"]))
+            < text.index(block)
+            < text.index(f"<h2>{escape(copy['detailHeading'])}</h2>")
+        )
+        assert "<img" not in block
+
     def test_the_founders_closing_and_signature_are_one_paragraph(self, built, path, lang):
         text = _root(_get(path))
         founder = COPY[lang]["founder"]

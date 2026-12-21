@@ -20,6 +20,16 @@ const MOCKUP_FILES = import.meta.glob('../assets/mockups/*.webp', {
   import: 'default',
 });
 const MOCKUP_SIZE = { width: 976, height: 856 };
+
+// The menus with their thirteen options marked A to M, as `az-{lang}.webp` and `az-{lang}@2x.webp`.
+// Each language has its own height, and it is declared so the page does not move while one loads.
+const AZ_FILES = import.meta.glob('../assets/az/*.webp', { eager: true, import: 'default' });
+const AZ_SIZE = {
+  es: { width: 976, height: 432 },
+  en: { width: 976, height: 479 },
+  ca: { width: 976, height: 430 },
+};
+const azUrl = (lang, suffix = '') => AZ_FILES[`../assets/az/az-${lang}${suffix}.webp`];
 const mockupUrl = (kind, lang, suffix = '') =>
   MOCKUP_FILES[`../assets/mockups/${kind}-${lang}${suffix}.webp`];
 
@@ -202,6 +212,26 @@ export default function LandingPage() {
         <section>
           <h2>{copy.howHeading}</h2>
           <p className="landing-prose">{copy.how}</p>
+        </section>
+
+        <section className="landing-control">
+          <h2>{copy.control.heading}</h2>
+          <img
+            className="landing-control-image"
+            src={azUrl(lang)}
+            srcSet={`${azUrl(lang)} 1x, ${azUrl(lang, '@2x')} 2x`}
+            alt={copy.control.alt}
+            width={AZ_SIZE[lang].width}
+            height={AZ_SIZE[lang].height}
+            loading="lazy"
+          />
+          <ul className="landing-control-list">
+            {copy.control.items.map((item) => (
+              <li key={item.letter}>
+                <strong>{item.letter}:</strong> {item.text}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>

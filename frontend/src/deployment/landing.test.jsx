@@ -198,7 +198,9 @@ describe('the rotating line of the title', () => {
     mount();
 
     expect(
-      document.querySelectorAll('.landing img[src*="mockups"], .landing img[src*=".webp"]')
+      document.querySelectorAll(
+        '.landing img[src*="mockups"], .landing img[src*=".webp"]:not(.landing-control-image)'
+      )
     ).toHaveLength(1);
     expect(document.querySelectorAll('.landing-screens')).toHaveLength(1);
   });
@@ -686,4 +688,73 @@ describe('the news block', () => {
     expect(declared(text, 'font-size')).toBe('18px');
     expect(declared(text, 'line-height')).toBe('28px');
   });
+});
+
+describe('the block of the thirteen options', () => {
+  const size = (name) => {
+    const file = readFileSync(`src/deployment/assets/az/${name}.webp`);
+    expect(file.toString('ascii', 12, 16)).toBe('VP8X');
+    return [file.readUIntLE(24, 3) + 1, file.readUIntLE(27, 3) + 1];
+  };
+  const HEIGHT = { es: 432, en: 479, ca: 430 };
+  const PAGES = [
+    ['/about', 'en'],
+    ['/es', 'es'],
+    ['/ca', 'ca'],
+  ];
+
+  test.each(PAGES)('%s sits between how it works and the details', async (path, lang) => {
+    visit(path);
+    await title();
+    const headings = [...document.querySelectorAll('.landing h2')].map((h) => h.textContent);
+    const at = (text) => headings.indexOf(text);
+    expect(at(content[lang].control.heading)).toBeGreaterThan(-1);
+    expect(at(content[lang].howHeading) + 1).toBe(at(content[lang].control.heading));
+    expect(at(content[lang].control.heading) + 1).toBe(at(content[lang].detailHeading));
+  });
+
+  test.each(PAGES)('%s lists the letters A to M, each in bold, in %s', async (path, lang) => {
+    visit(path);
+    await title();
+    const items = [...document.querySelectorAll('.landing-control-list li')];
+    expect(items.map((li) => li.querySelector('strong').textContent)).toEqual(
+      'ABCDEFGHIJKLM'.split('').map((letter) => `${letter}:`)
+    );
+    items.forEach((li, i) => {
+      expect(li.textContent).toBe(
+        `${content[lang].control.items[i].letter}: ${content[lang].control.items[i].text}`
+      );
+    });
+  });
+
+  test.each(PAGES)(
+    '%s loads the picture of its language lazily, with its size and an alt',
+    async (path, lang) => {
+      visit(path);
+      await title();
+      const image = await screen.findByRole('img', { name: content[lang].control.alt });
+      expect(image.getAttribute('src')).toMatch(new RegExp(`az-${lang}\\.webp$`));
+      expect(image.getAttribute('srcset')).toMatch(new RegExp(`az-${lang}(@|%40)2x\\.webp 2x$`));
+      expect(image).toHaveAttribute('loading', 'lazy');
+      expect(image).toHaveAttribute('width', '976');
+      expect(image).toHaveAttribute('height', String(HEIGHT[lang]));
+    }
+  );
+
+  test.each(['es', 'en', 'ca'])('the %s files are 976 wide and twice that at 2x', (lang) => {
+    expect(size(`az-${lang}`)).toEqual([976, HEIGHT[lang]]);
+    const [width, height] = size(`az-${lang}@2x`);
+    expect(width).toBe(1952);
+    expect(Math.abs(height - 2 * HEIGHT[lang])).toBeLessThanOrEqual(1);
+  });
+
+  test.each(['es', 'en', 'ca'])(
+    'has a heading, a description and thirteen options in %s',
+    (lang) => {
+      const { heading, alt, items } = content[lang].control;
+      expect(heading.length).toBeGreaterThan(10);
+      expect(alt.length).toBeGreaterThan(100);
+      expect(items.map((item) => item.letter).join('')).toBe('ABCDEFGHIJKLM');
+    }
+  );
 });
