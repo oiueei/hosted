@@ -214,7 +214,7 @@ class TestEachAddress:
         text = _root(_get(path))
         founder = COPY[lang]["founder"]
 
-        assert len(founder["paragraphs"]) == 2
+        assert len(founder["paragraphs"]) == 1
         assert (
             f"<p><strong>{escape(founder['closing'])}</strong><br>{escape(founder['signature'])}</p>"
         ) in text

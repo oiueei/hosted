@@ -320,12 +320,12 @@ describe("the founder's note", () => {
     ''
   );
 
-  test.each(['en', 'es', 'ca'])('has two paragraphs and a closing line, in %s', async (lang) => {
+  test.each(['en', 'es', 'ca'])('has one paragraph and a closing line, in %s', async (lang) => {
     visit(lang === 'en' ? '/about' : `/${lang}`);
     await waitFor(async () => expect(await title()).toHaveAccessibleName(fullName(lang)));
     const text = document.querySelector('.landing-founder-text');
     const { paragraphs, closing, signature } = content[lang].founder;
-    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs).toHaveLength(1);
     expect(
       [...text.querySelectorAll('p:not(.landing-founder-closing)')].map((p) => p.textContent)
     ).toEqual(paragraphs);
@@ -337,8 +337,31 @@ describe("the founder's note", () => {
     expect(br.previousSibling).toBe(last.querySelector('strong'));
     expect(br.nextSibling.textContent).toBe(signature);
     expect(last.textContent).toBe(`${closing}${signature}`);
-    expect(text.querySelectorAll('p')).toHaveLength(3);
+    expect(text.querySelectorAll('p')).toHaveLength(2);
   });
+
+  // The two paragraphs the note had, word for word, written here so that a lost word shows.
+  const BEFORE = {
+    en: [
+      'I started OIUEEI a few months ago, first at night and at weekends, and in recent months full time.',
+      "Fifteen years ago I watched a TED talk where the speaker said that people don't want a drill: they want a hole in the wall. The idea stayed with me. Working with Claude Code let me finally build it. It is online now as an open-source app anyone can host, and as this hosted version, where your group is up and running in ten minutes without you having to worry about a thing.",
+    ],
+    es: [
+      'Empecé OIUEEI hace unos meses, primero de noche y los fines de semana, y los últimos meses a tiempo completo.',
+      'Hace quince años vi una charla TED en la que decían que la gente no quiere un taladro: quiere un agujero en la pared. La idea se me quedó. Trabajar con Claude Code me ha permitido construirla por fin. Ya está en línea como app de código abierto que cualquiera puede alojar, y como esta versión alojada, donde tu grupo está en marcha en diez minutos sin que tengas que preocuparte de nada.',
+    ],
+    ca: [
+      'Vaig començar OIUEEI fa uns mesos, primer de nit i els caps de setmana, i els darrers mesos a temps complet.',
+      "Fa quinze anys vaig veure una xerrada TED en què deien que la gent no vol un trepant: vol un forat a la paret. La idea se'm va quedar. Treballar amb Claude Code m'ha permès construir-la per fi. Ja és en línia com a app de codi obert que qualsevol pot allotjar, i com aquesta versió allotjada, on el teu grup funciona en deu minuts sense que t'hagis de preocupar de res.",
+    ],
+  };
+
+  test.each(['en', 'es', 'ca'])(
+    'the paragraph is the former two joined by a space, in %s',
+    (lang) => {
+      expect(content[lang].founder.paragraphs).toEqual([BEFORE[lang].join(' ')]);
+    }
+  );
 
   test('sets the title at 27/700 and the text at 18/28, the closing at 19/28', () => {
     const title = rulesIn(sheet, '.landing .landing-founder-text h2').find((b) =>
