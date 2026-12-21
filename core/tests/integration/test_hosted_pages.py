@@ -462,7 +462,7 @@ def test_no_address_has_a_title_too_short_or_too_long_for_a_search_result():
         ),
         (
             "/es",
-            "Seis maneras de compartir: de la biblioteca de cosas a la segunda mano",
+            "Seis maneras de compartir: de la biblioteca a la segunda mano",
             "Prestar o alquilar",
         ),
         (

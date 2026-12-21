@@ -313,10 +313,22 @@ describe('the rotating line of the title', () => {
 });
 
 describe('what the page says', () => {
+  test('the Spanish heading of the ways fits one line, and the other two keep theirs', () => {
+    expect(content.es.waysHeading).toBe(
+      'Seis maneras de compartir: de la biblioteca a la segunda mano'
+    );
+    expect(content.en.waysHeading).toBe(
+      'Six ways to share: from a library of things to second-hand'
+    );
+    expect(content.ca.waysHeading).toBe(
+      'Sis maneres de compartir: de la biblioteca de coses a la segona mà'
+    );
+  });
+
   test.each([
-    ['es', 'una biblioteca de cosas para prestar o alquilar…'],
-    ['ca', 'una biblioteca de coses per prestar o llogar…'],
-    ['en', 'a library of things to lend or rent out…'],
+    ['es', 'una biblioteca de cosas…'],
+    ['ca', 'una biblioteca de coses…'],
+    ['en', 'a library of things…'],
   ])('the library of things comes first in %s', (lang, phrase) => {
     // The first phrase is the whole title for whoever cannot see it turn.
     expect(content[lang].phrases[0]).toBe(phrase);
