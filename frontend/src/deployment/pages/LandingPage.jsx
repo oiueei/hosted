@@ -22,7 +22,9 @@ const MOCKUP_FILES = import.meta.glob('../assets/mockups/*.webp', {
 const MOCKUP_SIZE = { width: 976, height: 856 };
 
 // The menus with their thirteen options marked A to M, as `az-{lang}.webp` and `az-{lang}@2x.webp`.
-// Each language has its own height, and it is declared so the page does not move while one loads.
+// The three come out at one scale, a third of their sources (the one of the block in Figma): the
+// same height and, because the menus are longer in Spanish and Catalan, a width each. The size
+// is declared so the page does not move while one loads.
 const AZ_FILES = import.meta.glob('../assets/az/*.webp', { eager: true, import: 'default' });
 const AZ_SIZE = {
   es: { width: 1062, height: 470 },
