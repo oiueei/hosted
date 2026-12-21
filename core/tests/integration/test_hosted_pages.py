@@ -315,11 +315,11 @@ OTHER_H1 = [
     ),
     (
         "/es/reservar-encargar-compartir",
-        "Cada grupo comparte a su manera: en OIUEEI hay un modelo que encaja con el tuyo.",
+        "Cada grupo comparte a su manera: OIUEEI tiene un modelo para el tuyo.",
     ),
     (
         "/ca/reservar-encarregar-compartir",
-        "Cada grup comparteix a la seva manera: a OIUEEI hi ha un model que encaixa amb el teu.",
+        "Cada grup comparteix a la seva manera: OIUEEI té un model per al teu.",
     ),
 ]
 

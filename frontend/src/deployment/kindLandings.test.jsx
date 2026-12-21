@@ -447,28 +447,28 @@ describe('the boxes of the library of things', () => {
       returns:
         '¿Se pasó la fecha? Márcalo como devuelto, o mándale un recordatorio con un clic que, si nadie lo tiene pedido, le da unos días más.',
       terms:
-        'Tus condiciones de uso, a la vista: las de la biblioteca y las de cada cosa. Y si quieres, quien pide prestado acepta las de la biblioteca antes de llevárselo, y queda anotado qué versión aceptó.',
+        'Tus condiciones de uso, a la vista: las de la biblioteca y las de cada cosa. Si quieres, quien pide prestado acepta las de la biblioteca, y queda anotado.',
     },
     en: {
       returns:
         'Past the return date? Mark it as returned, or send a reminder in one click that, if nobody else has asked for it, gives them a few more days.',
       terms:
-        "Your terms of use, in plain sight: the library's and each thing's. And if you like, borrowers accept the library's before they take anything, and each loan records which version they accepted.",
+        "Your terms of use, in plain sight: the library's and each thing's. If you like, borrowers accept the library's, and it's on record.",
     },
     ca: {
       returns:
         "S'ha passat la data? Marca-ho com a retornat, o envia-li un recordatori amb un clic que, si ningú més ho ha demanat, li dona uns dies més.",
       terms:
-        "Les teves condicions d'ús, a la vista: les de la biblioteca i les de cada cosa. I si vols, qui demana en préstec accepta les de la biblioteca abans d'endur-s'ho, i queda anotat quina versió va acceptar.",
+        "Les teves condicions d'ús, a la vista: les de la biblioteca i les de cada cosa. Si vols, qui demana en préstec accepta les de la biblioteca, i queda anotat.",
     },
   };
 
   // The box of the community library and the page to donate, as it is now (it took the place of
   // the old one, the eighth of the ten, and the two boxes before it moved it to the tenth).
   const DONATIONS = {
-    es: '¿Te quieren donar cosas? Activa la página «Donar cosas» y explica qué aceptas y cómo hacerlas llegar. Y si lo prefieres, haz una biblioteca comunitaria, donde cada miembro presta las suyas.',
-    en: 'Neighbours offering you things? Turn on the ‘Donate things’ page and say what you accept and how to get it to you. And if you prefer, make it a community library, where every member lends their own.',
-    ca: 'Et volen donar coses? Activa la pàgina «Donar coses» i explica què acceptes i com fer-les arribar. I si ho prefereixes, fes una biblioteca comunitària, on cada membre presta les seves.',
+    es: '¿Te quieren donar cosas? Activa la página «Donar cosas» y explica qué aceptas. O haz una biblioteca comunitaria, donde cada miembro presta las suyas.',
+    en: 'Neighbours offering you things? Turn on the ‘Donate things’ page and say what you accept. Or make it a community library, where every member lends their own.',
+    ca: 'Et volen donar coses? Activa la pàgina «Donar coses» i explica què acceptes. O fes una biblioteca comunitària, on cada membre presta les seves.',
   };
 
   test.each(['es', 'en', 'ca'])('%s has the donations box in the place of the old one', (lang) => {
@@ -569,12 +569,12 @@ describe('the title of the page to book, order, share or swap', () => {
     [
       '/es/reservar-encargar-compartir',
       'es',
-      'Cada grupo comparte a su manera: en OIUEEI hay un modelo que encaja con el tuyo.',
+      'Cada grupo comparte a su manera: OIUEEI tiene un modelo para el tuyo.',
     ],
     [
       '/ca/reservar-encarregar-compartir',
       'ca',
-      'Cada grup comparteix a la seva manera: a OIUEEI hi ha un model que encaixa amb el teu.',
+      'Cada grup comparteix a la seva manera: OIUEEI té un model per al teu.',
     ],
   ];
 

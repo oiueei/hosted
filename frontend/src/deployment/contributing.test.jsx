@@ -175,21 +175,21 @@ describe('the boxes of the page to contribute', () => {
   const BEFORE = {
     es: [
       'Pruébalo con tu grupo y cuéntanos qué falla o qué se entiende mal. Lo que más nos enseña es un grupo de verdad.',
-      'Accesibilidad: si usas un lector de pantalla o navegas con el teclado, cada cosa que no funcione es un fallo que queremos arreglar.',
+      'Accesibilidad: si usas un lector de pantalla o el teclado, cada cosa que no funcione es un fallo que queremos arreglar.',
       'Idiomas: corregir el catalán, el castellano o el inglés, o traer un idioma nuevo.',
       'Diseño: propuestas para que una pantalla se entienda mejor.',
       'Cuéntanos tu caso: si montas una biblioteca de cosas, un obrador o un trueque, cómo te va es la mejor guía.',
     ],
     en: [
       'Try it with your group and tell us what breaks or what is unclear. What teaches us most is a real group.',
-      'Accessibility: if you use a screen reader or get around with the keyboard, everything that does not work is a problem we want to fix.',
+      'Accessibility: if you use a screen reader or the keyboard, everything that does not work is a problem we want to fix.',
       'Languages: correcting the Catalan, Spanish or English, or bringing a new language.',
       'Design: proposals to make a screen easier to understand.',
       'Tell us your case: if you are setting up a library of things, a studio or a swap, how it goes for you is the best guide.',
     ],
     ca: [
       "Prova'l amb el teu grup i explica'ns què falla o què no s'entén. El que més ens ensenya és un grup de veritat.",
-      'Accessibilitat: si fas servir un lector de pantalla o navegues amb el teclat, cada cosa que no funcioni és un error que volem arreglar.',
+      'Accessibilitat: si fas servir un lector de pantalla o el teclat, cada cosa que no funcioni és un error que volem arreglar.',
       "Idiomes: corregir el català, el castellà o l'anglès, o aportar un idioma nou.",
       "Disseny: propostes perquè una pantalla s'entengui millor.",
       "Explica'ns el teu cas: si muntes una biblioteca de coses, un obrador o un intercanvi, com et va és la millor guia.",
