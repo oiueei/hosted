@@ -301,6 +301,30 @@ class TestEachDemosAddress:
         assert items[-1]["url"] == "https://your-domain.test/swap/l1l1Sw"
 
 
+OTHER_H1 = [
+    (
+        "/book-order-share-swap",
+        "Every group shares in its own way: OIUEEI has a model that fits yours.",
+    ),
+    (
+        "/es/reservar-encargar-compartir",
+        "Cada grupo comparte a su manera: en OIUEEI hay un modelo que encaja con el tuyo.",
+    ),
+    (
+        "/ca/reservar-encarregar-compartir",
+        "Cada grup comparteix a la seva manera: a OIUEEI hi ha un model que encaixa amb el teu.",
+    ),
+]
+
+
+@pytest.mark.parametrize(("path", "h1"), OTHER_H1)
+def test_the_page_to_book_order_share_or_swap_says_every_group_has_a_model(built, path, h1):
+    text = _root(_get(path))
+
+    assert text.count("<h1>") == 1
+    assert f"<h1>{escape(h1)}</h1>" in text
+
+
 @pytest.mark.parametrize(("path", "lang", "kind"), KIND_ADDRESSES)
 class TestEachKindAddress:
     def test_has_the_head_of_its_language(self, built, path, lang, kind):

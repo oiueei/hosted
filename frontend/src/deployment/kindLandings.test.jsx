@@ -534,3 +534,34 @@ describe('the boxes of the page to give away or sell', () => {
     expect(BEFORE[lang][3]).toMatch(/omunit|ommunit/);
   });
 });
+
+// The title of the page of the four verbs no longer lists them, as the heading under it does.
+describe('the title of the page to book, order, share or swap', () => {
+  const TITLES = [
+    [
+      '/book-order-share-swap',
+      'en',
+      'Every group shares in its own way: OIUEEI has a model that fits yours.',
+    ],
+    [
+      '/es/reservar-encargar-compartir',
+      'es',
+      'Cada grupo comparte a su manera: en OIUEEI hay un modelo que encaja con el tuyo.',
+    ],
+    [
+      '/ca/reservar-encarregar-compartir',
+      'ca',
+      'Cada grup comparteix a la seva manera: a OIUEEI hi ha un model que encaixa amb el teu.',
+    ],
+  ];
+
+  test.each(TITLES)('%s says that every group has a model, in %s', async (path, lang, h1) => {
+    await visit(path);
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(h1);
+    expect(h1).toBe(content.pages.other[lang].h1);
+    expect(
+      screen.getByRole('heading', { level: 2, name: content.pages.other[lang].h2 })
+    ).toBeVisible();
+  });
+});
