@@ -25,9 +25,9 @@ const MOCKUP_SIZE = { width: 976, height: 856 };
 // Each language has its own height, and it is declared so the page does not move while one loads.
 const AZ_FILES = import.meta.glob('../assets/az/*.webp', { eager: true, import: 'default' });
 const AZ_SIZE = {
-  es: { width: 976, height: 432 },
-  en: { width: 976, height: 479 },
-  ca: { width: 976, height: 430 },
+  es: { width: 1062, height: 470 },
+  en: { width: 958, height: 470 },
+  ca: { width: 1069, height: 470 },
 };
 const azUrl = (lang, suffix = '') => AZ_FILES[`../assets/az/az-${lang}${suffix}.webp`];
 const mockupUrl = (kind, lang, suffix = '') =>

@@ -708,7 +708,8 @@ describe('the block of the thirteen options', () => {
     expect(file.toString('ascii', 12, 16)).toBe('VP8X');
     return [file.readUIntLE(24, 3) + 1, file.readUIntLE(27, 3) + 1];
   };
-  const HEIGHT = { es: 432, en: 479, ca: 430 };
+  // One scale for the three: a third of the source PNGs.
+  const SIZE = { es: [1062, 470], en: [958, 470], ca: [1069, 470] };
   const PAGES = [
     ['/about', 'en'],
     ['/es', 'es'],
@@ -748,16 +749,35 @@ describe('the block of the thirteen options', () => {
       expect(image.getAttribute('src')).toMatch(new RegExp(`az-${lang}\\.webp$`));
       expect(image.getAttribute('srcset')).toMatch(new RegExp(`az-${lang}(@|%40)2x\\.webp 2x$`));
       expect(image).toHaveAttribute('loading', 'lazy');
-      expect(image).toHaveAttribute('width', '976');
-      expect(image).toHaveAttribute('height', String(HEIGHT[lang]));
+      expect(image).toHaveAttribute('width', String(SIZE[lang][0]));
+      expect(image).toHaveAttribute('height', String(SIZE[lang][1]));
     }
   );
 
-  test.each(['es', 'en', 'ca'])('the %s files are 976 wide and twice that at 2x', (lang) => {
-    expect(size(`az-${lang}`)).toEqual([976, HEIGHT[lang]]);
-    const [width, height] = size(`az-${lang}@2x`);
-    expect(width).toBe(1952);
-    expect(Math.abs(height - 2 * HEIGHT[lang])).toBeLessThanOrEqual(1);
+  test.each(['es', 'en', 'ca'])(
+    'the %s files have the size of their language, and 2x twice',
+    (lang) => {
+      expect(size(`az-${lang}`)).toEqual(SIZE[lang]);
+      const [width, height] = size(`az-${lang}@2x`);
+      expect(Math.abs(width - 2 * SIZE[lang][0])).toBeLessThanOrEqual(1);
+      expect(Math.abs(height - 2 * SIZE[lang][1])).toBeLessThanOrEqual(1);
+    }
+  );
+
+  test('the three pictures are as tall as each other, within a pixel', () => {
+    const heights = ['es', 'en', 'ca'].map((lang) => size(`az-${lang}`)[1]);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
+  });
+
+  test('the picture is drawn at its size and only shrinks when it does not fit', () => {
+    const css = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const [rule] = rulesIn(css, '.landing .landing-control-image');
+    expect(declared(rule, 'max-width')).toBe('100%');
+    expect(declared(rule, 'height')).toBe('auto');
+    expect(declared(rule, 'width')).toBeFalsy();
   });
 
   test.each(['es', 'en', 'ca'])(
