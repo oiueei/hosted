@@ -743,11 +743,40 @@ class TestContributing:
         assert text.count("<h2>") == 3
         for heading in ("helpHeading", "codeHeading", "writeHeading"):
             assert f"<h2>{escape(copy[heading])}</h2>" in text
-        assert len(copy["help"]) == 5
+        assert len(copy["help"]) == 6
         for point in copy["help"]:
             assert f"<li>{escape(point)}</li>" in text
-        for key in ("intro", "code", "writeIntro"):
+        for key in ("code", "writeIntro"):
             assert f"<p>{escape(copy[key])}</p>" in text
+
+    def test_has_no_paragraph_of_introduction_under_the_title(self, built, path, lang):
+        text = _root(_get(path))
+
+        assert "intro" not in CONTRIBUTING[lang]
+        assert re.search(r"</h1><h2>", text)
+        assert not re.search(r"</h1><p>", text)
+
+    def test_opens_its_boxes_with_the_one_that_says_it_is_open_source(self, built, path, lang):
+        copy = CONTRIBUTING[lang]
+
+        assert copy["help"][0] == OPEN_SOURCE_BOX[lang]
+        assert f"<ul><li>{escape(OPEN_SOURCE_BOX[lang])}</li>" in _root(_get(path))
+
+
+OPEN_SOURCE_BOX = {
+    "es": (
+        "OIUEEI es de código abierto (EUPL-1.2). "
+        "Si te apetece que funcione mejor, colabora: hay sitio para ti."
+    ),
+    "en": (
+        "OIUEEI is open source (EUPL-1.2). "
+        "If you would like it to work better, get involved: there is room for you."
+    ),
+    "ca": (
+        "OIUEEI és de codi obert (EUPL-1.2). "
+        "Si vols que funcioni millor, col·labora: hi ha lloc per a tu."
+    ),
+}
 
 
 @pytest.mark.parametrize(("path", "lang"), ADDRESSES)

@@ -28,7 +28,6 @@ export default function ContributingPage() {
         <LandingTop front={front[lang]} prefix={prefix} />
         <div className="landing-col kind-title">
           <h1>{copy.heading}</h1>
-          <p className="kind-intro">{copy.intro}</p>
         </div>
       </div>
 

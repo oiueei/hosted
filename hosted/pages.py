@@ -173,7 +173,6 @@ def _contributing_body(copy):
         [
             "<main>",
             f"<h1>{escape(copy['heading'])}</h1>",
-            _paragraph(copy["intro"]),
             f"<h2>{escape(copy['helpHeading'])}</h2>",
             f"<ul>{''.join(f'<li>{_bold(item)}</li>' for item in copy['help'])}</ul>",
             f"<h2>{escape(copy['codeHeading'])}</h2>",

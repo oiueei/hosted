@@ -169,3 +169,62 @@ describe('the front page links to it', () => {
     expect(link.parentElement.lastElementChild).toBe(link);
   });
 });
+
+// The five boxes the page had, word for word, and the one that now opens the list.
+describe('the boxes of the page to contribute', () => {
+  const BEFORE = {
+    es: [
+      'Pruébalo con tu grupo y cuéntanos qué falla o qué se entiende mal. Lo que más nos enseña es un grupo de verdad.',
+      'Accesibilidad: si usas un lector de pantalla o navegas con el teclado, cada cosa que no funcione es un fallo que queremos arreglar.',
+      'Idiomas: corregir el catalán, el castellano o el inglés, o traer un idioma nuevo.',
+      'Diseño: propuestas para que una pantalla se entienda mejor.',
+      'Cuéntanos tu caso: si montas una biblioteca de cosas, un obrador o un trueque, cómo te va es la mejor guía.',
+    ],
+    en: [
+      'Try it with your group and tell us what breaks or what is unclear. What teaches us most is a real group.',
+      'Accessibility: if you use a screen reader or get around with the keyboard, everything that does not work is a problem we want to fix.',
+      'Languages: correcting the Catalan, Spanish or English, or bringing a new language.',
+      'Design: proposals to make a screen easier to understand.',
+      'Tell us your case: if you are setting up a library of things, a studio or a swap, how it goes for you is the best guide.',
+    ],
+    ca: [
+      "Prova'l amb el teu grup i explica'ns què falla o què no s'entén. El que més ens ensenya és un grup de veritat.",
+      'Accessibilitat: si fas servir un lector de pantalla o navegues amb el teclat, cada cosa que no funcioni és un error que volem arreglar.',
+      "Idiomes: corregir el català, el castellà o l'anglès, o aportar un idioma nou.",
+      "Disseny: propostes perquè una pantalla s'entengui millor.",
+      "Explica'ns el teu cas: si muntes una biblioteca de coses, un obrador o un intercanvi, com et va és la millor guia.",
+    ],
+  };
+  const OPEN_SOURCE = {
+    es: 'OIUEEI es de código abierto (EUPL-1.2). Si te apetece que funcione mejor, colabora: hay sitio para ti.',
+    en: 'OIUEEI is open source (EUPL-1.2). If you would like it to work better, get involved: there is room for you.',
+    ca: 'OIUEEI és de codi obert (EUPL-1.2). Si vols que funcioni millor, col·labora: hi ha lloc per a tu.',
+  };
+
+  test.each(['es', 'en', 'ca'])(
+    '%s has six boxes: the open-source one first, then the five',
+    (lang) => {
+      const { help } = content[lang];
+      expect(help).toHaveLength(6);
+      expect(help[0]).toBe(OPEN_SOURCE[lang]);
+      expect(help.slice(1)).toEqual(BEFORE[lang]);
+    }
+  );
+
+  test.each(['es', 'en', 'ca'])('%s has no paragraph of introduction under the title', (lang) => {
+    expect(content[lang]).not.toHaveProperty('intro');
+  });
+
+  test.each(ADDRESSES)(
+    '%s paints no paragraph between the title and the first box',
+    async (path, lang) => {
+      const { container } = visit(path);
+      await screen.findByRole('heading', { level: 1, name: content[lang].heading });
+
+      expect(container.querySelector('.kind-intro')).toBeNull();
+      const hero = container.querySelector('.landing-hero');
+      expect(hero.querySelectorAll('p:not(.landing-beta)')).toHaveLength(0);
+      expect(container.querySelectorAll('.kind-cards li')).toHaveLength(6);
+    }
+  );
+});
