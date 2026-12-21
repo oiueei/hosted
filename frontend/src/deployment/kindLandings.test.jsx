@@ -440,6 +440,20 @@ describe('the boxes of the library of things', () => {
     },
   };
 
+  // The box of the community library and the page to donate, as it is now (it took the place of
+  // the old one, the eighth of the ten, and the two boxes before it moved it to the tenth).
+  const DONATIONS = {
+    es: '¿Te quieren donar cosas? Activa la página «Donar cosas» y explica qué aceptas y cómo hacerlas llegar. Y si lo prefieres, haz una biblioteca comunitaria, donde cada miembro presta las suyas.',
+    en: 'Neighbours offering you things? Turn on the ‘Donate things’ page and say what you accept and how to get it to you. And if you prefer, make it a community library, where every member lends their own.',
+    ca: 'Et volen donar coses? Activa la pàgina «Donar coses» i explica què acceptes i com fer-les arribar. I si ho prefereixes, fes una biblioteca comunitària, on cada membre presta les seves.',
+  };
+
+  test.each(['es', 'en', 'ca'])('%s has the donations box in the place of the old one', (lang) => {
+    const cards = content.pages.lend[lang].cards;
+    expect(cards[9]).toBe(DONATIONS[lang]);
+    expect(BEFORE[lang][7]).toMatch(/omunit|ommunit/);
+  });
+
   test.each(['es', 'en', 'ca'])('%s has twelve boxes', (lang) => {
     expect(content.pages.lend[lang].cards).toHaveLength(12);
   });
@@ -452,10 +466,14 @@ describe('the boxes of the library of things', () => {
     expect(cards[7]).toBe(BEFORE[lang][6]);
   });
 
-  test.each(['es', 'en', 'ca'])('%s keeps the other ten as they were', (lang) => {
-    const cards = content.pages.lend[lang].cards.filter(
-      (card) => card !== NEW[lang].returns && card !== NEW[lang].terms
-    );
-    expect(cards).toEqual(BEFORE[lang]);
-  });
+  test.each(['es', 'en', 'ca'])(
+    '%s keeps the nine old boxes that did not change, as they were',
+    (lang) => {
+      const cards = content.pages.lend[lang].cards.filter(
+        (card) => card !== NEW[lang].returns && card !== NEW[lang].terms && card !== DONATIONS[lang]
+      );
+      expect(cards).toEqual(BEFORE[lang].filter((_, i) => i !== 7));
+      expect(cards).toHaveLength(9);
+    }
+  );
 });
