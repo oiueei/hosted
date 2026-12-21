@@ -11,9 +11,6 @@
   --landing-give: #f7f2e4;
   --landing-lend: #ffeee6;
   --landing-other: #e8f3fc;
-  --landing-orgs: #fff0f7;
-  --landing-contributing: #cffaf1;
-  --landing-demos: #fff9db;
   --landing-engel: #ffe977;
   --landing-tiili: #bd2719;
   --landing-line: #d9d9d9;
@@ -288,24 +285,13 @@
   --landing-card-color: var(--landing-detail);
 }
 
-.landing .kind-cards--give {
+.landing .kind-cards {
   --landing-card-color: var(--landing-give);
 }
 
-.landing .kind-cards--lend {
-  --landing-card-color: var(--landing-lend);
-}
-
-.landing .kind-cards--other {
-  --landing-card-color: var(--landing-other);
-}
-
-.landing .kind-cards--orgs {
-  --landing-card-color: var(--landing-orgs);
-}
-
+/* The page to contribute also has `.kind-cards`: this one comes after, and wins. */
 .landing .kind-cards--contributing {
-  --landing-card-color: var(--landing-contributing);
+  --landing-card-color: var(--landing-other);
 }
 
 /* The prose and the text of the cards, from the desktop breakpoint. */

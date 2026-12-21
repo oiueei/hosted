@@ -273,6 +273,16 @@ describe('the page', () => {
     ).toEqual(['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']);
   });
 
+  test('the cards of the examples are painted with the colour of the lend boxes', () => {
+    const sheet = readFileSync('src/deployment/pages/demos.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    expect(declared(rulesIn(sheet, '.landing .demos-card')[0], 'background')).toBe(
+      'var(--landing-lend)'
+    );
+  });
+
   test('its stylesheet hangs every rule from .landing: it stays loaded once the reader moves on', () => {
     const sheet = readFileSync('src/deployment/pages/demos.css', 'utf8').replace(
       /\/\*[\s\S]*?\*\//g,

@@ -147,6 +147,29 @@ describe('the landing of each kind of group', () => {
     expect(sheet).not.toMatch(/landing-cards--ways[^{}]*\{[^}]*justify-content/);
   });
 
+  test('the boxes of the four kinds take one colour, the contribute page its own, from the sheet', () => {
+    const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const colourOf = (selector) =>
+      rulesIn(sheet, selector).map((b) => declared(b, '--landing-card-color'));
+    expect(colourOf('.landing .kind-cards')).toEqual(['var(--landing-give)']);
+    expect(colourOf('.landing .kind-cards--contributing')).toEqual(['var(--landing-other)']);
+    // The contribute page's rule comes after the one of every kind, so it wins.
+    expect(sheet.indexOf('.kind-cards--contributing')).toBeGreaterThan(
+      sheet.indexOf('.landing .kind-cards {')
+    );
+    for (const kind of ['give', 'lend', 'other', 'orgs'])
+      expect(rulesIn(sheet, `.landing .kind-cards--${kind}`)).toEqual([]);
+    // The front page's boxes keep theirs.
+    expect(colourOf('.landing .landing-cards--ways')).toEqual(['var(--landing-ways)']);
+    expect(colourOf('.landing .landing-detail')).toEqual(['var(--landing-detail)']);
+    // The variables nobody paints with are gone.
+    for (const name of ['orgs', 'contributing', 'demos'])
+      expect(sheet).not.toContain(`--landing-${name}`);
+  });
+
   test('the lead heading is painted in the red of the rotating phrase', () => {
     const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
       /\/\*[\s\S]*?\*\//g,
