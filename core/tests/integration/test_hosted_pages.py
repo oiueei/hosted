@@ -189,6 +189,15 @@ class TestEachAddress:
         for href in ("/login", demos, DOOR[lang], HELP[lang], "/legal"):
             assert f'<a href="{href}">' in text
 
+    def test_the_founders_closing_and_signature_are_one_paragraph(self, built, path, lang):
+        text = _root(_get(path))
+        founder = COPY[lang]["founder"]
+
+        assert len(founder["paragraphs"]) == 2
+        assert (
+            f"<p><strong>{escape(founder['closing'])}</strong> {escape(founder['signature'])}</p>"
+        ) in text
+
     def test_leads_to_the_page_of_each_kind_in_its_language(self, built, path, lang):
         text = _root(_get(path))
         copy = COPY[lang]

@@ -230,8 +230,9 @@ export default function LandingPage() {
             {copy.founder.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            <p className="landing-founder-closing">{copy.founder.closing}</p>
-            <p>{copy.founder.signature}</p>
+            <p className="landing-founder-closing">
+              <strong>{copy.founder.closing}</strong> {copy.founder.signature}
+            </p>
           </div>
           <img
             className="landing-founder-photo"

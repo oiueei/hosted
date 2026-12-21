@@ -440,8 +440,26 @@
   text-align: left;
 }
 
-.landing .landing-founder-closing {
-  font-weight: 700;
+/* From the desktop breakpoint the note's title weighs like a card heading and its text is 18/28;
+   the closing line, whose first sentence is in bold, is a point larger. */
+@media (min-width: 1248px) {
+  .landing .landing-founder-text h2 {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 992px) {
+  .landing .landing-founder-text p {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .landing .landing-founder-text .landing-founder-closing {
+    font-size: 19px;
+    line-height: 28px;
+  }
 }
 
 .landing .landing-founder-photo {

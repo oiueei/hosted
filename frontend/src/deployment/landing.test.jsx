@@ -312,6 +312,44 @@ describe('the rotating line of the title', () => {
   });
 });
 
+describe("the founder's note", () => {
+  const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    ''
+  );
+
+  test.each(['en', 'es', 'ca'])('has two paragraphs and a closing line, in %s', async (lang) => {
+    visit(lang === 'en' ? '/about' : `/${lang}`);
+    await waitFor(async () => expect(await title()).toHaveAccessibleName(fullName(lang)));
+    const text = document.querySelector('.landing-founder-text');
+    const { paragraphs, closing, signature } = content[lang].founder;
+    expect(paragraphs).toHaveLength(2);
+    expect(
+      [...text.querySelectorAll('p:not(.landing-founder-closing)')].map((p) => p.textContent)
+    ).toEqual(paragraphs);
+    // The sentence is bold and the signature regular, in the one paragraph.
+    const last = text.querySelector('p.landing-founder-closing');
+    expect(last.querySelector('strong').textContent).toBe(closing);
+    expect(last.textContent).toBe(`${closing} ${signature}`);
+    expect(text.querySelectorAll('p')).toHaveLength(3);
+  });
+
+  test('sets the title at 27/700 and the text at 18/28, the closing at 19/28', () => {
+    const title = rulesIn(sheet, '.landing .landing-founder-text h2').find((b) =>
+      declared(b, 'font-size')
+    );
+    expect(declared(title, 'font-size')).toBe('27px');
+    expect(declared(title, 'font-weight')).toBe('700');
+    expect(declared(title, 'line-height')).toBe('1.2');
+    const text = rulesIn(sheet, '.landing .landing-founder-text p');
+    expect(declared(text[0], 'font-size')).toBe('18px');
+    expect(declared(text[0], 'line-height')).toBe('28px');
+    const closing = rulesIn(sheet, '.landing .landing-founder-text .landing-founder-closing');
+    expect(declared(closing[0], 'font-size')).toBe('19px');
+    expect(declared(closing[0], 'line-height')).toBe('28px');
+  });
+});
+
 describe('what the page says', () => {
   test('the Spanish heading of the ways fits one line, and the other two keep theirs', () => {
     expect(content.es.waysHeading).toBe(
