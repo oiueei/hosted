@@ -62,6 +62,12 @@ const LANDINGS = {
   ca: ['/ca/biblioteca-de-coses', '/ca/regalar-o-vendre', '/ca/reservar-encarregar-compartir'],
 };
 
+const INTRO = {
+  es: '¿Quieres echar un vistazo antes de crear tu grupo? Estos son grupos de ejemplo: sus cosas y sus personas son inventadas.',
+  en: 'Want to look around before you create your group? These are example groups: their things and their people are made up.',
+  ca: "Vols fer-hi un cop d'ull abans de crear el teu grup? Aquests són grups d'exemple: les seves coses i les seves persones són inventades.",
+};
+
 describe.each([
   ['/demos', 'en'],
   ['/es/demos', 'es'],
@@ -130,6 +136,13 @@ describe.each([
     expect(document.querySelectorAll('.demos-cards--four')).toHaveLength(1);
     expect(document.querySelector('.demos-cards--four li')).not.toBeNull();
     expect(document.querySelectorAll('.demos-cards--four li')).toHaveLength(4);
+  });
+
+  test('the introduction is the short one, with nothing about anyone looking and trying', async () => {
+    await visit(path);
+
+    expect(screen.getByText(INTRO[lang])).toBeInTheDocument();
+    expect(copy.intro).toBe(INTRO[lang]);
   });
 
   test('each card leads to its group', async () => {

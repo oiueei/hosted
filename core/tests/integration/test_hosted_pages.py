@@ -263,6 +263,13 @@ class TestEachDemosAddress:
             ("x-default", "http://testserver/demos"),
         ]
 
+    def test_opens_with_the_short_introduction(self, built, path, lang):
+        text = _root(_get(path))
+        intro = escape(DEMOS_INTRO[lang])
+
+        assert DEMOS[lang]["intro"] == DEMOS_INTRO[lang]
+        assert f"<h1>{escape(DEMOS[lang]['heading'])}</h1><p>{intro}</p>" in text
+
     def test_carries_the_text_of_the_page_and_the_way_to_each_group(self, built, path, lang):
         text = _root(_get(path))
         copy = DEMOS[lang]
@@ -775,6 +782,22 @@ OPEN_SOURCE_BOX = {
     "ca": (
         "OIUEEI és de codi obert (EUPL-1.2). "
         "Si vols que funcioni millor, col·labora: hi ha lloc per a tu."
+    ),
+}
+
+
+DEMOS_INTRO = {
+    "es": (
+        "¿Quieres echar un vistazo antes de crear tu grupo? Estos son grupos de ejemplo: "
+        "sus cosas y sus personas son inventadas."
+    ),
+    "en": (
+        "Want to look around before you create your group? These are example groups: "
+        "their things and their people are made up."
+    ),
+    "ca": (
+        "Vols fer-hi un cop d'ull abans de crear el teu grup? Aquests són grups d'exemple: "
+        "les seves coses i les seves persones són inventades."
     ),
 }
 
