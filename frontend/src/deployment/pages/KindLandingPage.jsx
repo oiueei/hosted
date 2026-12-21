@@ -49,7 +49,7 @@ export default function KindLandingPage() {
 
       <div className="landing-col landing-content kind-content">
         <section>
-          <h2>{copy.h2}</h2>
+          <h2 className="landing-lead">{copy.h2}</h2>
           <ul className={`landing-cards kind-cards kind-cards--${id}`}>
             {copy.cards.map((card) => (
               <li key={card} className="landing-card">

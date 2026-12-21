@@ -71,6 +71,19 @@ describe('the page to contribute', () => {
   );
 
   test.each(ADDRESSES)(
+    '%s: only the first h2 is the red lead heading, in %s',
+    async (path, lang) => {
+      const { container } = visit(path);
+      await screen.findByRole('heading', { level: 1, name: content[lang].heading });
+
+      const [first] = container.querySelectorAll('h2');
+      expect(first).toHaveClass('landing-lead');
+      expect(first).toHaveTextContent(content[lang].helpHeading);
+      expect(container.querySelectorAll('h2.landing-lead')).toHaveLength(1);
+    }
+  );
+
+  test.each(ADDRESSES)(
     '%s: the news come right after the way to write to us',
     async (path, lang) => {
       const { container } = visit(path);

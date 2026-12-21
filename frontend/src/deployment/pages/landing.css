@@ -361,6 +361,13 @@
   margin: 16px auto 0;
 }
 
+/* The first heading of the pages of a kind and of the one to contribute, in the red of the
+   phrase that rotates on the front page. A class, not the position: the page of the questions
+   has the same first section. */
+.landing .landing-lead {
+  color: var(--landing-tiili);
+}
+
 /* The hero's own bottom padding is the space above the first heading. */
 .landing .kind-content {
   padding-top: 0;

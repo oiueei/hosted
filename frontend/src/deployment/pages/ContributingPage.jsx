@@ -34,7 +34,7 @@ export default function ContributingPage() {
 
       <div className="landing-col landing-content kind-content contributing-content">
         <section>
-          <h2>{copy.helpHeading}</h2>
+          <h2 className="landing-lead">{copy.helpHeading}</h2>
           <ul className="landing-cards kind-cards kind-cards--contributing">
             {copy.help.map((point) => (
               <li key={point} className="landing-card">

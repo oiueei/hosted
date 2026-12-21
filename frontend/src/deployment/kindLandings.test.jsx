@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import i18n from 'i18next';
@@ -8,6 +9,7 @@ import App from '../App';
 import front from './content/landing.json';
 import content from './content/landings.json';
 import { deploymentRoutes } from './index';
+import { declared, rulesIn } from '../test/cssRules';
 
 expect.extend(toHaveNoViolations);
 window.scrollTo = vi.fn();
@@ -118,6 +120,31 @@ describe('the landing of each kind of group', () => {
       );
     }
   );
+
+  test.each(ADDRESSES)(
+    '%s: only its first h2 is the red lead heading, in %s',
+    async (path, lang, id) => {
+      const page = await visit(path);
+      const [first, ...rest] = page.querySelectorAll('h2');
+
+      expect(first).toHaveClass('landing-lead');
+      expect(first).toHaveTextContent(content.pages[id][lang].h2);
+      expect(page.querySelectorAll('h2.landing-lead')).toHaveLength(1);
+      expect(rest.length).toBeGreaterThan(0);
+    }
+  );
+
+  test('the lead heading is painted in the red of the rotating phrase', () => {
+    const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    const [rule] = rulesIn(sheet, '.landing .landing-lead');
+    expect(declared(rule, 'color')).toBe('var(--landing-tiili)');
+    expect(rulesIn(sheet, '.landing .landing-rotator').map((b) => declared(b, 'color'))).toContain(
+      'var(--landing-tiili)'
+    );
+  });
 
   test.each(LANDINGS)(
     'the cards of the %s landing are coloured by their own block',
