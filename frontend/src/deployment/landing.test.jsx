@@ -184,6 +184,16 @@ describe('the rotating line of the title', () => {
     }
   });
 
+  test('the buttons come under the mockup, rolling and paused', () => {
+    mount();
+    const after = () =>
+      mockupShown().compareDocumentPosition(document.querySelector('.landing-controls'));
+    expect(after() & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: content.en.pause }));
+    expect(screen.getByRole('button', { name: content.en.next })).toBeInTheDocument();
+    expect(after() & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   test('only the mockup on screen has a src', () => {
     mount();
 

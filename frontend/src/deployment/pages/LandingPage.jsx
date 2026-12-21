@@ -105,6 +105,19 @@ function RotatingHero({ copy, lang }) {
             ))}
           </span>
         </h1>
+        <div className="sr-only" aria-live="polite">
+          {announced}
+        </div>
+      </div>
+      <div className="landing-col">
+        <img
+          className="landing-screens"
+          src={mockupUrl(kind, lang)}
+          srcSet={`${mockupUrl(kind, lang)} 1x, ${mockupUrl(kind, lang, '@2x')} 2x`}
+          alt={copy.mockups[kind]}
+          width={MOCKUP_SIZE.width}
+          height={MOCKUP_SIZE.height}
+        />
         <div className="landing-controls">
           {paused ? (
             <>
@@ -138,19 +151,6 @@ function RotatingHero({ copy, lang }) {
             </Button>
           )}
         </div>
-        <div className="sr-only" aria-live="polite">
-          {announced}
-        </div>
-      </div>
-      <div className="landing-col">
-        <img
-          className="landing-screens"
-          src={mockupUrl(kind, lang)}
-          srcSet={`${mockupUrl(kind, lang)} 1x, ${mockupUrl(kind, lang, '@2x')} 2x`}
-          alt={copy.mockups[kind]}
-          width={MOCKUP_SIZE.width}
-          height={MOCKUP_SIZE.height}
-        />
       </div>
     </>
   );
