@@ -99,6 +99,23 @@ describe.each([
     });
   });
 
+  test('the heading of each block is its words alone, a link with no arrow, while the buttons keep theirs', async () => {
+    await visit(path);
+
+    const headings = [...document.querySelectorAll('.demos-block h2')];
+    expect(headings.map((h) => h.textContent)).toEqual(
+      content.blocks.map((block) => copy.blocks[block.id])
+    );
+    for (const h of headings) {
+      expect(h.textContent).not.toContain('→');
+      expect(h.querySelector('[aria-hidden]')).toBeNull();
+      expect(h.querySelectorAll('a')).toHaveLength(1);
+    }
+    for (const card of cards()) {
+      expect(within(card).getByRole('link')).toHaveTextContent(/→$/);
+    }
+  });
+
   test('each card leads to its group', async () => {
     await visit(path);
 
@@ -190,6 +207,22 @@ describe('the page', () => {
     expect(declared(card, 'padding')).toBe('24px');
     const button = rulesIn(sheet, '.landing .demos-card .landing-btn')[0];
     expect(declared(button, 'margin-top')).toBe('auto');
+  });
+
+  test('the title, the intro and the headings of the blocks are centred', () => {
+    const sheet = readFileSync('src/deployment/pages/demos.css', 'utf8').replace(
+      /\/\*[\s\S]*?\*\//g,
+      ''
+    );
+    for (const selector of [
+      '.landing .demos-hero h1',
+      '.landing .demos-intro',
+      '.landing .demos-block h2',
+    ])
+      expect(rulesIn(sheet, selector).map((body) => declared(body, 'text-align'))).toContain(
+        'center'
+      );
+    expect(sheet).not.toMatch(/text-align:\s*left/);
   });
 
   test('its stylesheet hangs every rule from .landing: it stays loaded once the reader moves on', () => {

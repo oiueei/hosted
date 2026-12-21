@@ -36,14 +36,12 @@ export default function DemosPage() {
       </div>
 
       <div className="landing-col demos-content">
-        <p>{copy.intro}</p>
+        <p className="demos-intro">{copy.intro}</p>
 
         {content.blocks.map((block) => (
           <section key={block.id} className="demos-block">
             <h2>
-              <Link to={landings.pages[block.id].paths[lang]}>
-                {copy.blocks[block.id]} <span aria-hidden="true">→</span>
-              </Link>
+              <Link to={landings.pages[block.id].paths[lang]}>{copy.blocks[block.id]}</Link>
             </h2>
             <ul className="demos-cards">
               {block.groups.map(({ code, kind, open }) => {

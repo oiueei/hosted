@@ -6,6 +6,11 @@
 .landing .demos-hero h1 {
   padding-top: 32px;
   padding-bottom: 32px;
+  text-align: center;
+}
+
+.landing .demos-intro {
+  text-align: center;
 }
 
 .landing .demos-content {
@@ -19,7 +24,7 @@
 
 .landing .demos-block h2 {
   margin-bottom: 32px;
-  text-align: left;
+  text-align: center;
 }
 
 .landing .demos-cards {
