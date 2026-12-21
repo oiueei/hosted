@@ -477,3 +477,60 @@ describe('the boxes of the library of things', () => {
     }
   );
 });
+
+// The nine boxes the page to give away or sell had, word for word, and the fourth, which now asks
+// whether to add everything oneself or let every member do it.
+describe('the boxes of the page to give away or sell', () => {
+  const BEFORE = {
+    es: [
+      'Gratis o con precio, cosa a cosa. Tú decides.',
+      'Pensado para gente que se conoce: sin envíos y sin comisiones.',
+      'Un toque para pedir. Tú dices sí o no y, si no respondes, la solicitud caduca sola.',
+      'Un rastrillo comunitario, donde cada miembro sube sus cosas.',
+      'Fotos, etiquetas, estado y dónde recogerlo. ¿Tienes un montón? Súbelo todo de golpe con un CSV o un ZIP de fotos.',
+      '¿Prefieres que no haya dinero de por medio? Prueba un trueque.',
+      '¿Mudanza, trastero lleno o mercadillo de la AFA? Monta tu grupo en diez minutos.',
+      'Compártelo por el enlace, por WhatsApp, por email o con un código QR.',
+      'Privado, solo para quien invites, o público para quien tenga el enlace.',
+    ],
+    en: [
+      'Free or for a price, item by item. Up to you.',
+      'Made for people who know each other: no posting, no fees.',
+      "One tap to ask. You say yes or no, and if you don't reply, the request expires on its own.",
+      'A community stall, where every member adds their own things.',
+      'Photos, tags, condition and where to collect it. Got loads? Add them all at once from a CSV or a ZIP of photos.',
+      'Rather keep money out of it? Try a swap.',
+      'Moving house, a full storage room or the school fair? Set up your group in ten minutes.',
+      'Share it by link, on WhatsApp, by email or with a QR code.',
+      'Private, just for the people you invite, or public for anyone with the link.',
+    ],
+    ca: [
+      'Gratis o amb preu, cosa per cosa. Tu decideixes.',
+      'Pensat per a gent que es coneix: sense enviaments ni comissions.',
+      'Un toc per demanar. Tu dius que sí o que no i, si no respons, la sol·licitud caduca sola.',
+      'Una paradeta comunitària, on cada membre puja les seves coses.',
+      'Fotos, etiquetes, estat i on recollir-ho. En tens un munt? Puja-ho tot de cop amb un CSV o un ZIP de fotos.',
+      'Prefereixes que no hi hagi diners pel mig? Prova un bescanvi.',
+      "Mudança, traster ple o mercat de l'AFA? Munta el teu grup en deu minuts.",
+      "Comparteix-lo per l'enllaç, per WhatsApp, per correu o amb un codi QR.",
+      "Privat, només per a qui convidis, o públic per a qui tingui l'enllaç.",
+    ],
+  };
+  const CHOICE = {
+    es: '¿Lo subes todo tú, o dejas que cada miembro suba sus cosas? Un rastrillo tuyo o uno comunitario: tú eliges.',
+    en: 'Will you add everything yourself, or let every member add their own things? Your own stall or a community one: your call.',
+    ca: 'Ho puges tot tu, o deixes que cada membre pugi les seves coses? Una paradeta teva o una de comunitària: tu tries.',
+  };
+
+  test.each(['es', 'en', 'ca'])('%s has nine boxes, the fourth being the choice', (lang) => {
+    const cards = content.pages.give[lang].cards;
+    expect(cards).toHaveLength(9);
+    expect(cards[3]).toBe(CHOICE[lang]);
+  });
+
+  test.each(['es', 'en', 'ca'])('%s keeps the other eight as they were', (lang) => {
+    const cards = content.pages.give[lang].cards.filter((_, i) => i !== 3);
+    expect(cards).toEqual(BEFORE[lang].filter((_, i) => i !== 3));
+    expect(BEFORE[lang][3]).toMatch(/omunit|ommunit/);
+  });
+});
