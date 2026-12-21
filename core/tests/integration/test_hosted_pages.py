@@ -216,7 +216,7 @@ class TestEachAddress:
 
         assert len(founder["paragraphs"]) == 2
         assert (
-            f"<p><strong>{escape(founder['closing'])}</strong> {escape(founder['signature'])}</p>"
+            f"<p><strong>{escape(founder['closing'])}</strong><br>{escape(founder['signature'])}</p>"
         ) in text
 
     def test_leads_to_the_page_of_each_kind_in_its_language(self, built, path, lang):

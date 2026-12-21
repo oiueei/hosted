@@ -338,11 +338,15 @@
 
 .landing .landing-control-list {
   width: 100%;
-  max-width: 868px;
+  max-width: 976px;
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   font-size: 14px;
+  line-height: 1.5;
   text-align: left;
 }
 

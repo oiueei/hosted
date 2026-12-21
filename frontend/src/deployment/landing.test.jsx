@@ -332,7 +332,11 @@ describe("the founder's note", () => {
     // The sentence is bold and the signature regular, in the one paragraph.
     const last = text.querySelector('p.landing-founder-closing');
     expect(last.querySelector('strong').textContent).toBe(closing);
-    expect(last.textContent).toBe(`${closing} ${signature}`);
+    // The signature goes on the line below, after a break, with no space before it.
+    const br = last.querySelector('br');
+    expect(br.previousSibling).toBe(last.querySelector('strong'));
+    expect(br.nextSibling.textContent).toBe(signature);
+    expect(last.textContent).toBe(`${closing}${signature}`);
     expect(text.querySelectorAll('p')).toHaveLength(3);
   });
 
@@ -349,6 +353,14 @@ describe("the founder's note", () => {
     const closing = rulesIn(sheet, '.landing .landing-founder-text .landing-founder-closing');
     expect(declared(closing[0], 'font-size')).toBe('19px');
     expect(declared(closing[0], 'line-height')).toBe('28px');
+  });
+  test('is as wide as the picture, with 1.5 lines and 8px between options', () => {
+    const list = rulesIn(sheet, '.landing .landing-control-list')[0];
+    expect(declared(list, 'max-width')).toBe('976px');
+    expect(declared(list, 'line-height')).toBe('1.5');
+    expect(declared(list, 'display')).toBe('flex');
+    expect(declared(list, 'flex-direction')).toBe('column');
+    expect(declared(list, 'gap')).toBe('8px');
   });
 });
 

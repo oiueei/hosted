@@ -261,7 +261,9 @@ export default function LandingPage() {
               <p key={paragraph}>{paragraph}</p>
             ))}
             <p className="landing-founder-closing">
-              <strong>{copy.founder.closing}</strong> {copy.founder.signature}
+              <strong>{copy.founder.closing}</strong>
+              <br />
+              {copy.founder.signature}
             </p>
           </div>
           <img
