@@ -565,3 +565,59 @@ describe('the title of the page to book, order, share or swap', () => {
     ).toBeVisible();
   });
 });
+
+// The nine boxes the page to book, order, share or swap had, word for word, and the fourth, which
+// now says who uses a shared thing and what is booked, and that whoever runs the group knows.
+describe('the boxes of the page to book, order, share or swap', () => {
+  const BEFORE = {
+    es: [
+      'Reserva salas y máquinas por días o por horas, con el horario del espacio, y el de cada máquina si tiene el suyo.',
+      'Si el hueco está libre, la reserva se confirma sola, y puede aparecer en el Google Calendar de quien dinamiza.',
+      'Cosas en común, como la furgoneta o el dron: si dos reservas chocan, pide que te la cedan, y quien la tiene decide.',
+      'Mira cuánto se usa de verdad cada cosa en común.',
+      '¿Un obrador o una cooperativa de consumo? Acepta encargos con fecha, cantidad, antelación mínima y un máximo por encargo.',
+      'Trueques: cada cual sube sus cosas y las ofertas van y vienen hasta que alguien dice que sí. Entonces las cosas cambian de manos solas.',
+      'Escribe a todos los miembros a la vez, y añade tus palabras y personaliza la página de reserva y los correos.',
+      'Una página para tu entidad y un perfil para cada persona. Llevadlo en equipo, o dejad que cada miembro añada cosas.',
+      'Exporta tus estadísticas y todos tus datos cuando quieras.',
+    ],
+    en: [
+      "Book rooms and machines by the day or by the hour, with the space's opening hours, and each machine's own if it has them.",
+      "If the slot's free, the booking confirms itself, and it can land in the organisers' Google Calendar.",
+      'Shared things, like the van or the drone: if two bookings clash, ask for a handover, and whoever has it decides.',
+      'See how much each shared thing actually gets used.',
+      'A bakery or a food co-op? Take orders with a date, a quantity, a minimum notice and a cap per order.',
+      'Swaps: everyone puts their things in and offers go back and forth until someone says yes. Then the things change hands on their own.',
+      'Message all your members at once, and add your own words and personalise the booking page and the emails.',
+      'A page for your organisation and a profile for each person. Run it as a team, or let every member add things.',
+      'Export your stats and all your data whenever you like.',
+    ],
+    ca: [
+      "Reserva sales i màquines per dies o per hores, amb l'horari de l'espai, i el de cada màquina si en té un de propi.",
+      'Si el forat és lliure, la reserva es confirma sola, i pot aparèixer al Google Calendar de qui dinamitza.',
+      'Coses en comú, com la furgoneta o el dron: si dues reserves xoquen, demana que te la cedeixin, i qui la té decideix.',
+      'Mira quant es fa servir de veritat cada cosa en comú.',
+      'Un obrador o una cooperativa de consum? Accepta encàrrecs amb data, quantitat, antelació mínima i un màxim per encàrrec.',
+      'Bescanvis: cadascú puja les seves coses i les ofertes van i venen fins que algú diu que sí. Llavors les coses canvien de mans soles.',
+      'Escriu a tots els membres alhora, i afegeix les teves paraules i personalitza la pàgina de reserva i els correus.',
+      'Una pàgina per a la teva entitat i un perfil per a cada persona. Porteu-ho en equip, o deixeu que cada membre hi afegeixi coses.',
+      'Exporta les teves estadístiques i totes les teves dades quan vulguis.',
+    ],
+  };
+  const STATS = {
+    es: 'Mira cuánto se usa de verdad cada cosa en común, quién la usa y qué hay reservado: si dinamizas, siempre sabes qué pasa en tu grupo.',
+    en: "See how much each shared thing actually gets used, who uses it and what's booked: if you run the group, you always know what's going on in it.",
+    ca: 'Mira quant es fa servir de veritat cada cosa en comú, qui la fa servir i què hi ha reservat: si dinamitzes, sempre saps què passa al teu grup.',
+  };
+
+  test.each(['es', 'en', 'ca'])('%s has nine boxes, the fourth being the statistics', (lang) => {
+    const cards = content.pages.other[lang].cards;
+    expect(cards).toHaveLength(9);
+    expect(cards[3]).toBe(STATS[lang]);
+  });
+
+  test.each(['es', 'en', 'ca'])('%s keeps the other eight as they were', (lang) => {
+    const cards = content.pages.other[lang].cards.filter((_, i) => i !== 3);
+    expect(cards).toEqual(BEFORE[lang].filter((_, i) => i !== 3));
+  });
+});
