@@ -572,3 +572,54 @@
     justify-content: center;
   }
 }
+
+/* ── The shared footer, on the landings ───────────────────────────────────────
+   These rules touch the classes of the product's footer (`.site-footer…`), which sits
+   outside `.landing` because App mounts it after <main>: on the landings the footer is
+   centred like the rest of the page. This sheet stays loaded once the reader moves on
+   to another page, so every selector hangs from `#root:has(.landing)` and none is loose;
+   the rest of the app keeps its footer on the left of the column. */
+#root:has(.landing) .site-footer {
+  text-align: center;
+}
+
+/* App.css takes the first link's left padding to put it on the column; centred, that
+   would push the line 4px to one side. */
+#root:has(.landing) .site-footer-links a:first-child {
+  padding-left: var(--spacing-2-xs);
+}
+
+@media (max-width: 767px) {
+  #root:has(.landing) .site-footer-links--faq {
+    justify-content: center;
+  }
+
+  /* The link that opens the second line, with its padding back, for the same reason. */
+  #root:has(.landing) .site-footer-links--faq > .site-footer-break + a {
+    padding-left: var(--spacing-2-xs);
+  }
+
+  #root:has(.landing) .site-footer-top {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  #root:has(.landing) .site-footer-inner {
+    justify-content: center;
+  }
+
+  /* "Back to top" (768–991px) goes on a line of its own, centred: an auto margin in a
+     centred row would swallow the free space and push the line to the left. */
+  #root:has(.landing) .site-footer-inner::after {
+    content: '';
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  #root:has(.landing) .site-footer-top {
+    order: 2;
+    margin: var(--spacing-s) auto 0;
+  }
+}

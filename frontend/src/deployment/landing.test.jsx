@@ -387,6 +387,60 @@ describe("the founder's note", () => {
   });
 });
 
+describe('the footer, centred on the landings', () => {
+  const sheet = readFileSync('src/deployment/pages/landing.css', 'utf8').replace(
+    /\/\*[\s\S]*?\*\//g,
+    ''
+  );
+  const rules = [...sheet.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    .map(([, list, body]) => ({
+      selectors: list
+        .replace(/@media[^{]*$/, '')
+        .split(',')
+        .map((x) => x.trim())
+        .filter(Boolean),
+      body,
+    }))
+    .filter(({ selectors }) => selectors.some((x) => x.includes('site-footer')));
+  const ROOT = '#root:has(.landing)';
+
+  test('every selection of the footer starts from a root that holds a landing', () => {
+    expect(rules.length).toBeGreaterThanOrEqual(7);
+    for (const { selectors } of rules) {
+      for (const selector of selectors) expect(selector.startsWith(`${ROOT} `)).toBe(true);
+    }
+  });
+
+  test('none of them reaches /popin, which wears no landing', () => {
+    expect(sheet.slice(sheet.indexOf('.site-footer')).toLowerCase()).not.toContain('popin');
+  });
+
+  test('centres the text, the line and the first link', () => {
+    const only = (selector) => rulesIn(sheet, `${ROOT} ${selector}`);
+    expect(declared(only('.site-footer')[0], 'text-align')).toBe('center');
+    expect(declared(only('.site-footer-links a:first-child')[0], 'padding-left')).toBe(
+      'var(--spacing-2-xs)'
+    );
+    expect(declared(only('.site-footer-inner')[0], 'justify-content')).toBe('center');
+    expect(declared(only('.site-footer-links--faq')[0], 'justify-content')).toBe('center');
+    expect(
+      declared(only('.site-footer-links--faq > .site-footer-break + a')[0], 'padding-left')
+    ).toBe('var(--spacing-2-xs)');
+  });
+
+  test('puts "Back to top" on a line of its own, centred', () => {
+    const only = (selector) => rulesIn(sheet, `${ROOT} ${selector}`);
+    const after = only('.site-footer-inner::after')[0];
+    expect(declared(after, 'flex-basis')).toBe('100%');
+    expect(declared(after, 'order')).toBe('1');
+    const top = only('.site-footer-top');
+    expect(top.map((b) => declared(b, 'order')).filter(Boolean)).toEqual(['2']);
+    expect(top.some((b) => /margin:[^;]*\bauto\b/.test(b))).toBe(true);
+    expect(top.some((b) => declared(b, 'margin-left') === 'auto')).toBe(true);
+    expect(top.some((b) => declared(b, 'margin-right') === 'auto')).toBe(true);
+  });
+});
+
 describe('what the page says', () => {
   test('the Spanish heading of the ways fits one line, and the other two keep theirs', () => {
     expect(content.es.waysHeading).toBe(
@@ -647,7 +701,10 @@ describe("the page's stylesheet", () => {
       .flatMap((list) => list.split(',').map((s) => s.trim()));
 
     expect(selectors.length).toBeGreaterThan(40);
-    expect(selectors.filter((s) => !/^\.landing(\s|$)/.test(s))).toEqual([]);
+    // The shared footer sits outside `.landing`, so its rules hang from the root that holds one.
+    expect(selectors.filter((s) => !/^(\.landing|#root:has\(\.landing\))(\s|$)/.test(s))).toEqual(
+      []
+    );
   });
 });
 
