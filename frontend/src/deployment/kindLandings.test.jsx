@@ -17,7 +17,7 @@ window.scrollTo = vi.fn();
 // The addresses are written out: they are the decision, and the search results hold them.
 const LANDINGS = [
   ['give', 9, '/give-away-or-sell', '/es/regalar-o-vender', '/ca/regalar-o-vendre'],
-  ['lend', 10, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
+  ['lend', 12, '/library-of-things', '/es/biblioteca-de-cosas', '/ca/biblioteca-de-coses'],
   [
     'other',
     9,
@@ -362,5 +362,87 @@ describe('the card about internal resources', () => {
 
   test.each(['es', 'ca', 'en'])('%s attaches the clash to the shared things', (lang) => {
     expect(content.pages.orgs[lang].cards[4]).toMatch(ONLY_SHARED[lang]);
+  });
+});
+
+// The ten boxes the library of things had, word for word, and the two it gained: the returns, third,
+// and the conditions, right after the welcome and instructions PDFs.
+describe('the boxes of the library of things', () => {
+  const BEFORE = {
+    es: [
+      'Presta gratis o alquila por un precio, con fianza si quieres y tus condiciones por escrito.',
+      'Fechas de recogida y devolución, un recordatorio el día antes y cada préstamo anotado hasta que vuelve.',
+      'Tus reglas de préstamo: cuánto puede durar, qué días se recoge y se devuelve, y los días que cerráis.',
+      '¿Cierras por vacaciones? Cierra la biblioteca, o pausa una sola cosa.',
+      '¿Tienes tres taladros? Añádelos como tres unidades y presta los tres juntos o de uno en uno.',
+      'Si pides nombre, dirección, teléfono y documento en los préstamos, se guardan cifrados y se borran tras la devolución.',
+      'Un PDF de bienvenida para el grupo y otro de instrucciones en cada cosa, que se envía en cuanto se confirma el préstamo.',
+      'Una biblioteca comunitaria, donde cada miembro presta sus cosas, y una página «Donar cosas» para que el barrio le done.',
+      'Una red de préstamo: varias entidades prestan desde un mismo estante, cada una con su punto de recogida, su horario y su página.',
+      'Quien dinamiza puede descargar un resumen en CSV de cosas, miembros y préstamos de los últimos 90 días, para contar lo que hacéis.',
+    ],
+    en: [
+      'Lend for free or rent for a fee, with a deposit if you like and your conditions in writing.',
+      'Pick-up and return dates, a reminder the day before, and every loan logged until it comes back.',
+      "Your lending rules: how long a loan can be, which days to collect and return, and the days you're closed.",
+      'Closed for the holidays? Close the library, or pause a single item.',
+      'Got three drills? Add them as three units and lend all three together or one at a time.',
+      'If you ask for name, address, phone and ID on loans, they are stored encrypted and deleted after the return.',
+      'A welcome PDF for the group, and an instructions PDF on every item, sent as soon as the loan is confirmed.',
+      'A community library, where every member lends their own things, and a ‘Donate things’ page so the neighbourhood can give to it.',
+      'A lending network: several organisations lend from one shelf, each with its own pick-up point, hours and page.',
+      'Organisers can download a CSV summary of things, members and loans over the last 90 days, to show what you do.',
+    ],
+    ca: [
+      'Presta gratis o lloga per un preu, amb fiança si vols i les teves condicions per escrit.',
+      'Dates de recollida i devolució, un recordatori el dia abans i cada préstec anotat fins que torna.',
+      'Les teves normes de préstec: quant pot durar, quins dies es recull i es torna, i els dies que tanqueu.',
+      'Tanques per vacances? Tanca la biblioteca, o posa en pausa una sola cosa.',
+      "Tens tres trepants? Afegeix-los com a tres unitats i presta'ls tots tres junts o d'un en un.",
+      "Si als préstecs demanes nom, adreça, telèfon i document, es desen xifrats i s'esborren després de la devolució.",
+      "Un PDF de benvinguda per al grup i un altre d'instruccions a cada cosa, que s'envia tan bon punt es confirma el préstec.",
+      'Una biblioteca comunitària, on cada membre presta les seves coses, i una pàgina «Donar coses» perquè el barri li faci donacions.',
+      "Una xarxa de préstec: diverses entitats presten des d'un mateix prestatge, cadascuna amb el seu punt de recollida, horari i pàgina.",
+      'Qui dinamitza pot descarregar un resum en CSV de coses, membres i préstecs dels últims 90 dies, per explicar el que feu.',
+    ],
+  };
+  const NEW = {
+    es: {
+      returns:
+        '¿Se pasó la fecha? Márcalo como devuelto, o mándale un recordatorio con un clic que, si nadie lo tiene pedido, le da unos días más.',
+      terms:
+        'Tus condiciones de uso, a la vista: las de la biblioteca y las de cada cosa. Y si quieres, quien pide prestado acepta las de la biblioteca antes de llevárselo, y queda anotado qué versión aceptó.',
+    },
+    en: {
+      returns:
+        'Past the return date? Mark it as returned, or send a reminder in one click that, if nobody else has asked for it, gives them a few more days.',
+      terms:
+        "Your terms of use, in plain sight: the library's and each thing's. And if you like, borrowers accept the library's before they take anything, and each loan records which version they accepted.",
+    },
+    ca: {
+      returns:
+        "S'ha passat la data? Marca-ho com a retornat, o envia-li un recordatori amb un clic que, si ningú més ho ha demanat, li dona uns dies més.",
+      terms:
+        "Les teves condicions d'ús, a la vista: les de la biblioteca i les de cada cosa. I si vols, qui demana en préstec accepta les de la biblioteca abans d'endur-s'ho, i queda anotat quina versió va acceptar.",
+    },
+  };
+
+  test.each(['es', 'en', 'ca'])('%s has twelve boxes', (lang) => {
+    expect(content.pages.lend[lang].cards).toHaveLength(12);
+  });
+
+  test.each(['es', 'en', 'ca'])('%s has the returns third and the terms after the PDFs', (lang) => {
+    const cards = content.pages.lend[lang].cards;
+    expect(cards[2]).toBe(NEW[lang].returns);
+    expect(cards[8]).toBe(NEW[lang].terms);
+    expect(cards[1]).toBe(BEFORE[lang][1]);
+    expect(cards[7]).toBe(BEFORE[lang][6]);
+  });
+
+  test.each(['es', 'en', 'ca'])('%s keeps the other ten as they were', (lang) => {
+    const cards = content.pages.lend[lang].cards.filter(
+      (card) => card !== NEW[lang].returns && card !== NEW[lang].terms
+    );
+    expect(cards).toEqual(BEFORE[lang]);
   });
 });
