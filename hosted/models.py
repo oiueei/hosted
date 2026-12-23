@@ -95,7 +95,7 @@ class CreatorGrant(models.Model):
     The reason says why the row exists:
 
     - ``EARLY_ADOPTER``: somebody the operator invited in person at the start. Free for
-      ever, so ``free_until`` is empty.
+      as long as OIUEEI exists, so there is no date to write and ``free_until`` is empty.
     - ``BETA``: somebody who created during the beta. Free until a date.
     - ``PATRON``: somebody who backed the project. Free until a date that follows from what
       they contributed.
