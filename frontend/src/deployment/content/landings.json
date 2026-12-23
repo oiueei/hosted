@@ -75,6 +75,7 @@
         "title": "Give away or sell second-hand things to friends · OIUEEI",
         "description": "A second-hand stall for the people you know: give away or sell what you no longer use, free or for a price. No posting, no fees.",
         "h1": "Give away or sell your second-hand things to people you know.",
+        "intro": "Moving house, children growing up, or a storeroom that won't shut? Add it all, set a price or give it away, and drop a single link in the WhatsApp group. You choose who sees it, with no shipping and no commission.",
         "h2": "Give what you no longer use a second life",
         "cards": [
           "Free or for a price, item by item. Up to you.",
@@ -107,6 +108,7 @@
         "title": "Regala o vende cosas de segunda mano entre amigos · OIUEEI",
         "description": "Un rastrillo de segunda mano para tu gente: regala o vende lo que ya no usas, gratis o con precio. Sin envíos y sin comisiones.",
         "h1": "Regala o vende tus cosas de segunda mano a gente que conoces.",
+        "intro": "¿Te mudas, los niños han crecido o el trastero ya no cierra? Súbelo todo, ponle precio o regálalo, y pasa un solo enlace por el grupo de WhatsApp. Lo ve quien tú quieras, sin envíos ni comisiones.",
         "h2": "Dale una segunda vida a lo que ya no usas",
         "cards": [
           "Gratis o con precio, cosa a cosa. Tú decides.",
@@ -139,6 +141,7 @@
         "title": "Regala o ven coses de segona mà entre amics · OIUEEI",
         "description": "Una paradeta de segona mà per a la teva gent: regala o ven el que ja no fas servir, gratis o amb preu. Sense enviaments ni comissions.",
         "h1": "Regala o ven les teves coses de segona mà a gent que coneixes.",
+        "intro": "Et mudes, els nens han crescut o el traster ja no tanca? Puja-ho tot, posa-hi preu o regala-ho, i passa un sol enllaç pel grup de WhatsApp. Ho veu qui tu vols, sense enviaments ni comissions.",
         "h2": "Dona una segona vida al que ja no fas servir",
         "cards": [
           "Gratis o amb preu, cosa per cosa. Tu decideixes.",
@@ -178,6 +181,7 @@
         "title": "Library of things for your neighbourhood or school · OIUEEI",
         "description": "Start a library of things: lend for free or rent out, with dates, reminders, deposits and your own rules. For neighbours, schools, associations and co-ops.",
         "h1": "A library of things for your neighbourhood, school or association.",
+        "intro": "The drill, the tent, the sewing machine: shared by everyone, instead of one in every home. You decide whether a team adds the things or everyone does, and whether they're kept in one place or in people's homes. No limit on things or members.",
         "h2": "Lend it, rent it, and always know where it is",
         "cards": [
           "Lend for free or rent for a fee, with a deposit if you like and your conditions in writing.",
@@ -221,6 +225,7 @@
         "title": "Biblioteca de cosas para tu barrio o tu escuela · OIUEEI",
         "description": "Monta una biblioteca de cosas: presta gratis o alquila, con fechas, recordatorios, fianzas y tus reglas. Para vecinos, escuelas, asociaciones y cooperativas.",
         "h1": "Una biblioteca de cosas para tu barrio, tu escuela o tu asociación.",
+        "intro": "El taladro, la tienda de campaña, la máquina de coser: compartidos entre todos, en vez de uno en cada casa. Tú decides si las cosas las pone un equipo o las pone todo el mundo, y si se guardan en un local o en casa de cada cual. Sin límite de cosas ni de miembros.",
         "h2": "Préstalo o alquílalo, y sabrás siempre dónde está",
         "cards": [
           "Presta gratis o alquila por un precio, con fianza si quieres y tus condiciones por escrito.",
@@ -264,6 +269,7 @@
         "title": "Biblioteca de coses per al teu barri o escola · OIUEEI",
         "description": "Munta una biblioteca de coses: presta gratis o lloga, amb dates, recordatoris, fiances i les teves normes. Per a veïns, escoles, associacions i cooperatives.",
         "h1": "Una biblioteca de coses per al teu barri, la teva escola o la teva associació.",
+        "intro": "El trepant, la tenda de campanya, la màquina de cosir: compartits entre tots, en lloc d'un a cada casa. Tu decideixes si les coses les posa un equip o les posa tothom, i si es desen en un local o a casa de cadascú. Sense límit de coses ni de membres.",
         "h2": "Presta-ho o lloga-ho, i sabràs sempre on és",
         "cards": [
           "Presta gratis o lloga per un preu, amb fiança si vols i les teves condicions per escrit.",
@@ -314,6 +320,7 @@
         "title": "Book rooms, take orders, share and swap · OIUEEI",
         "description": "Book rooms and machines by the day or the hour, take orders, share a van as a group or swap things without money. For co-ops, associations and groups.",
         "h1": "Every group shares in its own way: OIUEEI has a model that fits yours.",
+        "intro": "A community room by the hour, a van shared by five families, Saturday's bread made to order, one book swapped for another. Each has its own rules, so nobody has to piece it together in a chat.",
         "h2": "Book it, order it, share it, swap it",
         "cards": [
           "Book rooms and machines by the day or by the hour, with the space's opening hours, and each machine's own if it has them.",
@@ -354,6 +361,7 @@
         "title": "Reservas, encargos, cosas en común y trueque · OIUEEI",
         "description": "Reserva salas y máquinas por días u horas, acepta encargos, comparte una furgoneta en grupo o intercambia sin dinero. Para cooperativas, asociaciones y grupos.",
         "h1": "Cada grupo comparte a su manera: OIUEEI tiene un modelo para el tuyo.",
+        "intro": "La sala del ateneo por horas, la furgoneta entre cinco familias, el pan del sábado por encargo, un libro a cambio de otro. Cada cosa tiene sus reglas, y nadie tiene que cuadrarlo a mano en un chat.",
         "h2": "Resérvalo, encárgalo, compártelo, intercámbialo",
         "cards": [
           "Reserva salas y máquinas por días o por horas, con el horario del espacio, y el de cada máquina si tiene el suyo.",
@@ -394,6 +402,7 @@
         "title": "Reserves, encàrrecs, coses en comú i bescanvi · OIUEEI",
         "description": "Reserva sales i màquines per dies o hores, accepta encàrrecs, comparteix una furgoneta o intercanvia sense diners. Per a cooperatives, associacions i grups.",
         "h1": "Cada grup comparteix a la seva manera: OIUEEI té un model per al teu.",
+        "intro": "La sala de l'ateneu per hores, la furgoneta entre cinc famílies, el pa dels dissabtes per encàrrec, un llibre a canvi d'un altre. Cada cosa té les seves regles, i ningú no ha de quadrar-ho a mà en un xat.",
         "h2": "Reserva-ho, encarrega-ho, comparteix-ho, bescanvia-ho",
         "cards": [
           "Reserva sales i màquines per dies o per hores, amb l'horari de l'espai, i el de cada màquina si en té un de propi.",
@@ -441,6 +450,7 @@
         "title": "Library of things for co-ops and associations · OIUEEI",
         "description": "Co-ops, associations and community centres: share things and resources with your members, other organisations and the neighbourhood. No ads, no fees.",
         "h1": "Share the resources your organisation already has: among your people, with other organisations and with the neighbourhood.",
+        "intro": "The co-op's tools, the parents' association's costumes, the community centre's projector. Run it as a team, share a catalogue with other organisations and download the figures for your annual report or grant. It's open source, and if you ever leave, you take your data with you.",
         "h2": "Made for organisations like yours",
         "cards": [
           "For co-ops, associations, parents' associations, community centres and neighbourhood venues in the Social and Solidarity Economy.",
@@ -504,6 +514,7 @@
         "title": "Biblioteca de cosas y recursos para entidades · OIUEEI",
         "description": "Cooperativas, asociaciones, AFA y ateneos: compartid cosas y recursos con vuestros miembros, otras entidades y el barrio. Sin anuncios ni comisiones.",
         "h1": "Compartid los recursos que vuestra entidad ya tiene: entre vuestra gente, con otras entidades y con el barrio.",
+        "intro": "Las herramientas de la cooperativa, los disfraces de la AFA, el proyector del ateneo. Lo lleváis entre varias personas, podéis compartir catálogo con otras entidades y descargáis los datos para la memoria o la subvención. Es software libre: si un día os vais, os lleváis vuestros datos.",
         "h2": "Hecha para entidades como la vuestra",
         "cards": [
           "Para cooperativas, asociaciones, AFA, ateneos, casales y equipamientos de barrio de la Economía Social y Solidaria.",
@@ -567,6 +578,7 @@
         "title": "Biblioteca de coses i recursos per a entitats · OIUEEI",
         "description": "Cooperatives, associacions, AFA i ateneus: compartiu coses i recursos amb els vostres membres, altres entitats i el barri. Sense anuncis ni comissions.",
         "h1": "Compartiu els recursos que la vostra entitat ja té: entre la vostra gent, amb altres entitats i amb el barri.",
+        "intro": "Les eines de la cooperativa, les disfresses de l'AFA, el projector de l'ateneu. Ho porteu entre diverses persones, podeu compartir catàleg amb altres entitats i descarregueu les dades per a la memòria o la subvenció. És programari lliure: si un dia marxeu, us emporteu les vostres dades.",
         "h2": "Feta per a entitats com la vostra",
         "cards": [
           "Per a cooperatives, associacions, AFA, ateneus, casals i equipaments de barri de l'Economia Social i Solidària.",

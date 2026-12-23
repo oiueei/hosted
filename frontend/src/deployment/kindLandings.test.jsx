@@ -206,7 +206,8 @@ describe('the landing of each kind of group', () => {
     }
   });
 
-  // The one page with a paragraph under its title, and answers that lead somewhere.
+  // The page for organisations opens with its paragraph under the title, then its cards, and its
+  // answers lead somewhere.
   test.each([
     ['/for-organisations', 'en', 'Read the privacy notice', 'Look at the examples', '/demos'],
     ['/es/para-entidades', 'es', 'Leer el aviso de privacidad', 'Mira los ejemplos', '/es/demos'],
@@ -218,7 +219,7 @@ describe('the landing of each kind of group', () => {
     const [who, forWhom] = content.pages.orgs[lang].cards;
     const tiles = [...page.querySelectorAll('.kind-cards li')].map((tile) => tile.textContent);
     expect(tiles.slice(0, 2)).toEqual([who, forWhom]);
-    expect(page.querySelector('.kind-intro')).toBeNull();
+    expect(page.querySelector('.kind-intro')).toHaveTextContent(content.pages.orgs[lang].intro);
     const answers = within(page.querySelector('.landing-faq'));
     expect(
       answers.getByRole('link', { name: new RegExp(privacy.replace('’', "'")) })
@@ -265,11 +266,19 @@ describe('the landing of each kind of group', () => {
     expect(paragraph).toHaveTextContent(front.en.more.before);
   });
 
-  test('the other kinds of group have no paragraph under their title', async () => {
-    const page = await visit('/library-of-things');
+  test.each(ADDRESSES)(
+    '%s opens with one paragraph under its title, in %s',
+    async (path, lang, id) => {
+      const page = await visit(path);
+      const intros = page.querySelectorAll('.kind-intro');
+      const h1 = screen.getByRole('heading', { level: 1 });
 
-    expect(page.querySelector('.kind-title p')).toBeNull();
-  });
+      expect(intros).toHaveLength(1);
+      expect(intros[0].tagName).toBe('P');
+      expect(intros[0].textContent).toBe(content.pages[id][lang].intro);
+      expect(h1.nextElementSibling).toBe(intros[0]);
+    }
+  );
 
   // An answer is the same words here as in /faq, where `**` is bold; here it is a plain paragraph.
   test('an answer written with bold shows no asterisks on the landing', async () => {

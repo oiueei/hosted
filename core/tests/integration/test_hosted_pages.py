@@ -352,6 +352,12 @@ class TestEachKindAddress:
             for key, target in (("en", "en"), ("es", "es"), ("ca", "ca"), ("x-default", "en"))
         ]
 
+    def test_opens_with_a_paragraph_under_its_title(self, built, path, lang, kind):
+        copy = LANDINGS["pages"][kind][lang]
+
+        assert copy["intro"].strip()
+        assert f"<h1>{escape(copy['h1'])}</h1><p>{escape(copy['intro'])}</p>" in _root(_get(path))
+
     def test_carries_the_text_of_the_page(self, built, path, lang, kind):
         text = _root(_get(path))
         copy = LANDINGS["pages"][kind][lang]
