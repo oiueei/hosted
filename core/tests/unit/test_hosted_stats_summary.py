@@ -862,11 +862,11 @@ class TestTheNewNamesSection:
     def test_a_name_given_this_week_is_one_line_with_the_kind_the_visibility_and_the_owner(
         self, user
     ):
-        self._named(user, "RC0001", ("casa-del-mig", madrid(date(2026, 10, 14))))
+        self._named(user, "RC0001", ("casa-de-lulu", madrid(date(2026, 10, 14))))
 
         sections = self._report()
 
-        assert self._lines(sections) == {"/c/casa-del-mig": f"library, public, {user.code}, new"}
+        assert self._lines(sections) == {"/c/casa-de-lulu": f"library, public, {user.code}, new"}
         assert _row(sections, NEW_NAMES, "New names") == 1
         assert _row(sections, NEW_NAMES, "Renamed") == 0
 
@@ -993,7 +993,7 @@ class TestTheNewNamesSection:
         assert _row(self._report(), NEW_NAMES, "Real collections with a name") == "1 / 3"
 
     def test_owners_are_named_by_code_and_never_by_address(self, user):
-        self._named(user, "RC0001", ("casa-del-mig", madrid(date(2026, 10, 14))))
+        self._named(user, "RC0001", ("casa-de-lulu", madrid(date(2026, 10, 14))))
 
         section = _section(self._report(), NEW_NAMES)
         text = " ".join(f"{label} {value}" for label, value in section["rows"])

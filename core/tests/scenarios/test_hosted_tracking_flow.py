@@ -1,8 +1,8 @@
 """End-to-end tracking scenario: Carlos's example flow, and the 19 metrics it feeds.
 
-Reproduces (illustrative dates) — one CREATOR (Chiara) and one GUEST who converts:
+Reproduces (illustrative dates) — one CREATOR (Lala) and one GUEST who converts:
 
-    01/01  Chiara creates a COLLECTION
+    01/01  Lala creates a COLLECTION
     02/01  the COLLECTION invites the GUEST (who joins)
     03/01  a THING is added   (+ a second THING added and removed, to exercise both)
     01/02  the GUEST asks a FAQ about the THING
@@ -46,46 +46,44 @@ def _stamp(obj, when):
 
 def _build_flow():
     K = Event.Kind
-    chiara = User.objects.create(code="CHIARA", email="lala@your-domain.test", name="Chiara")
-    chiara.created = D["coll"].date()
-    chiara.save(update_fields=["created"])
+    lala = User.objects.create(code="LALA01", email="lala@your-domain.test", name="Lala")
+    lala.created = D["coll"].date()
+    lala.save(update_fields=["created"])
     guest = User.objects.create(code="GUEST1", email="lele@your-domain.test", name="Guest")
     guest.created = D["join"].date()
     guest.save(update_fields=["created"])
 
-    # 01/01 — Chiara creates a collection.
-    coll = Collection.objects.create(
-        code="CCOLL1", owner=chiara, headline="Chiara's", mode="COMMUNITY"
-    )
+    # 01/01 — Lala creates a collection.
+    coll = Collection.objects.create(code="CCOLL1", owner=lala, headline="Lala's", mode="COMMUNITY")
     _stamp(coll, D["coll"])
-    Event.log(K.USER_JOINED, actor=chiara, created=D["coll"])
-    Event.log(K.COLLECTION_CREATED, actor=chiara, collection=coll, created=D["coll"])
-    DailyActivity.objects.create(code="DAC101", user=chiara, date=D["coll"].date())
+    Event.log(K.USER_JOINED, actor=lala, created=D["coll"])
+    Event.log(K.COLLECTION_CREATED, actor=lala, collection=coll, created=D["coll"])
+    DailyActivity.objects.create(code="DAC101", user=lala, date=D["coll"].date())
 
     # 02/01 — invite the guest; the guest joins.
     coll.invites.add(guest)
     Event.log(K.USER_JOINED, actor=guest, created=D["join"])
     Event.log(K.MEMBER_JOINED, actor=guest, collection=coll, created=D["join"])
-    DailyActivity.objects.create(code="DAC102", user=chiara, date=D["join"].date())
+    DailyActivity.objects.create(code="DAC102", user=lala, date=D["join"].date())
     DailyActivity.objects.create(code="DAG102", user=guest, date=D["join"].date())
 
     # 03/01 — add a thing (survives), plus a second one added and removed.
-    thing = Thing.objects.create(code="CTHNG1", owner=chiara, headline="Drill", type="GIFT_THING")
+    thing = Thing.objects.create(code="CTHNG1", owner=lala, headline="Drill", type="GIFT_THING")
     _stamp(thing, D["thing"])
     coll.things.add(thing)
-    Event.log(K.THING_ADDED, actor=chiara, collection=coll, thing=thing, created=D["thing"])
+    Event.log(K.THING_ADDED, actor=lala, collection=coll, thing=thing, created=D["thing"])
     Event.log(
         K.THING_ADDED,
-        actor=chiara,
+        actor=lala,
         collection=coll,
         thing="CTHNG2",
         thing_type="SELL_THING",
         created=D["thing"],
     )
     Event.log(
-        K.THING_REMOVED, actor=chiara, thing="CTHNG2", thing_type="SELL_THING", created=D["thing"]
+        K.THING_REMOVED, actor=lala, thing="CTHNG2", thing_type="SELL_THING", created=D["thing"]
     )
-    DailyActivity.objects.create(code="DAC103", user=chiara, date=D["thing"].date())
+    DailyActivity.objects.create(code="DAC103", user=lala, date=D["thing"].date())
 
     # 01/02 — guest asks a FAQ.
     FAQ.objects.create(code="CFAQ01", thing=thing, questioner=guest, question="Works?")
@@ -99,7 +97,7 @@ def _build_flow():
         thing_type="GIFT_THING",
         requester_code=guest,
         requester_email=guest.email,
-        owner_code=chiara,
+        owner_code=lala,
         status="ACCEPTED",
     )
     _stamp(booking, D["hold"])
@@ -108,7 +106,7 @@ def _build_flow():
     )
     Event.log(K.HOLD_ACCEPTED, actor=guest, thing=thing, thing_type="GIFT_THING", created=D["hold"])
     DailyActivity.objects.create(code="DAG202", user=guest, date=D["hold"].date())
-    DailyActivity.objects.create(code="DAC202", user=chiara, date=D["hold"].date())
+    DailyActivity.objects.create(code="DAC202", user=lala, date=D["hold"].date())
 
     # 01/03 — guest creates their own collection → guest becomes a creator.
     coll_b = Collection.objects.create(
@@ -117,7 +115,7 @@ def _build_flow():
     _stamp(coll_b, D["convert"])
     Event.log(K.COLLECTION_CREATED, actor=guest, collection=coll_b, created=D["convert"])
     DailyActivity.objects.create(code="DAG301", user=guest, date=D["convert"].date())
-    return chiara, guest, coll, thing
+    return lala, guest, coll, thing
 
 
 @pytest.mark.django_db
@@ -135,7 +133,7 @@ class TestTrackingFlow:
 
     def test_population_and_conversion(self):
         s = self._report()
-        # Chiara is a creator; the guest converted, so 2 creators / 0 pure guests.
+        # Lala is a creator; the guest converted, so 2 creators / 0 pure guests.
         assert _row(s, "Users (real)", "Creators (own ≥1 real collection)") == 2
         assert _row(s, "Users (real)", "Guests (invited only)") == 0
         assert _row(s, "Conversion", "Guest → creator conversions") == 1
@@ -147,7 +145,7 @@ class TestTrackingFlow:
         assert _row(s, "Collections (real)", "Total") == 2
         assert _row(s, "Collections (real)", "Active (status ACTIVE)") == 2
         assert _row(s, "Collections (real)", "Avg collections per creator") == "1.0"
-        # Chiara's collection has 1 guest; the guest's has none → 0.5 avg.
+        # Lala's collection has 1 guest; the guest's has none → 0.5 avg.
         assert _row(s, "Collections (real)", "Avg guests per collection") == "0.5"
         # One thing survives; the second was removed.
         assert _row(s, "Things (real)", "Total") == 1
