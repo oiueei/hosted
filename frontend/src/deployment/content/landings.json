@@ -218,6 +218,21 @@
             "id": "montar",
             "q": "How do I set up a library of things?",
             "a": "Gather things (you can switch on the \"Donate things\" page so people can bring you theirs), decide how long they are lent for, which days they are picked up and whether you ask for a deposit, invite people with a link or a QR code, and lend: each loan is noted down until the thing comes back."
+          },
+          {
+            "id": "local",
+            "q": "Does it work for a library of things with its own premises?",
+            "a": "Yes. Things can be kept in one place or in each person's home. Add your catalogue one by one or with a CSV, then decide which days things are collected, how long loans last and whether you ask for a deposit. Several people can run it together, and OIUEEI reminds both sides the day before collection and return. What it doesn't do: take card payments, scan barcodes or keep a repair history."
+          },
+          {
+            "id": "programa",
+            "q": "How is it different from lending management software?",
+            "a": "Management software is built for a front desk: card payments, barcodes, repairs. OIUEEI is built for a group that already knows each other: you get in with a link, it works on your phone and, if you like, everyone can add their own things. Besides lending, you can give away, sell, book, take orders or swap. If you have long queues at the desk, choose the former; if you want to start this week without training anyone, try OIUEEI."
+          },
+          {
+            "id": "cobros",
+            "q": "Can I charge fees, rent or deposits?",
+            "a": "You can set a price on each thing and a deposit on anything lent or rented; membership fees are handled separately. You settle the money between yourselves: in cash, by bank transfer or however you like. OIUEEI doesn't take payments, hold money or charge commission. If you need automatic card payments, another tool will suit you better."
           }
         ]
       },
@@ -262,6 +277,21 @@
             "id": "montar",
             "q": "¿Cómo monto una biblioteca de cosas?",
             "a": "Junta cosas (puedes activar la página «Donar cosas» para que te las hagan llegar), decide cuánto tiempo se prestan, qué días se recogen y si pides fianza, invita a la gente con un enlace o un código QR, y presta: cada préstamo queda apuntado hasta que la cosa vuelve."
+          },
+          {
+            "id": "local",
+            "q": "¿Sirve para una biblioteca de cosas con local?",
+            "a": "Sí. Las cosas pueden estar en un local o en casa de cada cual. Subís el catálogo, de una en una o con un CSV, y decidís qué días se recoge, cuánto dura el préstamo y si pedís fianza. Varias personas pueden llevarla a la vez, y OIUEEI avisa a ambas partes el día antes de recoger y de devolver. Lo que no hace: cobrar con tarjeta, leer códigos de barras ni llevar un historial de reparaciones."
+          },
+          {
+            "id": "programa",
+            "q": "¿En qué se diferencia de un programa de gestión de préstamos?",
+            "a": "Un programa de gestión está hecho para un mostrador: cobros con tarjeta, códigos de barras, reparaciones. OIUEEI está hecho para un grupo que se conoce: se entra con un enlace, funciona en el móvil y, si queréis, cada persona puede subir sus cosas. Además de prestar, sirve para regalar, vender, reservar, encargar o hacer trueque. Si tenéis mucha cola en el mostrador, elegid lo primero; si queréis empezar esta semana sin formar a nadie, probad OIUEEI."
+          },
+          {
+            "id": "cobros",
+            "q": "¿Puedo cobrar cuotas, alquileres o fianzas?",
+            "a": "Puedes poner un precio a cada cosa y una fianza a lo que se presta o se alquila; las cuotas las lleváis aparte. El dinero os lo pasáis entre vosotros: en efectivo, por Bizum o como prefiráis. OIUEEI no cobra, no guarda dinero y no se lleva comisión. Si necesitas cobrar con tarjeta de forma automática, te conviene otra herramienta."
           }
         ]
       },
@@ -306,6 +336,21 @@
             "id": "montar",
             "q": "Com munto una biblioteca de coses?",
             "a": "Aplega coses (pots activar la pàgina «Donar coses» perquè te les facin arribar), decideix quant de temps es presten, quins dies es recullen i si demanes fiança, convida la gent amb un enllaç o un codi QR, i presta: cada préstec queda anotat fins que la cosa torna."
+          },
+          {
+            "id": "local",
+            "q": "Serveix per a una biblioteca de coses amb local?",
+            "a": "Sí. Les coses poden ser en un local o a casa de cadascú. Pugeu el catàleg, d'una en una o amb un CSV, i decidiu quins dies es recull, quant dura el préstec i si demaneu fiança. La poden portar diverses persones alhora, i OIUEEI avisa totes dues parts el dia abans de recollir i de tornar. El que no fa: cobrar amb targeta, llegir codis de barres ni portar un historial de reparacions."
+          },
+          {
+            "id": "programa",
+            "q": "En què es diferencia d'un programa de gestió de préstecs?",
+            "a": "Un programa de gestió està fet per a un taulell: cobraments amb targeta, codis de barres, reparacions. OIUEEI està fet per a un grup que es coneix: s'hi entra amb un enllaç, funciona al mòbil i, si voleu, cada persona pot pujar les seves coses. A més de prestar, serveix per regalar, vendre, reservar, encarregar o fer bescanvis. Si teniu molta cua al taulell, trieu el primer; si voleu començar aquesta setmana sense formar ningú, proveu OIUEEI."
+          },
+          {
+            "id": "cobros",
+            "q": "Puc cobrar quotes, lloguers o fiances?",
+            "a": "Pots posar un preu a cada cosa i una fiança al que es presta o es lloga; les quotes les porteu a part. Els diners us els passeu entre vosaltres: en efectiu, per Bizum o com preferiu. OIUEEI no cobra, no guarda diners i no s'emporta cap comissió. Si necessites cobrar amb targeta de manera automàtica, et convé una altra eina."
           }
         ]
       }
@@ -493,6 +538,11 @@
             "a": "Download your data whenever you like: each person's and the whole group. And if OIUEEI ever closed, there would be at least 90 days' notice."
           },
           {
+            "id": "quien",
+            "q": "Who is behind it, and what if it closes one day?",
+            "a": "One person: Carlos Alberto, a designer in Barcelona. It's a personal project, with no company or investors. If OIUEEI were to close, you'd get at least 90 days' notice and could download your data. It's also open source (EUPL-1.2), so anyone can host it on their own server and carry on using it."
+          },
+          {
             "id": "empezar",
             "q": "Where do we start?",
             "a": "Look at the examples, no account needed. Then sign in with your email, create a group with ten things and invite the first people. If you have questions, write to us and we will get back to you.",
@@ -557,6 +607,11 @@
             "a": "Descargáis vuestros datos cuando queráis: los de cada persona y el grupo entero. Y si OIUEEI cerrara, se avisaría con 90 días como mínimo."
           },
           {
+            "id": "quien",
+            "q": "¿Quién está detrás, y qué pasa si un día cierra?",
+            "a": "Una persona: Carlos Alberto, diseñador, en Barcelona. Es un proyecto personal, sin empresa ni inversores. Si OIUEEI cerrara, se avisaría con al menos 90 días y podrías descargar tus datos. Además es software libre (EUPL-1.2): cualquiera puede alojarlo en su propio servidor y seguir usándolo."
+          },
+          {
             "id": "empezar",
             "q": "¿Por dónde empezamos?",
             "a": "Mirad los ejemplos, sin cuenta. Después entrad con vuestro correo, cread un grupo con diez cosas e invitad a las primeras personas. Si tenéis dudas, escribidnos y os respondemos.",
@@ -619,6 +674,11 @@
             "id": "irse",
             "q": "I si un dia volem marxar?",
             "a": "Descarregueu les vostres dades quan vulgueu: les de cada persona i el grup sencer. I si OIUEEI tanqués, s'avisaria amb 90 dies com a mínim."
+          },
+          {
+            "id": "quien",
+            "q": "Qui hi ha al darrere, i què passa si un dia tanca?",
+            "a": "Una persona: en Carlos Alberto, dissenyador, a Barcelona. És un projecte personal, sense empresa ni inversors. Si OIUEEI tanqués, s'avisaria amb 90 dies com a mínim i podries descarregar les teves dades. A més, és programari lliure (EUPL-1.2): qualsevol pot allotjar-lo al seu propi servidor i continuar fent-lo servir."
           },
           {
             "id": "empezar",

@@ -78,6 +78,11 @@
     "a": "Seis maneras de compartir en un solo sitio: regalar o vender, prestar o alquilar, reservar salas y máquinas, aceptar encargos, compartir cosas en grupo e intercambiar. **Está pensado para grupos que se conocen, no para un mercado abierto.** Las reservas se pueden ceder entre personas, los trueques van por turnos y varias entidades pueden prestar desde una misma estantería. Cada cosa se puede escribir en tres idiomas a la vez. Y no hay contraseñas, ni anuncios, ni rastreo."
   },
   {
+    "id": "programa",
+    "q": "¿En qué se diferencia de un programa de gestión de préstamos?",
+    "a": "Un programa de gestión está hecho para un mostrador: cobros con tarjeta, códigos de barras, reparaciones. OIUEEI está hecho para un grupo que se conoce: se entra con un enlace, funciona en el móvil y, si queréis, cada persona puede subir sus cosas. Además de prestar, sirve para regalar, vender, reservar, encargar o hacer trueque. Si tenéis mucha cola en el mostrador, elegid lo primero; si queréis empezar esta semana sin formar a nadie, probad OIUEEI."
+  },
+  {
     "id": "vender-o-regalar",
     "q": "¿Puedo vender cosas o solo regalarlas?",
     "a": "Las dos cosas. Cada cosa es gratis o tiene un precio, y puedes cambiarlo cuando quieras. El pago lo arregláis entre vosotros, en mano o como acordéis: OIUEEI no se queda nada. Si vendes como actividad profesional, los impuestos y las normas de consumo son cosa tuya."
@@ -93,6 +98,16 @@
     "a": "Junta cosas (puedes activar la página «Donar cosas» para que te las hagan llegar), decide cuánto tiempo se prestan, qué días se recogen y si pides fianza, invita a la gente con un enlace o un código QR, y presta: cada préstamo queda apuntado hasta que la cosa vuelve."
   },
   {
+    "id": "local",
+    "q": "¿Sirve para una biblioteca de cosas con local?",
+    "a": "Sí. Las cosas pueden estar en un local o en casa de cada cual. Subís el catálogo, de una en una o con un CSV, y decidís qué días se recoge, cuánto dura el préstamo y si pedís fianza. Varias personas pueden llevarla a la vez, y OIUEEI avisa a ambas partes el día antes de recoger y de devolver. Lo que no hace: cobrar con tarjeta, leer códigos de barras ni llevar un historial de reparaciones."
+  },
+  {
+    "id": "limites",
+    "q": "¿Hay un límite de cosas o de personas?",
+    "a": "No. Puedes subir todas las cosas e invitar a todas las personas que necesite tu grupo."
+  },
+  {
     "id": "reservas-por-horas",
     "q": "¿Cómo funcionan las reservas por horas?",
     "a": "Quien lleva el espacio pone su horario, y cada máquina puede tener el suyo. Los miembros eligen un día y una hora dentro de él, desde la reserva más corta hasta la más larga que permitas. Si el hueco está libre, se confirma al momento, y puede aparecer en el Google Calendar de quien dinamiza."
@@ -106,6 +121,11 @@
     "id": "compras",
     "q": "¿Hay compras dentro de la app?",
     "a": "No. Dentro de la app no se vende nada: ni extras, ni funciones premium, ni pagos por destacar."
+  },
+  {
+    "id": "cobros",
+    "q": "¿Puedo cobrar cuotas, alquileres o fianzas?",
+    "a": "Puedes poner un precio a cada cosa y una fianza a lo que se presta o se alquila; las cuotas las lleváis aparte. El dinero os lo pasáis entre vosotros: en efectivo, por Bizum o como prefiráis. OIUEEI no cobra, no guarda dinero y no se lleva comisión. Si necesitas cobrar con tarjeta de forma automática, te conviene otra herramienta."
   },
   {
     "id": "precio",
@@ -145,6 +165,11 @@
     "a": "No. OIUEEI está en **fase beta**: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar. Lo dicen también el aviso legal y el repositorio, y el día que eso cambie lo hará en todos a la vez."
   },
   {
+    "id": "quien",
+    "q": "¿Quién está detrás, y qué pasa si un día cierra?",
+    "a": "Una persona: Carlos Alberto, diseñador, en Barcelona. Es un proyecto personal, sin empresa ni inversores. Si OIUEEI cerrara, se avisaría con al menos 90 días y podrías descargar tus datos. Además es software libre (EUPL-1.2): cualquiera puede alojarlo en su propio servidor y seguir usándolo."
+  },
+  {
     "id": "idiomas",
     "q": "¿Está en catalán?",
     "a": "Sí. La interfaz y los correos están en **catalán, castellano e inglés**, y cada persona elige el suyo sin depender de lo que hayan elegido los demás. Además, quien gestiona un grupo puede escribir el título, la descripción y las etiquetas en varios idiomas a la vez, y cada miembro lee la versión que le toca."
@@ -158,6 +183,11 @@
     "id": "reservas",
     "q": "¿Cómo funcionan las reservas?",
     "a": "Los **préstamos y alquileres** van con fechas: se elige un tramo en el calendario y quien gestiona la cosa acepta o rechaza. Los **regalos y las ventas** no llevan fechas; se piden y ya está. Una solicitud sin responder caduca sola a las 72 horas, y un grupo puede fijar de antemano las duraciones o los días de recogida y devolución que le encajen."
+  },
+  {
+    "id": "avisos",
+    "q": "¿Cómo llegan los avisos?",
+    "a": "Por correo y dentro de la app, sin instalar nada: cuando alguien pide una cosa, cuando se le contesta y el día antes de recoger y de devolver. Quien lleva el grupo también puede ver las reservas en su Google Calendar. Hoy no hay notificaciones push en el móvil ni avisos por WhatsApp. Si no te llega un correo, mira en la carpeta de spam."
   },
   {
     "id": "contacto",

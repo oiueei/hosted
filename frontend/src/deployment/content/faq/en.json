@@ -78,6 +78,11 @@
     "a": "Six ways to share in one place: give away or sell, lend or rent out, book rooms and machines, take orders, share things as a group and swap. **It's built for groups that know each other, not for an open market.** Bookings can be handed over between people, swaps go back and forth in turns, and several organisations can lend from one shelf. Every item can be written in three languages at once. And there are no passwords, no ads and no tracking."
   },
   {
+    "id": "programa",
+    "q": "How is it different from lending management software?",
+    "a": "Management software is built for a front desk: card payments, barcodes, repairs. OIUEEI is built for a group that already knows each other: you get in with a link, it works on your phone and, if you like, everyone can add their own things. Besides lending, you can give away, sell, book, take orders or swap. If you have long queues at the desk, choose the former; if you want to start this week without training anyone, try OIUEEI."
+  },
+  {
     "id": "vender-o-regalar",
     "q": "Can I sell things, or only give them away?",
     "a": "Both. Each item is free or has a price, and you can change it whenever you like. You sort out payment between you, face to face or however you agree: OIUEEI takes no cut. If you sell as a business, taxes and consumer rules are your responsibility."
@@ -93,6 +98,16 @@
     "a": "Gather things (you can switch on the \"Donate things\" page so people can bring you theirs), decide how long they are lent for, which days they are picked up and whether you ask for a deposit, invite people with a link or a QR code, and lend: each loan is noted down until the thing comes back."
   },
   {
+    "id": "local",
+    "q": "Does it work for a library of things with its own premises?",
+    "a": "Yes. Things can be kept in one place or in each person's home. Add your catalogue one by one or with a CSV, then decide which days things are collected, how long loans last and whether you ask for a deposit. Several people can run it together, and OIUEEI reminds both sides the day before collection and return. What it doesn't do: take card payments, scan barcodes or keep a repair history."
+  },
+  {
+    "id": "limites",
+    "q": "Is there a limit on things or people?",
+    "a": "No. You can add as many things and invite as many people as your group needs."
+  },
+  {
     "id": "reservas-por-horas",
     "q": "How do bookings by the hour work?",
     "a": "Whoever runs the space sets its opening hours, and each machine can have its own. Members pick a day and a time within them, from the shortest to the longest booking you allow. If the slot's free, it's confirmed straight away, and it can show up in the organisers' Google Calendar."
@@ -106,6 +121,11 @@
     "id": "compras",
     "q": "Are there in-app purchases?",
     "a": "No. Nothing is sold inside the app: no extras, no premium features, no paid boosts."
+  },
+  {
+    "id": "cobros",
+    "q": "Can I charge fees, rent or deposits?",
+    "a": "You can set a price on each thing and a deposit on anything lent or rented; membership fees are handled separately. You settle the money between yourselves: in cash, by bank transfer or however you like. OIUEEI doesn't take payments, hold money or charge commission. If you need automatic card payments, another tool will suit you better."
   },
   {
     "id": "precio",
@@ -145,6 +165,11 @@
     "a": "No. OIUEEI is in **beta**: it works and groups use it, but we are still polishing it and you will find rough edges. The legal notice and the repository say the same, and the day that changes it will change everywhere at once."
   },
   {
+    "id": "quien",
+    "q": "Who is behind it, and what if it closes one day?",
+    "a": "One person: Carlos Alberto, a designer in Barcelona. It's a personal project, with no company or investors. If OIUEEI were to close, you'd get at least 90 days' notice and could download your data. It's also open source (EUPL-1.2), so anyone can host it on their own server and carry on using it."
+  },
+  {
     "id": "idiomas",
     "q": "Is it available in Catalan?",
     "a": "Yes. The interface and the emails are in **Catalan, Spanish and English**, and each person picks their own regardless of what everyone else picked. On top of that, whoever runs a group can write the title, the description and the tags in several languages at once, and each member reads the one that is theirs."
@@ -158,6 +183,11 @@
     "id": "reservas",
     "q": "How do bookings work?",
     "a": "**Loans and rentals** come with dates: you pick a stretch of the calendar and whoever runs the thing accepts or declines. **Gifts and sales** carry no dates; you ask, and that is that. An unanswered request expires on its own after 72 hours, and a group can set in advance the lengths, or the pickup and return days, that suit it."
+  },
+  {
+    "id": "avisos",
+    "q": "How do notifications arrive?",
+    "a": "By email and in the app, with nothing to install: when someone asks for a thing, when they get an answer, and the day before collection and return. Whoever runs the group can also see bookings in their Google Calendar. There are no phone push or WhatsApp notifications today. If an email doesn't turn up, check your spam folder."
   },
   {
     "id": "contacto",

@@ -33,7 +33,7 @@ const LANDINGS = [
 const QUESTIONS = {
   give: { count: 3 },
   lend: {
-    count: 4,
+    count: 7,
     en: 'Frequently asked questions',
     es: 'Preguntas frecuentes',
     ca: 'Preguntes freqüents',
@@ -47,7 +47,7 @@ const QUESTIONS = {
 };
 
 QUESTIONS.orgs = {
-  count: 6,
+  count: 7,
   en: 'What organisations usually ask',
   es: 'Lo que suele preguntar una entidad',
   ca: 'El que sol preguntar una entitat',

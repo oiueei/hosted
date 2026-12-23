@@ -55,6 +55,7 @@ KIND_ADDRESSES = [
 ]
 DOORS = json.loads(hosted_pages.DOORS_FILE.read_text(encoding="utf-8"))
 FAQ_ADDRESSES = [("/faq", "en"), ("/es/faq", "es"), ("/ca/faq", "ca")]
+NEW_FAQ_IDS = ("local", "limites", "programa", "cobros", "avisos", "quien")
 POPIN_ADDRESSES = [("/popin", "en"), ("/es/popin", "es"), ("/ca/popin", "ca")]
 # The addresses are written out: they are the decision, and the search results hold them.
 CONTRIBUTING_ADDRESSES = [
@@ -368,7 +369,7 @@ class TestEachKindAddress:
         for item in (*copy["cards"], *common["items"]):
             assert f"<li>{escape(item)}</li>" in text
         asked = {question["id"]: question for question in COPY[lang]["questions"]}
-        assert len(copy["questions"]) == {"give": 3, "lend": 4, "other": 4, "orgs": 6}[kind]
+        assert len(copy["questions"]) == {"give": 3, "lend": 7, "other": 4, "orgs": 7}[kind]
         title = copy.get("questionsHeading", COPY[lang]["questionsHeading"])
         assert title == {
             "give": COPY[lang]["questionsHeading"],
@@ -555,6 +556,15 @@ def test_the_structured_data_offers_the_service_and_not_the_code(built, path, la
     for script in scripts:
         data = json.loads(script)
         assert not {"license", "isBasedOn"} & set(data)
+        if data["@type"] == "FAQPage":
+            # The answer about who runs the service names its licence, as a fact for the reader;
+            # that one mention is allowed and the data still offers no code.
+            who = next(e for e in _faq(lang) if e["id"] == "quien")
+            item = next(i for i in data["mainEntity"] if i["name"] == who["q"])
+            answer = item["acceptedAnswer"]["text"]
+            assert answer.count("(EUPL-1.2)") == 1
+            item["acceptedAnswer"]["text"] = answer.replace("(EUPL-1.2)", "", 1)
+            script = json.dumps(data, ensure_ascii=False)
         for word in ("github", "eupl", "licen"):
             assert word not in script.lower()
 
@@ -605,6 +615,24 @@ class TestTheHelpPage:
         answers = [item["acceptedAnswer"]["text"] for item in data["mainEntity"]]
         assert all(answers)
         assert not any("**" in answer for answer in answers)
+
+    def test_answers_what_the_app_does_not_do_its_limits_money_notices_and_who_runs_it(
+        self, built, path, lang
+    ):
+        body = _get(path)
+        text = _root(body)
+        script = re.search(r'<script type="application/ld\+json">(.*?)</script>', body)
+        asked = {
+            item["name"]: item["acceptedAnswer"]["text"]
+            for item in json.loads(script.group(1))["mainEntity"]
+        }
+        entries = {entry["id"]: entry for entry in _faq(lang)}
+
+        for id_ in NEW_FAQ_IDS:
+            entry = entries[id_]
+            assert f'<h2 id="{id_}">{escape(entry["q"])}</h2>' in text
+            plain = re.sub(r"(?m)^- ", "", entry["a"].replace("**", ""))
+            assert asked[entry["q"]] == plain
 
 
 @pytest.mark.parametrize(("path", "lang"), POPIN_ADDRESSES)

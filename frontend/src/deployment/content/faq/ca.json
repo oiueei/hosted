@@ -78,6 +78,11 @@
     "a": "Sis maneres de compartir en un sol lloc: regalar o vendre, prestar o llogar, reservar sales i màquines, acceptar encàrrecs, compartir coses en grup i bescanviar. **Està pensat per a grups que es coneixen, no per a un mercat obert.** Les reserves es poden cedir entre persones, els bescanvis van per torns i diverses entitats poden prestar des d'un mateix prestatge. Cada cosa es pot escriure en tres idiomes alhora. I no hi ha contrasenyes, ni anuncis, ni rastreig."
   },
   {
+    "id": "programa",
+    "q": "En què es diferencia d'un programa de gestió de préstecs?",
+    "a": "Un programa de gestió està fet per a un taulell: cobraments amb targeta, codis de barres, reparacions. OIUEEI està fet per a un grup que es coneix: s'hi entra amb un enllaç, funciona al mòbil i, si voleu, cada persona pot pujar les seves coses. A més de prestar, serveix per regalar, vendre, reservar, encarregar o fer bescanvis. Si teniu molta cua al taulell, trieu el primer; si voleu començar aquesta setmana sense formar ningú, proveu OIUEEI."
+  },
+  {
     "id": "vender-o-regalar",
     "q": "Puc vendre coses o només regalar-les?",
     "a": "Totes dues coses. Cada cosa és gratis o té un preu, i el pots canviar quan vulguis. El pagament l'arregleu entre vosaltres, en mà o com acordeu: OIUEEI no es queda res. Si vens com a activitat professional, els impostos i les normes de consum són cosa teva."
@@ -93,6 +98,16 @@
     "a": "Aplega coses (pots activar la pàgina «Donar coses» perquè te les facin arribar), decideix quant de temps es presten, quins dies es recullen i si demanes fiança, convida la gent amb un enllaç o un codi QR, i presta: cada préstec queda anotat fins que la cosa torna."
   },
   {
+    "id": "local",
+    "q": "Serveix per a una biblioteca de coses amb local?",
+    "a": "Sí. Les coses poden ser en un local o a casa de cadascú. Pugeu el catàleg, d'una en una o amb un CSV, i decidiu quins dies es recull, quant dura el préstec i si demaneu fiança. La poden portar diverses persones alhora, i OIUEEI avisa totes dues parts el dia abans de recollir i de tornar. El que no fa: cobrar amb targeta, llegir codis de barres ni portar un historial de reparacions."
+  },
+  {
+    "id": "limites",
+    "q": "Hi ha un límit de coses o de persones?",
+    "a": "No. Pots pujar totes les coses i convidar totes les persones que necessiti el teu grup."
+  },
+  {
     "id": "reservas-por-horas",
     "q": "Com funcionen les reserves per hores?",
     "a": "Qui porta l'espai posa el seu horari, i cada màquina pot tenir el seu. Els membres trien un dia i una hora dins d'aquest horari, des de la reserva més curta fins a la més llarga que permetis. Si el forat és lliure, es confirma al moment, i pot aparèixer al Google Calendar de qui dinamitza."
@@ -106,6 +121,11 @@
     "id": "compras",
     "q": "Hi ha compres dins l'app?",
     "a": "No. Dins l'app no es ven res: ni extres, ni funcions prèmium, ni pagaments per destacar."
+  },
+  {
+    "id": "cobros",
+    "q": "Puc cobrar quotes, lloguers o fiances?",
+    "a": "Pots posar un preu a cada cosa i una fiança al que es presta o es lloga; les quotes les porteu a part. Els diners us els passeu entre vosaltres: en efectiu, per Bizum o com preferiu. OIUEEI no cobra, no guarda diners i no s'emporta cap comissió. Si necessites cobrar amb targeta de manera automàtica, et convé una altra eina."
   },
   {
     "id": "precio",
@@ -145,6 +165,11 @@
     "a": "No. OIUEEI és en **fase beta**: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar. Ho diuen també l'avís legal i el repositori, i el dia que això canviï ho farà a tot arreu alhora."
   },
   {
+    "id": "quien",
+    "q": "Qui hi ha al darrere, i què passa si un dia tanca?",
+    "a": "Una persona: en Carlos Alberto, dissenyador, a Barcelona. És un projecte personal, sense empresa ni inversors. Si OIUEEI tanqués, s'avisaria amb 90 dies com a mínim i podries descarregar les teves dades. A més, és programari lliure (EUPL-1.2): qualsevol pot allotjar-lo al seu propi servidor i continuar fent-lo servir."
+  },
+  {
     "id": "idiomas",
     "q": "És en català?",
     "a": "Sí. La interfície i els correus són en **català, castellà i anglès**, i cada persona tria el seu sense dependre del que hagin triat els altres. A més, qui gestiona un grup pot escriure el títol, la descripció i les etiquetes en diversos idiomes alhora, i cada membre llegeix la versió que li toca."
@@ -158,6 +183,11 @@
     "id": "reservas",
     "q": "Com funcionen les reserves?",
     "a": "Els **préstecs i lloguers** van amb dates: es tria un tram al calendari i qui gestiona la cosa accepta o rebutja. Els **regals i les vendes** no porten dates; es demanen i ja està. Una sol·licitud sense resposta caduca sola al cap de 72 hores, i un grup pot fixar per endavant les durades o els dies de recollida i devolució que li encaixin."
+  },
+  {
+    "id": "avisos",
+    "q": "Com arriben els avisos?",
+    "a": "Per correu i dins de l'app, sense instal·lar res: quan algú demana una cosa, quan se li respon i el dia abans de recollir i de tornar. Qui porta el grup també pot veure les reserves al seu Google Calendar. Avui no hi ha notificacions push al mòbil ni avisos per WhatsApp. Si no t'arriba un correu, mira a la carpeta de correu brossa."
   },
   {
     "id": "contacto",

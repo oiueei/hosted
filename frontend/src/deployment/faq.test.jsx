@@ -314,9 +314,10 @@ describe('the three languages stay one page', () => {
 
 describe('the question about getting in touch', () => {
   test.each(LANGUAGES)(
-    '%s: it comes right after "reservas", word for word, with no link',
+    '%s: it comes right after "avisos", word for word, with no link',
     (lang, entries) => {
-      const index = entries.findIndex((entry) => entry.id === 'reservas');
+      // "avisos" sits between "reservas" and this one.
+      const index = entries.findIndex((entry) => entry.id === 'avisos');
       const entry = entries[index + 1];
 
       expect(entry.id).toBe('contacto');
@@ -337,7 +338,7 @@ describe('the question about getting in touch', () => {
   );
 
   test.each(LANGUAGES)(
-    '%s: the page shows it as the next section after "reservas"',
+    '%s: the page shows it as the next section after "avisos"',
     async (lang, entries) => {
       await switchLanguage(i18n, lang);
       window.history.pushState({}, '', '/faq');
@@ -347,7 +348,7 @@ describe('the question about getting in touch', () => {
       await settle(globalThis.fetch);
 
       const ids = Array.from(document.querySelectorAll('details[id]')).map((row) => row.id);
-      expect(ids.indexOf('contacto')).toBe(ids.indexOf('reservas') + 1);
+      expect(ids.indexOf('contacto')).toBe(ids.indexOf('avisos') + 1);
       const row = document.getElementById('contacto');
       expect(row.querySelector('h2').textContent).toBe(CONTACTO[lang].q);
       expect(screen.getByText(CONTACTO[lang].a)).toBeInTheDocument();
@@ -581,18 +582,22 @@ describe('the questions a search would bring somebody with', () => {
   };
 
   test.each(LANGUAGES)(
-    '%s: the thirteen come after "que-es", then the other six',
+    '%s: the thirteen come after "que-es", then the others in the order of the design',
     (lang, entries) => {
       const ids = Object.keys(NEW);
-      expect(entries.slice(0, 21).map((entry) => entry.id)).toEqual([
+      expect(entries.slice(0, 25).map((entry) => entry.id)).toEqual([
         'que-es',
         ...ids,
+        'programa',
         'vender-o-regalar',
         'varias-entidades',
         'montar',
+        'local',
+        'limites',
         'reservas-por-horas',
         'red-social',
         'compras',
+        'cobros',
         'precio',
       ]);
       for (const id of ids) {
@@ -617,10 +622,14 @@ describe('the questions a search would bring somebody with', () => {
       'prestar-vecinos',
       'varias-entidades',
       'montar',
+      'local',
+      'programa',
+      'cobros',
       'reservas-por-horas',
       'compartir-coche',
       'trueque',
       'entidad-datos',
+      'quien',
     ]);
     for (const { id, q, a } of asked) {
       const entry = faq.find((candidate) => candidate.id === id);
@@ -708,7 +717,7 @@ describe('the help page holds every question the marketing pages ask', () => {
         .flatMap((page) => page[lang].questions),
     ].filter((question) => !question.front);
 
-    expect(asked).toHaveLength(13);
+    expect(asked).toHaveLength(16);
     for (const { id, q, a } of asked) {
       const entry = entries.find((candidate) => candidate.id === id);
       // /faq asks about orders in its own words, so only that it is there is pinned.
@@ -718,6 +727,19 @@ describe('the help page holds every question the marketing pages ask', () => {
       // The price has been its own answer in /faq since before the front page had one.
       if (id !== 'precio') expect(entry.a, id).toBe(a);
     }
+  });
+});
+
+// Two of the six questions about what the app does not do, limits, money, notices and who runs
+// it sit inside an existing run of questions: they stay where the reader of that run expects them.
+describe('where the notices and the operator are answered', () => {
+  test.each(LANGUAGES)('%s: avisos follows reservas, quien follows terminado', (lang, entries) => {
+    const ids = entries.map((entry) => entry.id);
+
+    expect(ids.indexOf('avisos'), lang).toBe(ids.indexOf('reservas') + 1);
+    expect(ids.indexOf('quien'), lang).toBe(ids.indexOf('terminado') + 1);
+    expect(ids.indexOf('reservas'), lang).toBeGreaterThan(-1);
+    expect(ids.indexOf('terminado'), lang).toBeGreaterThan(-1);
   });
 });
 
