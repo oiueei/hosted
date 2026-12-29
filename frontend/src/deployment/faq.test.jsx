@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { vi, describe, test, expect, beforeEach, afterEach } from 'vitest';
 import i18n from 'i18next';
 
 import './testI18n';
-import { settle, switchLanguage, press } from '../test/settle';
+import { settle, switchLanguage, press, pageArrives } from '../test/settle';
 import App from '../App';
 import { rulesIn } from '../test/cssRules';
 import { loadFaqEntries } from './faq';
@@ -482,6 +482,50 @@ describe('the guide for whoever runs a group', () => {
     expect(row.id).toBe('dinamizar');
     expect(row.open).toBe(true);
     expect(scrolled.mock.contexts.at(-1)).toBe(row);
+  });
+});
+
+describe('the focus goes to the question named in the address', () => {
+  const summaryOf = (id) => document.querySelector(`#${id} > summary`);
+
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = vi.fn();
+  });
+
+  test('opening /faq#precio leaves the focus on that question, without scrolling again', async () => {
+    const focused = vi.spyOn(HTMLElement.prototype, 'focus');
+    window.history.pushState({}, '', '/faq#precio');
+    render(<App />);
+    await pageArrives(globalThis.fetch);
+
+    await waitFor(() => expect(summaryOf('precio')).toHaveFocus());
+    expect(focused.mock.contexts.at(-1)).toBe(summaryOf('precio'));
+    expect(focused.mock.calls.at(-1)).toEqual([{ preventScroll: true }]);
+    focused.mockRestore();
+  });
+
+  test('arriving from another page, the question keeps it, not the title', async () => {
+    window.history.pushState({}, '', '/login');
+    render(<App />);
+    await pageArrives(globalThis.fetch);
+
+    await act(async () => {
+      window.history.pushState({}, '', '/faq#dinamizar');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await pageArrives(globalThis.fetch);
+
+    await screen.findByRole('heading', { name: DINAMIZAR.en.q, level: 2 });
+    await waitFor(() => expect(summaryOf('dinamizar')).toHaveFocus());
+  });
+
+  test('with no question named, the focus stays where it was', async () => {
+    window.history.pushState({}, '', '/faq');
+    render(<App />);
+    await pageArrives(globalThis.fetch);
+    await screen.findByRole('heading', { name: faqEn[0].q, level: 2 });
+
+    expect(document.body).toHaveFocus();
   });
 });
 

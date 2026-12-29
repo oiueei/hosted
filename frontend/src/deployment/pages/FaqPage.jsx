@@ -21,7 +21,8 @@ import './faq.css';
  * `<summary>`, with no state here. A recorded exception to using HDS's `Accordion`
  * (DESIGN §1): that one hides what is closed with `display: none`, so the browser's
  * own search cannot find it, where a closed `<details>` keeps its text in the page.
- * Each question keeps its `id`, so `/faq#precio` opens that answer and goes to it.
+ * Each question keeps its `id`, so `/faq#precio` opens that answer, goes to it and leaves the
+ * focus on it.
  */
 export default function FaqPage() {
   const { t } = useTranslation();
@@ -53,6 +54,10 @@ export default function FaqPage() {
     if (!row) return;
     row.open = true;
     row.scrollIntoView();
+    // The focus too, or a screen reader starts at the top of the page. It also keeps the
+    // question from being taken to the title when the reader arrives from another page
+    // (`RouteFocusReset` leaves alone a focus that has been placed).
+    row.querySelector('summary')?.focus({ preventScroll: true });
   }, [hash, entries]);
 
   return (
