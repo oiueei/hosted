@@ -22,7 +22,7 @@
     "code": "We don't accept pull requests yet. If you want to suggest an improvement, open an issue on the oiueei/standalone repository and link your fork, on a branch of its own. If we adopt it as you wrote it, you sign the contributor licence agreement (CLA 1.1) for that change; if not, we may redo it our own way, and we will always tell you.",
     "writeHeading": "Write to us",
     "writeIntro": "Don't use GitHub? Write to us here: we'll answer you ourselves.",
-    "button": "Write to us →"
+    "button": "Write to us"
   },
   "es": {
     "title": "Colabora con OIUEEI: biblioteca de cosas de código abierto",
@@ -42,7 +42,7 @@
     "code": "Todavía no aceptamos pull requests. Si quieres proponer una mejora, abre un issue en el repositorio oiueei/standalone y enlaza tu fork, en una rama propia. Si la adoptamos tal como la escribiste, firmas el acuerdo de contribución (CLA 1.1) para ese cambio; si no, puede que la rehagamos a nuestra manera, y siempre te lo contamos.",
     "writeHeading": "Escríbenos",
     "writeIntro": "¿No usas GitHub? Escríbenos aquí: te contestamos nosotros.",
-    "button": "Escríbenos →"
+    "button": "Escríbenos"
   },
   "ca": {
     "title": "Col·labora amb OIUEEI: biblioteca de coses de codi obert",
@@ -62,6 +62,6 @@
     "code": "Encara no acceptem pull requests. Si vols proposar una millora, obre un issue al repositori oiueei/standalone i enllaça el teu fork, en una branca pròpia. Si l'adoptem tal com la vas escriure, signes l'acord de contribució (CLA 1.1) per a aquest canvi; si no, potser la refarem a la nostra manera, i sempre t'ho expliquem.",
     "writeHeading": "Escriu-nos",
     "writeIntro": "No fas servir GitHub? Escriu-nos aquí: et responem nosaltres.",
-    "button": "Escriu-nos →"
+    "button": "Escriu-nos"
   }
 }

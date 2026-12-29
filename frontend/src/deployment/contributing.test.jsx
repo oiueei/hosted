@@ -163,7 +163,7 @@ describe('the front page links to it', () => {
   ])('%s: the last words of the commitment lead to %s', async (path, lang, target) => {
     visit(path);
 
-    const link = await screen.findByRole('link', { name: `${content[lang].link} →` });
+    const link = await screen.findByRole('link', { name: content[lang].link });
     expect(link).toHaveAttribute('href', target);
     expect(link.parentElement.tagName).toBe('P');
     expect(link.parentElement.lastElementChild).toBe(link);

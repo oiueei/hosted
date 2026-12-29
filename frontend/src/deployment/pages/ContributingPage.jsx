@@ -59,7 +59,7 @@ export default function ContributingPage() {
             className="landing-btn landing-btn--primary contributing-btn"
             aria-label={`${copy.button}. ${t('common.opensInNewTab')}`}
           >
-            {copy.button}
+            {copy.button} <span aria-hidden="true">→</span>
           </HdsLink>
         </section>
 

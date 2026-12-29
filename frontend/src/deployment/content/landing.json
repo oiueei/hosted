@@ -4,9 +4,9 @@
     "description": "A website to share things with your people: a library of things, give away, sell, lend, book or swap. For friends, neighbours and co-ops.",
     "beta": "OIUEEI is in beta: it works and groups use it, but we are still polishing it and you will find rough edges.",
     "buttons": {
-      "login": "Have an account? Log in →",
-      "examples": "See the examples →",
-      "try": "Try it free →"
+      "login": "Have an account? Log in",
+      "examples": "See the examples",
+      "try": "Try it free"
     },
     "h1": {
       "lead": "Share belongings with the people you trust around you:"
@@ -189,7 +189,7 @@
     "news": {
       "heading": "Want to hear what's new?",
       "text": "Only news about OIUEEI, a few times a year. One click to leave.",
-      "button": "Sign me up →",
+      "button": "Sign me up",
       "form": "https://tally.so/r/WJAx2L"
     }
   },
@@ -198,9 +198,9 @@
     "description": "Una web para compartir cosas con tu gente: biblioteca de cosas, regalar, vender, prestar, reservar o intercambiar. Para amigos, vecinos y cooperativas.",
     "beta": "OIUEEI está en beta: ya funciona y hay grupos que lo usan, pero aún lo estamos puliendo y encontrarás detalles por arreglar.",
     "buttons": {
-      "login": "¿Tienes cuenta? Entra →",
-      "examples": "Mira los ejemplos →",
-      "try": "Pruébalo gratis →"
+      "login": "¿Tienes cuenta? Entra",
+      "examples": "Mira los ejemplos",
+      "try": "Pruébalo gratis"
     },
     "h1": {
       "lead": "Comparte tus cosas con la gente de confianza que te rodea:"
@@ -383,7 +383,7 @@
     "news": {
       "heading": "¿Quieres enterarte de las novedades?",
       "text": "Solo novedades de OIUEEI, unas pocas veces al año. Te das de baja con un clic.",
-      "button": "Apúntame →",
+      "button": "Apúntame",
       "form": "https://tally.so/r/gb52KN"
     }
   },
@@ -392,9 +392,9 @@
     "description": "Una web per compartir coses amb la teva gent: biblioteca de coses, regalar, vendre, prestar, reservar o intercanviar. Per a amics, veïns i cooperatives.",
     "beta": "OIUEEI és en beta: ja funciona i hi ha grups que l'utilitzen, però encara l'estem polint i trobaràs detalls per arreglar.",
     "buttons": {
-      "login": "Tens compte? Entra →",
-      "examples": "Mira els exemples →",
-      "try": "Prova-ho gratis →"
+      "login": "Tens compte? Entra",
+      "examples": "Mira els exemples",
+      "try": "Prova-ho gratis"
     },
     "h1": {
       "lead": "Comparteix les teves coses amb la gent de confiança que t'envolta:"
@@ -577,7 +577,7 @@
     "news": {
       "heading": "Vols assabentar-te de les novetats?",
       "text": "Només novetats d'OIUEEI, unes poques vegades l'any. Et dones de baixa amb un clic.",
-      "button": "Apunta'm →",
+      "button": "Apunta'm",
       "form": "https://tally.so/r/RWzEWv"
     }
   }

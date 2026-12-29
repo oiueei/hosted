@@ -207,7 +207,10 @@ export default function LandingPage() {
         <section>
           <h2>{copy.commitmentHeading}</h2>
           <p className="landing-prose">
-            {copy.commitment} <Link to={contributing.paths[lang]}>{contributing[lang].link} →</Link>
+            {copy.commitment}{' '}
+            <Link to={contributing.paths[lang]}>
+              {contributing[lang].link} <span aria-hidden="true">→</span>
+            </Link>
           </p>
         </section>
 

@@ -16,13 +16,13 @@ export function LandingTop({ front, prefix }) {
       <span className="landing-logo" role="img" aria-label="OIUEEI" />
       <div className="landing-top-buttons">
         <ButtonLink to="/login" className="landing-btn landing-btn--secondary">
-          {front.buttons.login}
+          {front.buttons.login} <span aria-hidden="true">→</span>
         </ButtonLink>
         <ButtonLink to={`${prefix}/demos`} className="landing-btn landing-btn--secondary">
-          {front.buttons.examples}
+          {front.buttons.examples} <span aria-hidden="true">→</span>
         </ButtonLink>
         <ButtonLink to={`${prefix}/popin`} className="landing-btn landing-btn--primary">
-          {front.buttons.try}
+          {front.buttons.try} <span aria-hidden="true">→</span>
         </ButtonLink>
       </div>
     </div>
@@ -61,7 +61,9 @@ export function LandingQuestions({
               {question.link && (
                 <>
                   {' '}
-                  <Link to={question.link.to}>{question.link.label} →</Link>
+                  <Link to={question.link.to}>
+                    {question.link.label} <span aria-hidden="true">→</span>
+                  </Link>
                 </>
               )}
             </p>
@@ -111,7 +113,7 @@ export function LandingNews({ front }) {
         className="landing-btn landing-btn--primary landing-news-btn"
         aria-label={`${news.button}. ${t('common.opensInNewTab')}`}
       >
-        {news.button}
+        {news.button} <span aria-hidden="true">→</span>
       </HdsLink>
     </section>
   );

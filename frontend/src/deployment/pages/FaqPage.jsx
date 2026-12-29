@@ -86,7 +86,7 @@ export default function FaqPage() {
                     <p className="faq-answer-link">
                       {/* The open door has an address per language; /legal has one only. */}
                       <Link to={link.to === '/popin' ? `${prefix}${link.to}` : link.to}>
-                        {link.label} →
+                        {link.label} <span aria-hidden="true">→</span>
                       </Link>
                     </p>
                   </>
